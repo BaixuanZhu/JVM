@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-02
+
 ### 变更
 
 - `jvm list` 改为与 `jvm available` 同款的 ASCII 框线表格（发行版 / 版本 / 状态
@@ -21,9 +23,10 @@
   等一律报 `校验失败 (sha256)`）：Microsoft 于 2026-11-27 重发了 11 月 CPU 的全部
   LTS 包以修复包内 `cacerts` 文件的安全漏洞，重发包在 aka.ms 上以重发序号标识
   （如 `21.0.13.1-1`），zip 文件名却与原包相同；此前按文件名版本取旁路校验文件，
-  拿到的是原包的 SHA256。现改为版本号与校验值都按 aka.ms 的版本标签取。已装
-  11-18 原包（如 `microsoft-21.0.13.1`）的版本不受影响，`jvm outdated` 会提示
-  升级到重发包，`jvm update microsoft@21`（或 `jvm update --all`）即可换上。
+  拿到的是原包的 SHA256。现改为版本号与校验值都按 aka.ms 的版本标签取。此前
+  装过 11-18 原包（如 `microsoft-21.0.13.1`）的不会自动更换，而原包的 `cacerts`
+  正是带漏洞的那一份：`jvm outdated` 会列出 `21.0.13.1 → 21.0.13.1-1`，用
+  `jvm update microsoft@21`（或 `jvm update --all`）升级到重发包。
 - 修复非默认发行版安装完成后的切换提示缺少发行版前缀：装完 `microsoft@21`、
   `corretto@21` 等版本后提示的是 `jvm use 21`，照着敲会切到 temurin（或报未安装）；
   现提示 `jvm use microsoft@21`。`jvm update` 切换失败时的手动恢复提示同步修正。
@@ -526,7 +529,8 @@
 - SHA256 校验、zip-slip 防护、原子解压。
 - NSIS 安装包 + GitHub Actions 自动发布。
 
-[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.18.1...HEAD
+[0.18.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/BaixuanZhu/JVM/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/BaixuanZhu/JVM/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/BaixuanZhu/JVM/compare/v0.16.0...v0.16.1
