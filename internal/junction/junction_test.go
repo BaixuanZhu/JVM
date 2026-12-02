@@ -24,6 +24,8 @@ func TestSplitDistro(t *testing.T) {
 		{"temurin-21.0.5+11", "temurin", "21.0.5+11"},
 		{"corretto-21.0.12.8.1", "corretto", "21.0.12.8.1"},
 		{"microsoft-21.0.12", "microsoft", "21.0.12"},
+		// Microsoft 重发标签: "-1" 接在版本段后 (非字母段), 不并入 distro
+		{"microsoft-21.0.13.1-1", "microsoft", "21.0.13.1-1"},
 		// 带连字符的多段 distro 名: 版本号以数字开头时贪心并入
 		{"temurin-ea-28+14-ea-beta", "temurin-ea", "28+14-ea-beta"},
 		{"graalvm-ce-25.3.4.1", "graalvm-ce", "25.3.4.1"},

@@ -3,7 +3,17 @@ package microsoft
 import (
 	"errors"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
+)
+
+// 2026-11 重发包的真实哈希: 原包 (11-18) 与修复 cacerts 的重发包 (11-27)。
+// 两者在 CDN 上 zip 同名, 靠 aka.ms 标签 (21.0.13.1 / 21.0.13.1-1) 各取各的旁路。
+const (
+	originalSHA256 = "071c10e8e7fa62cfef83137b152f5f40e37012dd48e4d5586c5125667cf0b8de"
+	respunSHA256   = "206e1fff36e6651cf3317901f185b66e755b4a4cbac916260b3595444deb5452"
 )
 
 // TestExtractVersionFromFilename 验证从 aka.ms 最终 URL 路径解析版本号。
@@ -21,6 +31,7 @@ func TestExtractVersionFromFilename(t *testing.T) {
 		{"JDK 11", "microsoft-jdk-11.0.32-windows-x64.zip", "x64", "11.0.32"},
 		{"JDK 17", "microsoft-jdk-17.0.20-windows-x64.zip", "x64", "17.0.20"},
 		{"JDK 25", "microsoft-jdk-25.0.4-windows-x64.zip", "x64", "25.0.4"},
+		{"重发标签", "microsoft-jdk-21.0.13.1-1-windows-x64.zip", "x64", "21.0.13.1-1"},
 		// aarch64 架构
 		{"aarch64 纯文件名", "microsoft-jdk-21.0.12-windows-aarch64.zip", "aarch64", "21.0.12"},
 		{"aarch64 带 CDN 前缀", "/download/pr/abc/def/microsoft-jdk-17.0.20-windows-aarch64.zip", "aarch64", "17.0.20"},
@@ -126,5 +137,140 @@ func TestErrVersionNotFoundIsComparable(t *testing.T) {
 	wrapped := fmt.Errorf("包装: %w", errVersionNotFound)
 	if !errors.Is(wrapped, errVersionNotFound) {
 		t.Error("被 %w 包装后 errors.Is 仍应识别哨兵错误")
+	}
+}
+
+// newFakeAKA 起一个模拟 aka.ms + CDN 的 httptest 服务器并把短链根指过去, 复现
+// 2026-11 重发包的链路形态: 大版本短链 → aka.ms 上带重发序号的标签 (21.0.13.1-1)
+// → CDN 上与原包同名的 zip; 两个包的旁路文件各归各的标签。
+func newFakeAKA(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		redirect := func(to string) {
+			http.Redirect(w, r, to, http.StatusMovedPermanently)
+		}
+		switch r.URL.Path {
+		// JDK 21: 大版本短链当前指向重发包; 原包仍可按标签精确访问
+		case "/download-jdk/microsoft-jdk-21-windows-x64.zip":
+			redirect("/download-jdk/microsoft-jdk-21.0.13.1-1-windows-x64.zip")
+		case "/download-jdk/microsoft-jdk-21.0.13.1-1-windows-x64.zip":
+			redirect("/cdn/new/microsoft-jdk-21.0.13.1-windows-x64.zip")
+		case "/download-jdk/microsoft-jdk-21.0.13.1-windows-x64.zip":
+			redirect("/cdn/old/microsoft-jdk-21.0.13.1-windows-x64.zip")
+		case "/download-jdk/microsoft-jdk-21.0.13.1-1-windows-x64.zip.sha256sum.txt":
+			fmt.Fprintf(w, "%s  microsoft-jdk-21.0.13.1-windows-x64.zip\n", respunSHA256)
+		case "/download-jdk/microsoft-jdk-21.0.13.1-windows-x64.zip.sha256sum.txt":
+			fmt.Fprintf(w, "%s  microsoft-jdk-21.0.13.1-windows-x64.zip\n", originalSHA256)
+		// JDK 17: 标签与 CDN 文件名版本对不上的异常链路
+		case "/download-jdk/microsoft-jdk-17-windows-x64.zip":
+			redirect("/download-jdk/microsoft-jdk-17.0.99-1-windows-x64.zip")
+		case "/download-jdk/microsoft-jdk-17.0.99-1-windows-x64.zip":
+			redirect("/cdn/odd/microsoft-jdk-17.0.21.1-windows-x64.zip")
+		// JDK 22: 不存在的版本, aka.ms 跳 bing
+		case "/download-jdk/microsoft-jdk-22-windows-x64.zip":
+			http.Redirect(w, r, "https://www.bing.com/", http.StatusFound)
+		default:
+			if strings.HasPrefix(r.URL.Path, "/cdn/") {
+				fmt.Fprint(w, "zip")
+				return
+			}
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+
+	// 短链根指向假服务器; 用完恢复, 不污染其他测试
+	origBase := akaBase
+	akaBase = srv.URL + "/download-jdk"
+	t.Cleanup(func() { akaBase = origBase })
+	return srv
+}
+
+// TestProbeRespunLabel 验证重发包链路: 大版本短链经 aka.ms 的重发标签 (21.0.13.1-1)
+// 落到与原包同名的 CDN zip, 版本号与校验值都取自重发标签而非文件名版本。
+// 回归保护: 2026-11-27 Microsoft 重发全部 LTS 包后, 按文件名版本取旁路拿到的是
+// 原包哈希, 所有 microsoft@<大版本> 安装的 SHA256 校验全部失败。
+func TestProbeRespunLabel(t *testing.T) {
+	srv := newFakeAKA(t)
+
+	a, err := microsoft{}.probe("21", 21)
+	if err != nil {
+		t.Fatalf("probe(\"21\") 意外报错: %v", err)
+	}
+	if a.Semver != "21.0.13.1-1" || a.ReleaseName != "21.0.13.1-1" {
+		t.Errorf("重发包版本号 = %q / %q, 想取 aka.ms 标签 21.0.13.1-1", a.Semver, a.ReleaseName)
+	}
+	if a.Checksum != respunSHA256 {
+		t.Errorf("重发包校验值 = %s, 想按标签 -1 取到的新包哈希 %s", a.Checksum, respunSHA256)
+	}
+	if want := srv.URL + "/cdn/new/microsoft-jdk-21.0.13.1-windows-x64.zip"; a.ZipURL != want {
+		t.Errorf("ZipURL = %q, 想 %q", a.ZipURL, want)
+	}
+}
+
+// TestProbeExactLabels 验证按标签精确指定: 原包 (21.0.13.1) 与重发包 (21.0.13.1-1)
+// 各取各的校验值 —— 两个包上游都在, 用户点哪个装哪个。
+func TestProbeExactLabels(t *testing.T) {
+	srv := newFakeAKA(t)
+	tests := []struct {
+		input      string
+		wantVer    string
+		wantZip    string
+		wantSHA256 string
+	}{
+		{"21.0.13.1", "21.0.13.1", "/cdn/old/microsoft-jdk-21.0.13.1-windows-x64.zip", originalSHA256},
+		{"21.0.13.1-1", "21.0.13.1-1", "/cdn/new/microsoft-jdk-21.0.13.1-windows-x64.zip", respunSHA256},
+	}
+	for _, tt := range tests {
+		a, err := microsoft{}.probe(tt.input, 21)
+		if err != nil {
+			t.Fatalf("probe(%q) 意外报错: %v", tt.input, err)
+		}
+		if a.ReleaseName != tt.wantVer || a.Checksum != tt.wantSHA256 || a.ZipURL != srv.URL+tt.wantZip {
+			t.Errorf("probe(%q) = 版本 %q / 校验 %s / URL %q, 想 %q / %s / %s",
+				tt.input, a.ReleaseName, a.Checksum, a.ZipURL, tt.wantVer, tt.wantSHA256, srv.URL+tt.wantZip)
+		}
+	}
+}
+
+// TestResolveRedirectLabelMismatch 验证 aka.ms 标签与 CDN 文件名版本对不上时报错
+// 而不是硬猜 (猜错等于拿别的包的哈希来校验)。
+func TestResolveRedirectLabelMismatch(t *testing.T) {
+	newFakeAKA(t)
+	if _, _, err := resolveRedirect("17", "x64"); err == nil {
+		t.Fatal("标签 17.0.99-1 与文件名版本 17.0.21.1 对不上, 应报错")
+	}
+}
+
+// TestResolveRedirectVersionNotFound 验证 aka.ms 跳 bing.com 时报「版本不存在」,
+// 且 CheckRedirect 先于跟随执行, 不会真的向 bing 发请求。
+func TestResolveRedirectVersionNotFound(t *testing.T) {
+	newFakeAKA(t)
+	_, _, err := resolveRedirect("22", "x64")
+	if err == nil || !strings.Contains(err.Error(), "Microsoft 没有 22 版本") {
+		t.Errorf("不存在的版本应报「版本不存在」, 实际: %v", err)
+	}
+}
+
+// TestReleaseLabel 覆盖标签与文件名版本的一致性判据。
+func TestReleaseLabel(t *testing.T) {
+	tests := []struct {
+		label, file string
+		want        bool
+	}{
+		{"21.0.13.1", "21.0.13.1", true},
+		{"21.0.13.1-1", "21.0.13.1", true},  // 重发序号
+		{"21.0.13.1-12", "21.0.13.1", true}, // 序号多位
+		{"21.0.13.1-", "21.0.13.1", false},  // 序号缺失
+		{"21.0.13.1-a", "21.0.13.1", false}, // 序号非数字
+		{"21.0.13.1-1-2", "21.0.13.1", false},
+		{"21.0.14", "21.0.13.1", false},
+		{"21.0.13", "21.0.13.1", false}, // 仅为文件名版本的前缀不算
+		{"", "21.0.13.1", false},
+	}
+	for _, tt := range tests {
+		if got := releaseLabel(tt.label, tt.file); got != tt.want {
+			t.Errorf("releaseLabel(%q, %q) = %v, want %v", tt.label, tt.file, got, tt.want)
+		}
 	}
 }

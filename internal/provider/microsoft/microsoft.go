@@ -2,11 +2,16 @@
 //
 // 数据源: aka.ms 短链接重定向探测 (无 JSON API)。
 //   - 大版本探测: aka.ms/download-jdk/microsoft-jdk-{major}-windows-{arch}.zip
-//     → 301 到 aka.ms/download-jdk/microsoft-jdk-{fullversion}-windows-{arch}.zip
+//     → 301 到 aka.ms/download-jdk/microsoft-jdk-{label}-windows-{arch}.zip
 //     → 301 到 download.visualstudio.microsoft.com 的最终 CDN 直链
-//   - 版本号从重定向 Location 的文件名里解析 (如 microsoft-jdk-21.0.12-windows-x64.zip → 21.0.12)
-//   - SHA256 从旁路文件 microsoft-jdk-{fullversion}-windows-{arch}.zip.sha256sum.txt 获取
+//   - 版本号取 aka.ms 这一跳的版本标签 {label} (如 21.0.12), 不取 CDN 文件名里的版本
+//   - SHA256 从旁路文件 microsoft-jdk-{label}-windows-{arch}.zip.sha256sum.txt 获取
 //     (内容格式: "<hash>  <filename>", 标准 sha256sum 输出)
+//
+// 版本号为什么认 aka.ms 标签: Microsoft 重发包 (re-spin) 时标签带重发序号
+// (如 2026-11-27 为修复包内 cacerts 漏洞重发全部 LTS: 21.0.13.1-1), 但 CDN 上
+// 的 zip 文件名与原包完全相同, 两个包各有各的旁路文件。若按文件名版本取旁路,
+// 拿到的是原包的哈希, 新包的校验必然失败。
 //
 // 仅支持 LTS 版本 (11/17/21/25) —— Microsoft 对非 LTS 版本支持窗口短, 此处不列。
 // 直连 Akamai/VisualStudio CDN, 国内可直连, 无需镜像, MirrorURL 留空。
@@ -30,18 +35,20 @@ import (
 )
 
 const (
-	// akaBase 是 Microsoft JDK 短链根
-	akaBase = "https://aka.ms/download-jdk"
-
 	// filenameTpl 是 JDK zip 文件名模板: microsoft-jdk-{version}-windows-{arch}.zip
-	// version 是 major ("21") 或 full ("21.0.12"); arch 是 x64 / aarch64
-	//   - major: aka.ms 会 301 到含 full version 的 aka.ms 链接 (再 301 到 CDN)
-	//   - full:  aka.ms 直接 301 到 CDN
+	// version 是 major ("21") 或 aka.ms 版本标签 ("21.0.12" / 重发包 "21.0.13.1-1");
+	// arch 是 x64 / aarch64
+	//   - major: aka.ms 会 301 到带版本标签的 aka.ms 链接 (再 301 到 CDN)
+	//   - 标签:  aka.ms 直接 301 到 CDN
 	filenameTpl = "microsoft-jdk-%s-windows-%s.zip"
 
 	// distroName 是发行版标识, 用作目录命名前缀和 CLI 的 distro@ 前缀
 	distroName = "microsoft"
 )
+
+// akaBase 是 Microsoft JDK 短链根。声明为变量只为让单测把整条重定向链指向
+// httptest 服务器 (newFakeAKA); 生产代码不修改。
+var akaBase = "https://aka.ms/download-jdk"
 
 // arch 是目标架构 (x64 / aarch64), 用于拼接 aka.ms 短链与旁路校验文件名。
 // 由 Configure 在启动期一次性设置 (经 provider.ConfigureAll 分发), 之后进程内只读。
@@ -138,43 +145,49 @@ func (m microsoft) ListVersions(major int) ([]*app.Asset, error) {
 // ---- 以下为包内私有实现 ----
 
 // probe 探测 aka.ms 短链, 解析版本号/直链/SHA256。
-// input 是用户给的版本串 (大版本号 "21" 或完整版本号 "21.0.12");
+// input 是用户给的版本串 (大版本号 "21" 或 aka.ms 版本标签 "21.0.12" / "21.0.13.1-1");
 // major 用于填充 Asset.Major 字段。
 func (m microsoft) probe(input string, major int) (*app.Asset, error) {
-	// 第一步: 跟随 aka.ms 重定向链, 拿到最终直链和解析出的完整版本号
-	finalURL, fullVersion, err := resolveRedirect(input, arch)
+	// 第一步: 跟随 aka.ms 重定向链, 拿到最终直链和 aka.ms 的版本标签
+	finalURL, label, err := resolveRedirect(input, arch)
 	if err != nil {
 		return nil, err
 	}
 
-	// 第二步: 拉取 SHA256 旁路文件
-	sha256, err := fetchSHA256(fullVersion, arch)
+	// 第二步: 拉取 SHA256 旁路文件 (与 zip 按同一版本标签定位, 见 fetchSHA256)
+	sha256, err := fetchSHA256(label, arch)
 	if err != nil {
 		// SHA256 拉取失败阻断安装: jdk 包的完整性校验依赖它, 缺失等于无校验。
 		return nil, err
 	}
 
 	return &app.Asset{
-		Semver:      fullVersion,
+		Semver:      label,
 		Major:       major,
 		ZipURL:      finalURL,
 		Checksum:    sha256,
-		ReleaseName: fullVersion,
+		ReleaseName: label,
 		Distro:      distroName,
 		// MirrorURL 留空: 直连 VisualStudio CDN
 	}, nil
 }
 
-// resolveRedirect 跟随 aka.ms 重定向链, 返回最终 CDN 直链和解析出的完整版本号。
+// resolveRedirect 跟随 aka.ms 重定向链, 返回最终 CDN 直链和 aka.ms 的版本标签。
 // targetArch 决定短链文件名 (-windows-x64 / -windows-aarch64)。
 //
 // 重定向链 (有效版本):
-//   - 大版本号输入: aka.ms/...21... → 301 → aka.ms/...21.0.12... → 301 → visualstudio CDN
-//   - 完整版本输入: aka.ms/...21.0.12... → 301 → visualstudio CDN
+//   - 大版本号输入: aka.ms/...21... → 301 → aka.ms/...{label}... → 301 → visualstudio CDN
+//   - 标签输入:     aka.ms/...{label}... → 301 → visualstudio CDN
 //
 // 无效版本: aka.ms → 302 → bing.com (据此报错)
-func resolveRedirect(version, targetArch string) (finalURL, fullVersion string, err error) {
+//
+// 标签取自链上最后一个 aka.ms 链接 (没有 aka.ms 中间跳时就是输入本身)。它须与
+// 最终 CDN 文件名里的版本对得上 (相同, 或是追加 "-<序号>" 的重发标签, 见
+// releaseLabel); 对不上说明上游命名变了, 报错而不猜测 —— 猜错意味着拿别的包的
+// 哈希来校验。
+func resolveRedirect(version, targetArch string) (finalURL, label string, err error) {
 	shortURL := fmt.Sprintf("%s/%s", akaBase, fmt.Sprintf(filenameTpl, version, targetArch))
+	akaVersion := version
 
 	client := &http.Client{
 		Timeout: 30 * 1e9, // 30s
@@ -186,6 +199,10 @@ func resolveRedirect(version, targetArch string) (finalURL, fullVersion string, 
 			// 遇到 bing.com 跳转 = 版本不存在 (aka.ms 默认行为)
 			if strings.Contains(req.URL.Host, "bing.com") {
 				return errVersionNotFound
+			}
+			// 仍落在短链根下的跳转: 记下这一跳的版本标签 (以最后一个为准)
+			if strings.HasPrefix(req.URL.String(), akaBase+"/") {
+				akaVersion = extractVersionFromFilename(req.URL.Path, targetArch)
 			}
 			return nil
 		},
@@ -210,20 +227,55 @@ func resolveRedirect(version, targetArch string) (finalURL, fullVersion string, 
 	// 用 GET 而非 HEAD: aka.ms 对 HEAD 的行为不稳定, GET 跟随重定向最可靠。
 	resp.Body.Close()
 
-	// 从最终 URL 解析完整版本号
+	// 最终直链文件名里的版本是产物自身的版本, 用来核对 aka.ms 标签
 	finalURL = resp.Request.URL.String()
-	fullVersion = extractVersionFromFilename(resp.Request.URL.Path, targetArch)
-	if fullVersion == "" {
+	fileVersion := extractVersionFromFilename(resp.Request.URL.Path, targetArch)
+	if fileVersion == "" {
 		return "", "", fmt.Errorf("无法从 %s 解析版本号", finalURL)
 	}
-	return finalURL, fullVersion, nil
+	if !releaseLabel(akaVersion, fileVersion) {
+		return "", "", fmt.Errorf("Microsoft 版本标签 %q 与产物文件名版本 %q 对不上 (上游命名可能已变化)",
+			akaVersion, fileVersion)
+	}
+	return finalURL, akaVersion, nil
+}
+
+// releaseLabel 判断 aka.ms 版本标签 label 能否指代文件名版本为 fileVersion 的产物:
+// 二者相同, 或 label 是在 fileVersion 后追加 "-<数字>" 的重发标签 (21.0.13.1-1)。
+// 纯函数, 便于表驱动测试。
+func releaseLabel(label, fileVersion string) bool {
+	if label == "" {
+		return false
+	}
+	if label == fileVersion {
+		return true
+	}
+	if !strings.HasPrefix(label, fileVersion+"-") {
+		return false
+	}
+	return isDigits(label[len(fileVersion)+1:])
+}
+
+// isDigits 判断 s 非空且全为 ASCII 数字。
+func isDigits(s string) bool {
+	if s == "" {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // fetchSHA256 拉取旁路校验文件, 解析出 SHA256 哈希。
+// label 是 aka.ms 的版本标签 (见 resolveRedirect): 旁路文件与 zip 按同一标签定位 ——
+// 重发包 (21.0.13.1-1) 的 zip 与原包同名, 两者的旁路文件却各归各的标签。
 // 文件内容格式: "<hash>  <filename>" (标准 sha256sum 输出)
-func fetchSHA256(fullVersion, targetArch string) (string, error) {
+func fetchSHA256(label, targetArch string) (string, error) {
 	shaURL := fmt.Sprintf("%s/%s", akaBase,
-		fmt.Sprintf(filenameTpl, fullVersion, targetArch)+".sha256sum.txt")
+		fmt.Sprintf(filenameTpl, label, targetArch)+".sha256sum.txt")
 
 	body, err := app.HTTPGetText(shaURL)
 	if err != nil {

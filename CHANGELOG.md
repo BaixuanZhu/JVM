@@ -15,6 +15,16 @@
 - `jvm help` 精简：移除「发行版与版本号」「切换原理」两段，各命令说明压缩为
   一行并对齐（参数细节见 `docs/commands.md`）。
 
+### 修复
+
+- 修复 Microsoft Build of OpenJDK 全部大版本无法安装（`jvm install microsoft@21`
+  等一律报 `校验失败 (sha256)`）：Microsoft 于 2026-11-27 重发了 11 月 CPU 的全部
+  LTS 包以修复包内 `cacerts` 文件的安全漏洞，重发包在 aka.ms 上以重发序号标识
+  （如 `21.0.13.1-1`），zip 文件名却与原包相同；此前按文件名版本取旁路校验文件，
+  拿到的是原包的 SHA256。现改为版本号与校验值都按 aka.ms 的版本标签取。已装
+  11-18 原包（如 `microsoft-21.0.13.1`）的版本不受影响，`jvm outdated` 会提示
+  升级到重发包，`jvm update microsoft@21`（或 `jvm update --all`）即可换上。
+
 ## [0.18.0] - 2026-11-12
 
 ### 新增
