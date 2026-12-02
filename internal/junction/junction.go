@@ -178,7 +178,7 @@ func ListLocal() (names []string, currentTarget string) {
 
 // DisplayName 把磁盘上的目录名归一化为统一的 {distro}-{version} 显示形式。
 // 旧的无前缀目录 ("21.0.12+8") 补上 temurin- 前缀; 已带前缀的原样返回。
-// 仅用于展示 (list 输出), 不改磁盘数据。
+// 仅用于展示 (切换 / 卸载回退 / 自动切换的提示文案), 不改磁盘数据。
 func DisplayName(dirName string) string {
 	distro, ver := SplitDistro(dirName)
 	if ver == "" {

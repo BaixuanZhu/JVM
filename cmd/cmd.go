@@ -226,7 +226,8 @@ type listOutput struct {
 	Installed []listEntry `json:"installed"`
 }
 
-// List 处理 jvm list [--json]: 列出本地已安装的版本 (降序, → 标记 current)。
+// List 处理 jvm list [--json]: 列出本地已安装的版本 (降序; 表格的状态列 /
+// --json 的 current 字段标记在用版本)。
 func List(args []string) {
 	jsonOut, err := parseJSONFlag(args)
 	if err != nil {
@@ -256,16 +257,68 @@ func List(args []string) {
 		fmt.Println("运行 jvm available 查看可安装版本, 然后 jvm install <版本号>。")
 		return
 	}
-	fmt.Println("已安装的版本:")
-	for _, n := range names {
-		mark := "  "
-		if n == current {
-			mark = "→ "
-		}
-		// 显示名归一化: 旧的无前缀目录 (21.0.12+8) 补上 temurin- 前缀,
-		// 与新装目录 (temurin-21.0.5+11) 显示一致; 实际目录名不变。
-		fmt.Printf("  %s%s\n", mark, junction.DisplayName(n))
+	printInstalledTable(names, current)
+}
+
+// printInstalledTable 以对齐的 ASCII 表格形式打印已安装版本 (发行版/版本/状态
+// 三列), 与 printAvailableTable 同款画法: 列宽按显示宽度 (runeWidth) 计算, 中文
+// 表头与版本号能正确对齐。行序沿用 ListLocal 的降序; 旧的无前缀目录 (21.0.12+8)
+// 经 SplitDistro 归到 temurin 行下, 与新装目录显示一致。状态列把 current 指向的
+// 在用版本标为 "当前", 其余显示 "-"。
+func printInstalledTable(names []string, current string) {
+	// 三列的表头标题与在用版本的状态文案
+	const (
+		distroTitle  = "发行版"
+		versionTitle = "版本"
+		statusTitle  = "状态"
+		statusActive = "当前"
+	)
+
+	// 列宽 = max(所有单元格显示宽度, 表头显示宽度)
+	distroW := runeWidth(distroTitle)
+	versionW := runeWidth(versionTitle)
+	statusW := runeWidth(statusTitle)
+	if w := runeWidth(statusActive); w > statusW {
+		statusW = w
 	}
+	for _, n := range names {
+		distro, ver := junction.SplitDistro(n)
+		if w := runeWidth(distro); w > distroW {
+			distroW = w
+		}
+		if w := runeWidth(ver); w > versionW {
+			versionW = w
+		}
+	}
+
+	// 用 + - 画框, 兼容性最好 (任何控制台/字体都不会乱码); 上/中/下三条框线相同
+	border := "+" + strings.Repeat("-", distroW+2) + "+" +
+		strings.Repeat("-", versionW+2) + "+" +
+		strings.Repeat("-", statusW+2) + "+"
+
+	fmt.Println("已安装的版本:")
+	fmt.Println()
+	fmt.Println(border)
+	// 表头行: 发行版 (靠左) | 版本 (靠左) | 状态 (居中)
+	fmt.Printf("| %s | %s | %s |\n",
+		padRight(distroTitle, distroW),
+		padRight(versionTitle, versionW),
+		padCenter(statusTitle, statusW),
+	)
+	fmt.Println(border)
+	for _, n := range names {
+		distro, ver := junction.SplitDistro(n)
+		status := "-"
+		if n == current {
+			status = statusActive
+		}
+		fmt.Printf("| %s | %s | %s |\n",
+			padRight(distro, distroW),
+			padRight(ver, versionW),
+			padCenter(status, statusW),
+		)
+	}
+	fmt.Println(border)
 }
 
 // availableRow 是表格里的一行: 每个大版本最新 GA 的简短版本号 + LTS 标记 + 本地已装

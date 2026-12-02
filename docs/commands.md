@@ -39,7 +39,7 @@ jvm update --all -y             # upgrade every outdated group, one confirmation
 ## Query
 
 ```bash
-jvm list                    # installed versions, → marks the active one
+jvm list                    # installed versions in a table (distro / version / status)
 jvm available               # installable majors, LTS marked, cached for 10 minutes
 jvm available corretto      # versions available for Corretto
 jvm available -a            # every sub-version of every major

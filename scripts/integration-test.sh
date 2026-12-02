@@ -112,7 +112,9 @@ run "2. install temurin@21 (SHA256)" install temurin@21
 expect "temurin 安装完成" "安装完成"
 
 run "3. list" list
-expect "list 含 temurin-21" "temurin-21"
+# list 输出为表格, 发行版与版本号分列 (| temurin | 21.0.x+N | ... |), 按行前缀断言;
+# 列宽随其他已装发行版变化, 故发行版后允许多个填充空格
+expect "list 含 temurin 21 行" "| temurin  *| 21\."
 
 run "4. use temurin@21 (junction + 注册表)" use temurin@21
 expect "use 切换成功" "已切换"

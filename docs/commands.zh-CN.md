@@ -39,7 +39,7 @@ jvm update --all -y             # 批量升级全部落后版本组，一次确�
 ## 查询
 
 ```bash
-jvm list                    # 已安装版本，→ 标记当前
+jvm list                    # 已安装版本（表格：发行版 / 版本 / 状态，状态列标出当前）
 jvm available               # 可安装的大版本，标记 LTS，结果缓存 10 分钟
 jvm available corretto      # Corretto 可安装的版本
 jvm available -a            # 列出每个大版本的全部子版本

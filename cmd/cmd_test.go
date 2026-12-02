@@ -245,6 +245,75 @@ func TestListJSONEmpty(t *testing.T) {
 	}
 }
 
+// TestPrintInstalledTable 验证已装版本表格渲染: 发行版/版本拆列、在用版本状态列
+// 标 "当前" (其余 "-")、旧无前缀目录归 temurin 行、按显示宽度对齐 (整份输出精确
+// 匹配, padding 错误即失配)。
+func TestPrintInstalledTable(t *testing.T) {
+	// 列宽: 发行版 8 (corretto), 版本 12 (jdk8u512-b06), 状态 4 (表头与 "当前" 同宽)
+	const want = `已安装的版本:
+
++----------+--------------+------+
+| 发行版   | 版本         | 状态 |
++----------+--------------+------+
+| temurin  | 25.0.4+1     |  -   |
+| temurin  | jdk8u512-b06 |  -   |
+| temurin  | 21.0.12+8    |  -   |
+| corretto | 21.0.5+6     | 当前 |
++----------+--------------+------+
+`
+	names := []string{
+		"temurin-25.0.4+1",
+		"temurin-jdk8u512-b06", // 版本列最长
+		"21.0.12+8",            // 旧无前缀目录 → 归 temurin 行
+		"corretto-21.0.5+6",    // current
+	}
+	got := captureStdout(t, func() { printInstalledTable(names, "corretto-21.0.5+6") })
+	if got != want {
+		t.Errorf("表格输出 =\n%s\n想\n%s", got, want)
+	}
+}
+
+// TestPrintInstalledTableNoCurrent 验证未选版本 (current 为空) 时状态列全部为 "-"。
+func TestPrintInstalledTableNoCurrent(t *testing.T) {
+	out := captureStdout(t, func() { printInstalledTable([]string{"temurin-21.0.8+7"}, "") })
+	// 列宽: 发行版 7 (temurin), 版本 9 (21.0.8+7), 状态 4 (表头)
+	if !strings.Contains(out, "| temurin | 21.0.8+7 |  -   |\n") {
+		t.Errorf("无 current 时状态列应为 -:\n%s", out)
+	}
+	if strings.Contains(out, "当前") {
+		t.Errorf("无 current 时不应出现 \"当前\":\n%s", out)
+	}
+}
+
+// TestListTable 验证 jvm list 人类输出走表格 (临时目录 + 真实 junction): 在用版本
+// 状态列标 "当前", 不再输出旧的 "→" 行首标记。
+func TestListTable(t *testing.T) {
+	root := withTempVersions(t)
+	for _, d := range []string{"temurin-21.0.8+7", "temurin-17.0.12+8", "corretto-21.0.5+6"} {
+		if err := os.MkdirAll(filepath.Join(root, "versions", d), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, filepath.Join(root, "versions", "corretto-21.0.5+6")); err != nil {
+		t.Fatal(err)
+	}
+
+	out := captureStdout(t, func() { List(nil) })
+	// 列宽: 发行版 8 (corretto), 版本 9 (21.0.12+8), 状态 4
+	for _, want := range []string{
+		"| 发行版   | 版本      | 状态 |\n",
+		"| temurin  | 21.0.8+7  |  -   |\n",
+		"| corretto | 21.0.5+6  | 当前 |\n",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("list 表格缺少行 %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "→") {
+		t.Errorf("list 不应再输出 → 标记:\n%s", out)
+	}
+}
+
 // TestAvailableTableJSON 验证表格形态 --json: 顶层 distro/display_name + 行字段,
 // 且不输出进度行与安装提示 (输出整份可被 JSON 解析)。
 func TestAvailableTableJSON(t *testing.T) {
