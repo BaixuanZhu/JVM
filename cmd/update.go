@@ -298,7 +298,7 @@ func execUpdatePlan(p updatePlan, prov provider.Provider) ([]string, error) {
 		if d == current {
 			fmt.Printf("当前正在使用旧版本, 切换到 %s ...\n", p.newDir)
 			if err := switchTo(filepath.Join(paths.VersionsDir, p.newDir)); err != nil {
-				return nil, fmt.Errorf("切换失败 (新版已装好, 可手动 jvm use %d): %w", p.major, err)
+				return nil, fmt.Errorf("切换失败 (新版已装好, 可手动 jvm use %s): %w", app.UseTarget(p.distro, p.major), err)
 			}
 			clearAutoState() // 旧基线目录即将删除, 待恢复状态必须一并清掉
 			break

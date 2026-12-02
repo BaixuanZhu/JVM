@@ -48,3 +48,23 @@ func TestDefaultDistro(t *testing.T) {
 		t.Errorf("DefaultDistro = %q, want %q", DefaultDistro, "temurin")
 	}
 }
+
+// TestUseTarget 验证切换提示的 jvm use 参数: 默认发行版省略前缀, 其余带 distro@。
+// 回归保护: 提示曾一律输出 `jvm use <大版本>`, 非默认发行版照着敲会切到 temurin。
+func TestUseTarget(t *testing.T) {
+	tests := []struct {
+		distro string
+		major  int
+		want   string
+	}{
+		{"temurin", 21, "21"},
+		{"", 21, "21"}, // 空 distro 视为默认发行版
+		{"microsoft", 21, "microsoft@21"},
+		{"temurin-ea", 28, "temurin-ea@28"}, // 带连字符的 distro 原样保留
+	}
+	for _, tt := range tests {
+		if got := UseTarget(tt.distro, tt.major); got != tt.want {
+			t.Errorf("UseTarget(%q, %d) = %q, want %q", tt.distro, tt.major, got, tt.want)
+		}
+	}
+}

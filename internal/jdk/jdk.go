@@ -197,7 +197,7 @@ func Install(asset *app.Asset, name string) error {
 	}
 
 	fmt.Printf("\n安装完成: %s\n", finalName)
-	fmt.Printf("   运行 `jvm use %d` 来切换到这个版本\n", asset.Major)
+	fmt.Printf("   运行 `jvm use %s` 来切换到这个版本\n", app.UseTarget(asset.Distro, asset.Major))
 	return nil
 }
 

@@ -7,6 +7,7 @@ package app
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -18,7 +19,8 @@ type Asset struct {
 	// 仅供展示, 不用作目录名 (目录名用 ReleaseName)。
 	Semver string
 
-	// Major 是大版本号, 如 21。用于 install 后提示 "运行 jvm use 21"。
+	// Major 是大版本号, 如 21。用于安装后的切换提示 (与 Distro 一起经 UseTarget
+	// 生成 "jvm use 21" / "jvm use microsoft@21")。
 	Major int
 
 	// ZipURL 是官方下载直链。jdk 包用这个 URL 下载 zip。
@@ -64,6 +66,17 @@ type VersionSpec struct {
 // DefaultDistro 是无 distro@ 前缀时的默认发行版。
 // 保持与 provider.Default 一致; 此处单独定义以避免 provider 包的反向依赖。
 const DefaultDistro = "temurin"
+
+// UseTarget 返回提示用户切换到某发行版某大版本时应敲的 jvm use 参数: 默认发行版
+// 省略前缀 ("21"), 其余带 distro@ 前缀 ("microsoft@21")。不带前缀的 `jvm use 21`
+// 会切到 temurin, 对非默认发行版是错误提示。空 distro 视为默认发行版。
+// 纯函数, 便于表驱动测试。
+func UseTarget(distro string, major int) string {
+	if distro == "" || distro == DefaultDistro {
+		return strconv.Itoa(major)
+	}
+	return distro + "@" + strconv.Itoa(major)
+}
 
 // ParseVersionSpec 把用户输入解析为 VersionSpec。
 //

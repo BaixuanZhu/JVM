@@ -24,6 +24,9 @@
   拿到的是原包的 SHA256。现改为版本号与校验值都按 aka.ms 的版本标签取。已装
   11-18 原包（如 `microsoft-21.0.13.1`）的版本不受影响，`jvm outdated` 会提示
   升级到重发包，`jvm update microsoft@21`（或 `jvm update --all`）即可换上。
+- 修复非默认发行版安装完成后的切换提示缺少发行版前缀：装完 `microsoft@21`、
+  `corretto@21` 等版本后提示的是 `jvm use 21`，照着敲会切到 temurin（或报未安装）；
+  现提示 `jvm use microsoft@21`。`jvm update` 切换失败时的手动恢复提示同步修正。
 
 ## [0.18.0] - 2026-11-12
 
