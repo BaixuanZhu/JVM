@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-03
+
 ### 修复
 
 - 修复 `go run` 热构建缓存与 `go env -w` 持久化配置下启动自举把易失目录写入用户环境的问题：
@@ -538,7 +540,8 @@
 - SHA256 校验、zip-slip 防护、原子解压。
 - NSIS 安装包 + GitHub Actions 自动发布。
 
-[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.18.1...HEAD
+[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.18.2...HEAD
+[0.18.2]: https://github.com/BaixuanZhu/JVM/compare/v0.18.1...v0.18.2
 [0.18.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/BaixuanZhu/JVM/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/BaixuanZhu/JVM/compare/v0.16.1...v0.17.0
