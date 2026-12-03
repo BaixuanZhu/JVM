@@ -9,6 +9,9 @@
 #   paths.Root 无关、无法靠 JVM_HOME 重定向。doctor --fix 残留清理用例也会临时向
 #   用户 PATH 追加一条假旧 JDK 再由 --fix 删除 (净效果为零)。CI runner 一次性,
 #   污染可接受; 本地手动跑本脚本前请知悉 (会改本机注册表 JAVA_HOME / 用户 PATH)。
+#   自举守卫用例会用源码 `go run` (默认 Bootstrap=on) 并把 dev 二进制复制到伪造的
+#   易失目录; 守卫若回归, 会在断言失败前把 go-build 缓存路径写进本机 PATH/profile。
+#   本地手跑前建议先备份 PATH 原值与 profile (见任务 implement.md 第 0 步)。
 #
 # 用法:
 #   export JVM_HOME="$(mktemp -d)"   # 强烈建议, 隔离 install 副作用
@@ -101,6 +104,36 @@ run_fail() {
         exit 1
     fi
     echo "  ✓ 如期失败 (退出 $rc)"
+}
+
+# user_path_raw: 读取 HKCU 用户 PATH 原始值 (REG_EXPAND_SZ 不展开), 供自举守卫断言。
+user_path_raw() {
+    powershell -NoProfile -Command "(Get-Item 'HKCU:\Environment').GetValue('Path','', 'DoNotExpandEnvironmentNames')" | tr -d '\r'
+}
+
+# assert_path_absent <描述> <子串>: 断言注册表用户 PATH 不含指定子串 (不区分大小写)。
+assert_path_absent() {
+    local desc="$1" needle="$2"
+    if user_path_raw | grep -qi -- "$needle"; then
+        echo "  ✗ $desc (用户 PATH 含: $needle)" >&2
+        exit 1
+    fi
+    echo "  ✓ $desc"
+}
+
+# assert_profile_absent <描述> <子串>: 断言 PS5 / PS7 / ~/.bashrc 的 profile 都不含指定子串。
+assert_profile_absent() {
+    local desc="$1" needle="$2"
+    local ps5 ps7 f
+    ps5="$(powershell -NoProfile -Command "[IO.Path]::Combine([Environment]::GetFolderPath('MyDocuments'),'WindowsPowerShell','Microsoft.PowerShell_profile.ps1')" | tr -d '\r')"
+    ps7="$(powershell -NoProfile -Command "[IO.Path]::Combine([Environment]::GetFolderPath('MyDocuments'),'PowerShell','Microsoft.PowerShell_profile.ps1')" | tr -d '\r')"
+    for f in "$ps5" "$ps7" "$HOME/.bashrc"; do
+        if [ -f "$f" ] && grep -qi -- "$needle" "$f"; then
+            echo "  ✗ $desc (profile 含: $needle; $f)" >&2
+            exit 1
+        fi
+    done
+    echo "  ✓ $desc"
 }
 
 run "1. version" version
@@ -488,6 +521,68 @@ expect "读到 .jvmrc 而非 .java-version" ".jvmrc"
 expect "按 .jvmrc 切到 zulu" "zulu"
 
 rm -f "$PROJ_COMPAT/.jvmrc" "$PROJ_COMPAT/.java-version"
+
+echo ""
+echo "--- 自举守卫 (易失 exe 不写用户 PATH / profile) ---"
+# 三层易失来源各测一遍: 默认构建缓存 / go env -w 持久化 / 易失 exe 的显式命令。
+# 必须排在首次 doctor --fix (第 29 步会写入 profile 集成块) 之前: 否则
+# 「shell 集成」「Tab 补全」检查已通过, --fix 不会进入易失跳过分支 (27j 无从断言)。
+# 守卫若回归, 会在断言失败前污染 runner 的 PATH/profile (一次性, 可接受)。
+
+echo "### 27g. go run 冷/热缓存不写用户 PATH ###"
+# 首次冷缓存 (Temp), 二次热缓存 (%LocalAppData%\go-build\...-d); 空串经 TrimSpace 视为未设置。
+JVM_NO_BOOTSTRAP= go run . version >/dev/null 2>&1
+JVM_NO_BOOTSTRAP= go run . version >/dev/null 2>&1
+assert_path_absent "用户 PATH 无构建缓存条目" "go-build"
+assert_profile_absent "profile 未写入构建缓存路径" "go-build"
+
+echo "### 27h. go env 持久化 GOCACHE 不写用户 PATH ###"
+GUARD_EXP="$JVM_HOME/guard-goenv"
+rm -rf "$GUARD_EXP"
+mkdir -p "$GUARD_EXP/cache"
+printf 'GOCACHE=%s\n' "$(cygpath -w "$GUARD_EXP/cache")" > "$GUARD_EXP/goenv"
+GOENV="$(cygpath -w "$GUARD_EXP/goenv")" JVM_NO_BOOTSTRAP= go run . version >/dev/null 2>&1
+GOENV="$(cygpath -w "$GUARD_EXP/goenv")" JVM_NO_BOOTSTRAP= go run . version >/dev/null 2>&1
+assert_path_absent "用户 PATH 无持久化缓存条目" "guard-goenv"
+assert_profile_absent "profile 未写入持久化缓存路径" "guard-goenv"
+rm -rf "$GUARD_EXP"
+
+echo "### 27i. 易失 exe 拒绝 jvm init --install ###"
+GUARD_CACHE="$(pwd)/dist/guard-cache"
+GUARD_EXE_DIR="$GUARD_CACHE/aa/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef-d"
+rm -rf "$GUARD_CACHE"
+mkdir -p "$GUARD_EXE_DIR"
+cp "$JVM" "$GUARD_EXE_DIR/jvm.exe"
+rc=0
+LAST_OUT="$(GOCACHE="$(cygpath -w "$GUARD_CACHE")" "$GUARD_EXE_DIR/jvm.exe" init bash --install 2>&1)" || rc=$?
+if [ "$rc" -eq 0 ]; then
+    echo "  ✗ 预期拒绝写入 profile 但成功了" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    exit 1
+fi
+echo "  ✓ 如期拒绝 (退出 $rc)"
+printf '%s' "$LAST_OUT" | grep -q "拒绝写入 shell 集成" && echo "  ✓ 提示拒绝原因" || {
+    echo "  ✗ 错误消息应说明拒绝写入 shell 集成" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    exit 1; }
+assert_profile_absent "profile 未被写入易失路径" "guard-cache"
+assert_path_absent "用户 PATH 未被写入易失路径" "guard-cache"
+
+echo "### 27j. 易失 exe 的 doctor --fix 跳过 profile 写入 ###"
+rc=0
+LAST_OUT="$(JVM_HOME="$JVM_HOME" GOCACHE="$(cygpath -w "$GUARD_CACHE")" "$GUARD_EXE_DIR/jvm.exe" doctor --fix -y 2>&1)" || rc=$?
+if [ "$rc" -ne 0 ]; then
+    echo "  ✗ doctor --fix 意外失败 (退出 $rc)" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    exit 1
+fi
+printf '%s' "$LAST_OUT" | grep -q "跳过 profile 写入" && echo "  ✓ doctor --fix 跳过 profile 写入" || {
+    echo "  ✗ 输出应含: 跳过 profile 写入" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    exit 1; }
+assert_profile_absent "doctor --fix 未写易失路径" "guard-cache"
+assert_path_absent "用户 PATH 未被写入易失路径" "guard-cache"
+rm -rf "$GUARD_CACHE"
 
 # --- doctor --fix: junction 重建闭环 ---
 # 用 cmd /c rmdir 删 junction (只删链接本身); 不能用 rm —— MSYS rm 会穿透

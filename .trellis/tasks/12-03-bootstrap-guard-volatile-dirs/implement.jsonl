@@ -1,0 +1,3 @@
+{"file": ".trellis/tasks/12-03-bootstrap-guard-volatile-dirs/research/go-run-exec-location.md", "reason": "go run 冷/热缓存的 exe 位置实测与 Go 1.27.4 源码依据，易失根集合与验收场景的来源"}
+{"file": ".trellis/tasks/12-03-bootstrap-guard-volatile-dirs/prd.md", "reason": "需求、约束、验收标准与范围边界（含 Out of Scope）"}
+{"file": ".trellis/tasks/12-03-bootstrap-guard-volatile-dirs/design.md", "reason": "volatileDirs/isUnderDir 的判定契约、测试设计与备选方案取舍"}

@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### 修复
+
+- 修复 `go run` 热构建缓存与 `go env -w` 持久化配置下启动自举把易失目录写入用户环境的问题：
+  Go 1.27 热缓存时 `go run` 直接从构建缓存（`%LocalAppData%\go-build\<hash>-d`）执行，
+  不在系统 Temp 下，旧守卫漏判，会把缓存目录追加进用户 PATH（缓存回收后成为死条目）；
+  同一链路还会把该 exe 路径硬编码进 `$PROFILE` / `~/.bashrc`。守卫现覆盖系统 Temp、
+  `GOTMPDIR`、`GOCACHE`、默认构建缓存根与 `go env -w` 持久化配置；`doctor --fix` 与
+  `jvm init --install` 复用同一判定，易失 exe 下跳过 / 拒绝写 profile。
+
 ## [0.18.1] - 2026-12-02
 
 ### 变更

@@ -594,6 +594,12 @@ func checkRegistryPathResidue(regPath, currentLink string) check {
 	}
 }
 
+// volatileFixSkip 报告该修复项是否因 exe 位于易失目录而应跳过。
+// 只有会写入 exe 路径的 profile 注入项受影响。
+func volatileFixSkip(name string, exeVolatile bool) bool {
+	return exeVolatile && (name == "shell 集成" || name == "Tab 补全")
+}
+
 // applyFixes 对失败的检查项执行自动修复 (--fix)。
 // 只修无争议项: 目录/JAVA_HOME/junction 重建/profile 注入/用户 PATH 补全/残留清理;
 // 残留清理会删用户 PATH 条目, 删除前逐条确认 (assumeYes 跳过);
@@ -623,6 +629,10 @@ func applyFixes(failed []check, assumeYes bool, regPath string) {
 			fmt.Printf("  ✓ JAVA_HOME: 已指向 %s\n", paths.CurrentLink)
 			fixed++
 		case "shell 集成", "Tab 补全":
+			if volatileFixSkip(c.name, app.ExeInVolatileDir()) {
+				fmt.Println("  " + c.name + ": 当前 jvm 从易失目录运行, 跳过 profile 写入")
+				continue // 不计入 fixed, 不误报已修复
+			}
 			shell.EnsureIntegration()
 			fmt.Println("  ✓ " + c.name + ": 已补全 profile 注入 (重开终端生效)")
 			fixed++

@@ -39,7 +39,14 @@ const integrationVersionToken = "# jvm-integration: v3"
 // 按标记换块重写 —— 升级 jvm 后 (无论经 upgrade / 安装器 / 手动换便携 zip) 老用户
 // 下次运行 jvm 即自动拿到新脚本, 无需手动重装。改集成/补全脚本内容 (含新增发行版
 // 导致的 distro 列表变化) 必须递增对应 token。
+//
+// 当前 exe 位于易失目录 (go run 的构建缓存/临时目录) 时直接返回: 把易失路径
+// 固化进 profile 会让用户的 shell 指向随时可能消失的 exe。显式的
+// jvm init --install 另有一层拒绝 (见 cmdInit)。
 func EnsureIntegration() {
+	if app.ExeInVolatileDir() {
+		return
+	}
 	exePath, err := os.Executable()
 	if err != nil {
 		return
@@ -158,6 +165,9 @@ func cmdInit(shell string, doInstall bool) {
 	}
 
 	if doInstall {
+		if app.ExeInVolatileDir() {
+			app.Fail("当前 jvm 从易失目录运行, 拒绝写入 shell 集成; 请使用正式安装的 jvm 或 make build 产物")
+		}
 		if err := installToProfile(profilePath, script); err != nil {
 			app.Fail("写入 profile 失败: " + err.Error())
 		}

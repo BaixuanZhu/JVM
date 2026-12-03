@@ -681,3 +681,30 @@ func TestChecksToReport(t *testing.T) {
 		}
 	})
 }
+
+// TestVolatileFixSkip 验证易失 exe 下只有 profile 注入类检查项跳过修复,
+// 其它检查项的修复不受影响。
+func TestVolatileFixSkip(t *testing.T) {
+	tests := []struct {
+		name        string
+		checkName   string
+		exeVolatile bool
+		want        bool
+	}{
+		{"易失 exe 跳过 shell 集成", "shell 集成", true, true},
+		{"易失 exe 跳过 Tab 补全", "Tab 补全", true, true},
+		{"易失 exe 不影响目录结构", "目录结构", true, false},
+		{"易失 exe 不影响用户 PATH", "用户 PATH", true, false},
+		{"非易失 exe 不跳过 shell 集成", "shell 集成", false, false},
+		{"非易失 exe 不跳过 Tab 补全", "Tab 补全", false, false},
+		{"非易失 exe 不影响目录结构", "目录结构", false, false},
+		{"非易失 exe 不影响用户 PATH", "用户 PATH", false, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := volatileFixSkip(tt.checkName, tt.exeVolatile); got != tt.want {
+				t.Errorf("volatileFixSkip(%q, %v) = %v, want %v", tt.checkName, tt.exeVolatile, got, tt.want)
+			}
+		})
+	}
+}
