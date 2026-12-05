@@ -10,7 +10,7 @@
 
 - **来源链与格式已在 foojay 包里声明**（纯数据，M0）：`checksumKind`（`inline` / `uri` / `sidecar` / `index`）、`checksumFormat`（`sha256sum` / `bsd-md5` / `bare-hex`）、`indexName`（`corretto-indexmap` / `kona-v1`）。P1 实现后三种取数方式：`uri` 与 `sidecar` 用三种格式解析旁路文件，`index` 用两个官方索引。`inline` 不需要取数。
 - **legacy 里的现有实现是行为基准**，M2 随 legacy 删除：microsoft（`.sha256sum.txt` 解析）、graalvm（`fetchSHA256`，裸 hex）、dragonwell（`fetchSHA256`，第二列是内部构建路径）、semeru（`parseSidecarSum`）、kona（`parseMD5Sidecar`、`matchIndexChecksum`）、corretto（`indexMap`、`jdkEntry`）。M0 的离线对拍已证明它们给出的值与厂商一致（旁路 327 条逐条相等）。索引的测试样本从它们的测试文件里原样搬（`kona_test.go` 的 `realIndexFixture` 含三个陷阱样本）。
-- **M0 的夹具里有真实样本**：`internal/provider/foojay/testdata/disco/ids-<arch>.jsonl.gz` 每行的 `checksum_file` 是旁路文件的原文，共 509 份——sha256sum 415 份（temurin、temurin-ea、microsoft、semeru、dragonwell）、BSD md5 87 份（kona）、裸 hex 7 份（graalvm）。`testdata/oracle/<arch>/<distro>.json` 是 legacy 实际给出的校验和，可作对照。
+- **M0 的夹具里有真实样本**：`internal/provider/foojay/testdata/disco/ids-<arch>.jsonl.gz` 每行的 `checksum_file` 是旁路文件的原文，共 509 份——sha256sum 416 份（temurin、temurin-ea、microsoft、semeru、dragonwell）、BSD md5 87 份（kona）、裸 hex 6 份（graalvm）。`testdata/oracle/<arch>/<distro>.json` 是 legacy 实际给出的校验和，可作对照。
 - **M0 发现的四个坑**：
   1. kona `17.0.4` 的 `.md5` 旁路文件其实是整个 JDK zip（夹具里那条记录的 `checksum_file_status` 是 -1，超过 64 KB 上限）。legacy 用 `app.HTTPGetText` 整体读回，60 秒超时才报错。
   2. 服务器对带 Range 的请求回 206，要按成功处理（夹具里 509 份全是 206）。
@@ -40,6 +40,7 @@
 - 按（架构, 大版本）查找，返回 SHA256 与资源文件名（从 `resource` 路径取）。架构名用索引里的键原样匹配（`x64` / `aarch64`）。
 - 索引只覆盖每个大版本的最新 patch。比对资源文件名与 foojay 的 filename 是否一致，由 M1 适配器做；P1 必须把文件名一起返回。
 - 索引里没有的条目（大版本缺失、架构缺失）返回"未命中"，不是错误。
+- 条目给了 `checksum_sha256` 却不是 64 位 hex、或缺 `resource`：报 `ErrBadSource`。这是来源异常，不是"没有校验和"，不能被当成未命中后降级成无校验安装（复核时补，2026-12-05；现网样本里没有这种条目）。
 
 **R4 Kona 官方索引**
 
@@ -83,7 +84,8 @@ func Fetch(client *http.Client, url string, format Format, filename string) (str
 func ParseCorrettoIndex(body []byte) (*CorrettoIndex, error)
 
 // Lookup 按 (架构, 大版本) 取该大版本最新 patch 的 SHA256 与资源文件名。
-func (idx *CorrettoIndex) Lookup(arch string, major int) (CorrettoEntry, bool)
+// 未命中时 ok 为 false 且不报错; 条目给了校验和却是坏的时报 ErrBadSource。
+func (idx *CorrettoIndex) Lookup(arch string, major int) (CorrettoEntry, bool, error)
 
 // ParseKonaIndex 解析 kona-v1.json。
 func ParseKonaIndex(body []byte) (*KonaIndex, error)
@@ -103,13 +105,13 @@ func (idx *KonaIndex) Lookup(version, filename string) (string, bool)
 
 ## Acceptance Criteria
 
-- [ ] AC1（R1）三种格式各有表测：正常样本；首尾空白 / BOM / CRLF / 大小写 / `*` 标记 / 含空格文件名各至少一例；长度或字母表不对各至少一例；多行文件在"恰一行""按文件名命中""匹配不到"三种情况下的行为各有断言。
-- [ ] AC2（R2）取数表测覆盖 200、206、404、500、无视 Range 的超大正文、HTML 错误页、空正文；断言请求带 Range 头，超大正文在达到上限时停止读取。
-- [ ] AC3（R3、R4、R5）两个索引的解析与查找表测用的是 legacy 测试里的实测原文（kona 含三个陷阱样本）；未命中与错误是两种返回。
-- [ ] AC4（R6）夹具回归：509 份旁路原文全部解析成功，与 oracle 的同算法校验和逐条相等；kona 的超限记录走错误路径。
-- [ ] AC5 `internal/checksum` 的非测试代码不导入 `jvm/internal/provider/...`；`go list -deps .` 不含 `jvm/internal/checksum`。
-- [ ] AC6 `make vet`、`make test`、`make test-race` 通过；`go test ./...` 全程不联网。
-- [ ] AC7（R7）`AGENTS.md` 已加 `internal/checksum/` 条目。
+- [x] AC1（R1）三种格式各有表测：正常样本；首尾空白 / BOM / CRLF / 大小写 / `*` 标记 / 含空格文件名各至少一例；长度或字母表不对各至少一例；多行文件在"恰一行""按文件名命中""匹配不到"三种情况下的行为各有断言。
+- [x] AC2（R2）取数表测覆盖 200、206、404、500、无视 Range 的超大正文、HTML 错误页、空正文；断言请求带 Range 头，超大正文在达到上限时停止读取。
+- [x] AC3（R3、R4、R5）两个索引的解析与查找表测用的是 legacy 测试里的实测原文（kona 含三个陷阱样本）；未命中与错误是两种返回；corretto 的坏条目（校验和非空但畸形、缺 resource）报 `ErrBadSource`。
+- [x] AC4（R6）夹具回归：509 份旁路原文全部解析成功，与 oracle 的同算法校验和逐条相等；kona 的超限记录走错误路径。
+- [x] AC5 `internal/checksum` 的非测试代码不导入 `jvm/internal/provider/...`；`go list -deps .` 不含 `jvm/internal/checksum`。
+- [x] AC6 `make vet`、`make test`、`make test-race` 通过；`go test ./...` 全程不联网。
+- [x] AC7（R7）`AGENTS.md` 已加 `internal/checksum/` 条目。
 
 ## Out of Scope
 
@@ -124,3 +126,10 @@ func (idx *KonaIndex) Lookup(version, filename string) (string, bool)
 - 父任务 design §5.2："校验和的声明与取数分属两处……`internal/checksum` 只收 URL、格式、算法这类原始参数，两边互不导入，在通用适配器里对接。"AC5 是这条约定的落地。
 - 与 M0 的文件不重叠（M0 不动 `internal/checksum/`）。共享文档只有 `AGENTS.md`，改之前重新读最新内容，只追加自己的条目。
 - M0 的 `parity_test.go` 里有一个最小解析器 `parseChecksumFile`（只供离线对拍）。本任务落地后，两者是同一批夹具上的两份实现；要不要让对拍改用新包，留给 M1 评估，本任务不改 `parity_test.go`。
+
+## 验收记录（2026-12-05）
+
+- 主会话独立验证：`gofmt -l .` 为空；`go vet ./...`、`go test ./...`、`go test -race ./...` 全过；`go list -deps .` 不含 foojay 与 checksum，checksum 包（含测试）不依赖 provider。
+- trellis-check 全范围复核（有保留通过）：修了 kona 重复键（改为该键未命中）、裸 hex 兼容写法、护栏的连接关闭转发等；保留项「corretto 坏条目算未命中」已由主会话收紧为 `Lookup` 报 `ErrBadSource`（只拒这一个版本）。
+- 已知限制：离线护栏只拦走默认 transport 的客户端，自带 transport 的不经过它（有绊线测试 `TestNoUnguardedTransport`）；`fixture_test.go` 的 `sidecarChains` 是 `profiles.go` 的手抄副本，由 M1 加断言对齐。
+- 实现子代理调试时误发过一次真实请求（`GET github.com/x.md5`，404），已删调试文件并加离线护栏；复核时实测护栏挂上后测试二进制零外连。
