@@ -131,3 +131,42 @@ fmt/vet/test 全绿; emoji 复扫仅剩 doctor ✓/✗。提交三笔:
 
 - P1（internal/checksum）与 P2（Asset.Size）：等用户评审 PRD 后 task.py start
 - M1 基建（disco 客户端 + 通用适配器 + live 对拍）：待创建任务并规划
+
+
+## Session 2: foojay 重构：P1、P2、M1 完成并归档（live 对拍违规 0）
+<!-- trellis-session: v=2 fp=f2193dacf4837179 -->
+
+**Date**: 2026-12-05
+**Task**: foojay 重构：P1、P2、M1 完成并归档（live 对拍违规 0）
+**Branch**: `main`
+
+### Summary
+
+P1（internal/checksum）、P2（Asset.Size 尺寸护栏）、M1（disco 客户端 + 通用适配器 + live 对拍）完成、提交并归档。live 对拍两档 10 张 profile × 2 个架构违规 0，175 个无校验和包的尺寸与直链逐个一致。用户因当天 token 超额要求收敛：后续不派子代理，M2 与 M3 合成一个任务由主会话直接写，P3（CI 金丝雀）从本轮拿掉。
+
+### Main Changes
+
+- internal/checksum：旁路解析、带上限取数、corretto / kona 官方索引查找（P1）
+- internal/jdk：Asset.Size 尺寸护栏与无校验和提示（P2、M1）
+- internal/provider/foojay：client.go、adapter.go、parity_live_test.go，已实现未注册（M1）
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `6ae94f1` | feat(checksum): 校验和来源的解析、带上限的取数与官方索引查找 |
+| `bb1c18d` | feat(jdk): 下载尺寸护栏 Asset.Size |
+| `9738b12` | feat(foojay): disco 客户端、通用适配器与 live 对拍 |
+| `23a0945` | chore(task): 归档 P1、P2、M1 并同步任务路径引用 |
+
+### Testing
+
+- [OK] gofmt、go vet（含 -tags parity）、go test ./...、go test -race、go list -deps . 不含 foojay 与 checksum；TestParityLive 两档全过
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- M2+M3 合并任务：短 PRD 给用户评审，通过后主会话直接写（注册 foojay、删 9 个 legacy 包、老目录名迁移、文档与 CHANGELOG），CI 集成验证
