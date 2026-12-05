@@ -22,7 +22,8 @@
     "12-04-foojay-m0-parity-gate",
     "12-05-foojay-p1-checksum-parser",
     "12-05-foojay-p2-size-guard",
-    "12-05-foojay-m1-infrastructure"
+    "12-05-foojay-m1-infrastructure",
+    "12-05-foojay-m2-switch"
   ],
   "parent": null,
   "relatedFiles": [],
