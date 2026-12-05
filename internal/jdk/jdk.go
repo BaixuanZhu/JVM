@@ -122,6 +122,9 @@ func noChecksumNotice(asset *app.Asset) string {
 // → SHA256 校验 → 解压 → 原子替换到
 // {dataRoot}/versions/{name}-{ReleaseName}。安装包 zip 留在缓存目录
 // ({dataRoot}/cache/{finalName}.zip), 卸载后重装同版本免重新下载。
+//
+// 镜像: 动手之前先 HEAD 探测 (mirrorUnusable), 探测不通直接走官方源; 镜像下来的文件内容不对 (zip 结构坏、
+// 校验和不对) 时删掉、改从官方源重下一次再核对一遍, 两边都不对才报错 (verifyZip)。
 func Install(asset *app.Asset, name string) error {
 	if err := paths.EnsureDirs(); err != nil {
 		return err
@@ -145,6 +148,7 @@ func Install(asset *app.Asset, name string) error {
 	// 缓存文件以最终目录名命名: 镜像/官方双源内容一致 (校验和相同), 同键复用。
 	// cmd/cache_zip.go 的 cacheZipPath 按此约定反向定位 (卸载/升级联动清理缓存), 改命名须两处同步。
 	cacheFile := filepath.Join(paths.CacheDir, finalName+".zip")
+	fromMirror := false // 这次的缓存文件是不是刚从镜像下来的 (是的话内容不对还可以回退官方源)
 
 	if cacheHit(cacheFile, asset) {
 		fmt.Printf("将安装 %s %s\n", name, asset.Semver)
@@ -170,7 +174,8 @@ func Install(asset *app.Asset, name string) error {
 		// 下载完后还要过一道尺寸闸门, 见 sizeGate。)
 		fmt.Print("解析下载地址...\n")
 		if asset.MirrorURL != "" {
-			if err := downloadWithFallback(cacheFile, asset); err != nil {
+			var err error
+			if fromMirror, err = downloadWithFallback(cacheFile, asset); err != nil {
 				return fmt.Errorf("下载失败: %w", err)
 			}
 		} else {
@@ -183,45 +188,26 @@ func Install(asset *app.Asset, name string) error {
 	}
 	zipPath := cacheFile
 
-	// 从 zip 里读出顶层目录名 (不依赖预测, 更健壮)。
-	// 走到这里的失败说明 zip 内容可疑 (下载损坏/缓存投毒), 一律删除缓存文件。
-	topFolder, err := readTopFolder(zipPath)
+	topFolder, err := verifyZip(zipPath, asset)
+	if err != nil && fromMirror {
+		// 镜像下来的文件内容不对 (zip 结构坏、校验和不对): 清华上的文件损坏或被换过时, 官方源上的多半
+		// 是好的。删掉后改从官方源重下一次再核对一遍, 两边都不对才报错。缓存命中的文件不认来源, 不走这条。
+		fmt.Printf("\n镜像下载的文件有问题 (%s), 回退官方源重新下载...\n", strings.SplitN(err.Error(), "\n", 2)[0])
+		removeDownload(zipPath)
+		if err = downloadOfficial(zipPath, asset); err != nil {
+			return fmt.Errorf("下载失败: %w", err)
+		}
+		fmt.Println("下载完成")
+		topFolder, err = verifyZip(zipPath, asset)
+	}
 	if err != nil {
-		os.Remove(zipPath)
 		return err
 	}
-	if topFolder == "" {
-		os.Remove(zipPath)
-		return fmt.Errorf("zip 内未找到顶层目录")
-	}
-	if !safeVersionDir.MatchString(topFolder) {
-		os.Remove(zipPath)
-		return fmt.Errorf("zip 顶层目录名不安全, 已中止: %s", topFolder)
-	}
-
-	// 完整性校验 (按 provider 提供的算法: sha256 / sha1)。不匹配同样删缓存 (可能是镜像文件损坏或
-	// 源被换过)。
 	if asset.Checksum == "" {
-		// 没有官方校验和 (Corretto 的历史版本、zulu 的部分老版本): 不算摘要, 也不打印"校验 ... 通过"——
+		// 没有官方校验和 (Corretto 的历史版本、zulu 的部分老版本): verifyZip 不算摘要, 也不打印"校验 ... 通过"——
 		// 那一行在无校验和时什么都没比对, 会让人以为校验过了。这时只剩前面的尺寸闸门 (Size 已知时) 与
 		// zip 结构检查, 都防不了篡改, 文案里不说满: 核对过什么就写什么。
 		fmt.Println(noChecksumNotice(asset))
-	} else {
-		algo := asset.ChecksumAlgo
-		if algo == "" {
-			algo = "sha256"
-		}
-		fmt.Printf("校验 %s... ", strings.ToUpper(algo))
-		got, err := fileHash(zipPath, algo)
-		if err != nil {
-			os.Remove(zipPath)
-			return err
-		}
-		if got != asset.Checksum {
-			os.Remove(zipPath)
-			return fmt.Errorf("校验失败 (%s)\n   期望: %s\n   实际: %s", algo, asset.Checksum, got)
-		}
-		fmt.Println("通过")
 	}
 
 	// 有校验和的包以校验和为准, 不设尺寸闸门 (理由见 needsSizeGate): 元数据里的
@@ -242,6 +228,41 @@ func Install(asset *app.Asset, name string) error {
 	fmt.Printf("\n安装完成: %s\n", finalName)
 	fmt.Printf("   运行 `jvm use %s` 来切换到这个版本\n", app.UseTarget(asset.Distro, asset.Major))
 	return nil
+}
+
+// verifyZip 是下载之后、解压之前的内容核对: 先看 zip 结构 (顶层目录名要读得出、要安全), 再比校验和
+// (asset 没有校验和时跳过, 不算摘要, 提示由调用方打印)。失败说明 zip 内容可疑 (下载损坏、镜像文件被换过),
+// 这里已经删掉缓存文件; 调用方拿到错误可以直接上报, 也可以换一个源重下 (Install 对镜像下来的文件就是这样做的)。
+func verifyZip(zipPath string, asset *app.Asset) (string, error) {
+	topFolder, err := readTopFolder(zipPath)
+	if err == nil && topFolder == "" {
+		err = fmt.Errorf("zip 内未找到顶层目录")
+	}
+	if err == nil && !safeVersionDir.MatchString(topFolder) {
+		err = fmt.Errorf("zip 顶层目录名不安全, 已中止: %s", topFolder)
+	}
+	if err != nil {
+		os.Remove(zipPath)
+		return "", err
+	}
+	if asset.Checksum != "" {
+		algo := asset.ChecksumAlgo
+		if algo == "" {
+			algo = "sha256"
+		}
+		fmt.Printf("校验 %s... ", strings.ToUpper(algo))
+		got, err := fileHash(zipPath, algo)
+		if err != nil {
+			os.Remove(zipPath)
+			return "", err
+		}
+		if got != asset.Checksum {
+			os.Remove(zipPath)
+			return "", fmt.Errorf("校验失败 (%s)\n   期望: %s\n   实际: %s", algo, asset.Checksum, got)
+		}
+		fmt.Println("通过")
+	}
+	return topFolder, nil
 }
 
 // extractAndPlace 解压并原子落位: 先解到临时目录, 再把 zip 内顶层目录
@@ -314,20 +335,52 @@ func remoteSizeMB(url string) float64 {
 	return 0
 }
 
-// downloadWithFallback 优先用镜像源, 失败则回退到官方源。
+// downloadWithFallback 优先用镜像源, 不可用或失败则回退到官方源; 返回落位的文件是不是来自镜像。
 // 续传模式下镜像→官方切换时保留 .part (两者内容一致, SHA256 相同, 可继续续传)。
 // 镜像文件没过尺寸闸门是例外: 那份内容可疑, 最终文件与 .part 都已被 sizeGate 删除,
 // 官方源从头下载。
-func downloadWithFallback(dest string, asset *app.Asset) error {
+func downloadWithFallback(dest string, asset *app.Asset) (fromMirror bool, err error) {
 	fmt.Print("尝试国内镜像...\n")
-	if err := download(asset.MirrorURL, dest); err != nil {
-		fmt.Print("国内镜像失败, 回退到官方源 (可能较慢)...\n")
-	} else if err := sizeGate(dest, asset); err != nil {
-		fmt.Printf("镜像%s, 回退官方源...\n", err)
-	} else {
-		return nil
+	switch why := mirrorUnusable(asset.MirrorURL, asset); {
+	case why != "":
+		fmt.Printf("镜像不可用 (%s), 直连官方源 (可能较慢)...\n", why)
+	default:
+		if err = download(asset.MirrorURL, dest); err != nil {
+			fmt.Print("国内镜像失败, 回退到官方源 (可能较慢)...\n")
+		} else if err = sizeGate(dest, asset); err != nil {
+			fmt.Printf("镜像%s, 回退官方源...\n", err)
+		} else {
+			return true, nil
+		}
 	}
-	return downloadOfficial(dest, asset)
+	return false, downloadOfficial(dest, asset)
+}
+
+// mirrorUnusable 探测镜像上的安装包能不能用 (一次 HEAD): 能用返回空串, 否则返回原因。
+// 三个条件都满足才算能用: 状态码 2xx; Content-Type 不是 text/html (镜像站点对不存在的路径
+// 常回一个 200 的网页); 响应给了 Content-Length、元数据又知道尺寸 (Asset.Size) 时两者相等。
+// 探测本身失败 (连不上、超时) 也按不可用处理。宁可多走一次官方源, 不把可疑的文件下回来。
+func mirrorUnusable(url string, asset *app.Asset) string {
+	req, err := http.NewRequest("HEAD", url, nil)
+	if err != nil {
+		return "地址无效"
+	}
+	req.Header.Set("User-Agent", app.UserAgent())
+	resp, err := app.HTTPClient.Do(req)
+	if err != nil {
+		return "连不上"
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Sprintf("HTTP %d", resp.StatusCode)
+	}
+	if ct := strings.ToLower(strings.TrimSpace(resp.Header.Get("Content-Type"))); strings.HasPrefix(ct, "text/html") {
+		return "返回的是网页"
+	}
+	if asset.Size > 0 && resp.ContentLength > 0 && resp.ContentLength != asset.Size {
+		return fmt.Sprintf("文件大小 %d 与元数据记载的 %d 不符", resp.ContentLength, asset.Size)
+	}
+	return ""
 }
 
 // downloadOfficial 从官方直链 (asset.ZipURL) 下载到 dest, 完成后过尺寸闸门。
