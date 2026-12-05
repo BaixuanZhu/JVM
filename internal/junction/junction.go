@@ -500,55 +500,11 @@ func stripPrefix(s string) string {
 	return s
 }
 
-// versionParts 把版本目录名解析成数字段切片, 用于语义版本比较。
-// 目录名采用 {distro}-{version} 形式 "temurin-21.0.12+8" → [21, 0, 12, 8];
-// 同时容错旧的无前缀目录 ("21.0.12+8") 和带 jdk- / jdk 前缀的历史输入。
-//
-// 先用 SplitDistro 剥掉 distro 前缀 (否则 distro 字母段会被 Atoi 成 0, 破坏比较)。
-// 纯函数, 便于表驱动测试。
-func versionParts(s string) []int {
-	_, s = SplitDistro(strings.TrimSpace(s))
-	s = strings.TrimPrefix(s, "jdk-")
-	s = strings.TrimPrefix(s, "jdk")
-	s = strings.TrimPrefix(s, "JDK-")
-	s = strings.TrimPrefix(s, "JDK")
-	var parts []int
-	for _, seg := range strings.FieldsFunc(s, func(r rune) bool {
-		return r < '0' || r > '9' // 用 "非数字" 作分隔符: . + 都会拆开
-	}) {
-		if seg == "" {
-			continue
-		}
-		n, err := strconv.Atoi(seg)
-		if err != nil {
-			n = 0 // 非法段按 0 处理, 不打断比较
-		}
-		parts = append(parts, n)
-	}
-	return parts
-}
-
 // semverLess 按语义版本比较两个版本目录名: 返回 a 是否严格小于 b。
-// 逐段比较数字段, 短的视为后续段为 0。
-// 例如 "21.0.12+8" 不小于 "21.0.5+11" (12 > 5); "8.0.502+7" 大于 "8.0.402+6"。
+// 比较规则全仓只有一份 (app.CompareVersions), 这里只负责剥掉 distro- / jdk- 前缀。
+// 例如 "temurin-21.0.12+8" 不小于 "temurin-21.0.5+11" (12 > 5);
+// "temurin-21.0.13+9" 小于 "temurin-21.0.13.1+2" (先比版本段, 再比 build 号)。
 // 纯函数, 便于表驱动测试。
 func semverLess(a, b string) bool {
-	pa, pb := versionParts(a), versionParts(b)
-	n := len(pa)
-	if len(pb) > n {
-		n = len(pb)
-	}
-	for i := 0; i < n; i++ {
-		va, vb := 0, 0
-		if i < len(pa) {
-			va = pa[i]
-		}
-		if i < len(pb) {
-			vb = pb[i]
-		}
-		if va != vb {
-			return va < vb
-		}
-	}
-	return false // 完全相等
+	return app.CompareVersions(stripPrefix(a), stripPrefix(b)) < 0
 }

@@ -15,7 +15,7 @@ This directory contains guidelines for backend development. Fill in each file wi
 | Guide | Description | Status |
 |-------|-------------|--------|
 | [Release Pipeline](./release-pipeline.md) | GoReleaser hybrid pipeline: asset name contract, goreleaser gotchas, snapshot verification protocol | Filled |
-| [Version Parsing](./version-parsing.md) | Single source of truth for version-string helpers, Resolve routing rule, real-world form registry | Filled |
+| [Version Parsing](./version-parsing.md) | Single source of truth for version-string helpers, the `CompareVersions` comparison contract, Resolve routing rule, real-world form registry | Filled |
 | [Query Cache](./query-cache.md) | available-cache.json contract: patchOf as the sole LatestPatch entry, key/entry rules, locking, no-local-state rule | Filled |
 | [Bootstrap Guard](./bootstrap-guard.md) | Volatile-location guard: Temp/GOTMPDIR/GOCACHE/go env file roots, ExeInVolatileDir shared by PATH & profile writers, integration ordering constraint | Filled |
 | [Directory Structure](./directory-structure.md) | Module organization and file layout | To fill |

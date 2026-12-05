@@ -8,7 +8,7 @@ import (
 	"jvm/internal/paths"
 )
 
-// 这些测试覆盖纯函数 SplitDistro / MajorOf / pureMajor / versionParts / semverLess。
+// 这些测试覆盖纯函数 SplitDistro / MajorOf / pureMajor / semverLess。
 // ResolveVersion 的规则: 纯大版本号 → 取最新 build; 完整版本号 (含 build 号) → 精确匹配。
 // 不接受半截版本号 (跨发行版本号格式不一, 语义模糊)。junction 的 Create/Remove/ReadTarget 依赖 Windows syscall, 暂不测。
 
@@ -151,30 +151,6 @@ func TestStripPrefix(t *testing.T) {
 	}
 }
 
-func TestVersionParts(t *testing.T) {
-	tests := []struct {
-		in   string
-		want []int
-	}{
-		// 新规范: 目录名采用纯 semver 形式 X.Y.Z+N
-		{"21.0.12+8", []int{21, 0, 12, 8}},
-		{"17.0.13+11", []int{17, 0, 13, 11}},
-		{"8.0.502+7", []int{8, 0, 502, 7}},
-		{"8.0.402+6", []int{8, 0, 402, 6}},
-		// 容错: 带 jdk- 前缀的历史输入也能正确解析
-		{"jdk-21.0.12+8", []int{21, 0, 12, 8}},
-		// {distro}-{version} 新目录: 先剥 distro 再解析, distro 字母段不参与
-		{"temurin-21.0.5+11", []int{21, 0, 5, 11}},
-		{"corretto-8.0.502+7", []int{8, 0, 502, 7}},
-	}
-	for _, tt := range tests {
-		got := versionParts(tt.in)
-		if !intSliceEqual(got, tt.want) {
-			t.Errorf("versionParts(%q) = %v, want %v", tt.in, got, tt.want)
-		}
-	}
-}
-
 func TestSemverLess(t *testing.T) {
 	tests := []struct {
 		a, b string
@@ -185,6 +161,13 @@ func TestSemverLess(t *testing.T) {
 		{"21.0.12+8", "21.0.5+11", false}, // 0.12 > 0.5
 		{"21.0.12+7", "21.0.12+8", true},  // 同版本比 build
 		{"21.0.12+8", "21.0.12+8", false}, // 相等不算小于
+
+		// build 号不与多出来的版本段撞位 (委托 app.CompareVersions 之后的修复)
+		{"temurin-21.0.13+9", "temurin-21.0.13.1+2", true},
+		{"temurin-21.0.13.1+2", "temurin-21.0.13+9", false},
+		{"temurin-17.0.21+9", "temurin-17.0.21.1+2", true},
+		{"temurin-jdk8u514-b01", "temurin-jdk8u515-b08", true}, // JDK 8 的 jdk 前缀被剥掉
+		{"temurin-ea-28+9-ea-beta", "temurin-ea-28+26-ea-beta", true},
 
 		// JDK8 的纯 semver 形式: update 号大的更新
 		{"8.0.402+6", "8.0.502+7", true},  // 402 < 502
@@ -208,18 +191,6 @@ func TestSemverLess(t *testing.T) {
 			t.Errorf("semverLess(%q, %q) = %v, want %v", tt.a, tt.b, got, tt.less)
 		}
 	}
-}
-
-func intSliceEqual(a, b []int) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := range a {
-		if a[i] != b[i] {
-			return false
-		}
-	}
-	return true
 }
 
 // TestLegacyToNewName 覆盖旧版 jvm 遗留目录名 → 新纯 semver 形式的映射。

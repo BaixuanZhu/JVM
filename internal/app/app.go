@@ -97,18 +97,46 @@ func httpGet(u, accept string) ([]byte, error) {
 
 // CompareVersions 按语义版本比较两个版本号, 返回 -1/0/1 (a<b / a==b / a>b)。
 //
-// 输入应是干净的版本号 (不含 v 前缀、distro 前缀), 如 "0.6.1" / "21.0.5+11";
-// 调用方负责预处理 (剥 "v"/"V" 前缀)。按非数字字符分段, 逐段 Atoi 比较,
-// 短的版本后续段视为 0。非数字段按 0 处理, 不打断比较。
+// 输入应是干净的版本号 (不含 v 前缀、distro 前缀), 如 "0.6.1" / "21.0.5+11" / "jdk8u514-b01";
+// 调用方负责预处理 (剥 "v"/"V" 前缀)。以第一个 "+" 为界分成版本段与 build 号:
+// 先比版本段 (按非数字字符切段、逐段比较、短的补 0), 相等再比 build 号,
+// 仍相等比 "+" 之后余下的数字段 (如 semeru 的 _openj9-0.48.0 尾巴)。
+// 这样 build 号不会与版本段撞位: 21.0.13+9 小于 21.0.13.1+2, 21+35 小于 21.0.1+12。
+// 发行版特有的归一化 (microsoft 17.35.1、semeru 旧式 8 线) 不在这里做, 由 provider 在比较前处理。
 //
 // 纯函数, 便于表驱动测试。
-//
-// 注: junction 包另有 semverLess, 但它的输入是版本目录名 (含 distro- / jdk- 前缀,
-// 内部先剥前缀), 语义与用途不同, 故保留独立实现; 本函数供纯版本号场景 (如自更新
-// 比对) 使用。
 func CompareVersions(a, b string) int {
-	pa := versionSegments(a)
-	pb := versionSegments(b)
+	coreA, buildA, restA := splitVersion(a)
+	coreB, buildB, restB := splitVersion(b)
+	if c := compareSegments(coreA, coreB); c != 0 {
+		return c
+	}
+	if buildA != buildB {
+		if buildA < buildB {
+			return -1
+		}
+		return 1
+	}
+	return compareSegments(restA, restB)
+}
+
+// splitVersion 以第一个 "+" 为界把版本号拆成三部分: 版本段、build 号 ("+" 后的第一段数字,
+// 没有则视为 0)、余段 ("+" 之后其余的数字段)。没有 "+" 的输入只有版本段。纯函数。
+func splitVersion(s string) (core []int, build int, rest []int) {
+	head, tail, hasPlus := strings.Cut(s, "+")
+	core = versionSegments(head)
+	if !hasPlus {
+		return core, 0, nil
+	}
+	segs := versionSegments(tail)
+	if len(segs) == 0 {
+		return core, 0, nil
+	}
+	return core, segs[0], segs[1:]
+}
+
+// compareSegments 逐段比较两组数字段, 短的一侧后续段视为 0, 返回 -1/0/1。纯函数。
+func compareSegments(pa, pb []int) int {
 	n := len(pa)
 	if len(pb) > n {
 		n = len(pb)

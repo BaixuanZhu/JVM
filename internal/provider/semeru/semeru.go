@@ -393,8 +393,8 @@ func matchVersion(input string, names []string) (int, error) {
 //
 // 已知限制: 旧格式 ReleaseName 里的 "_openj9-0.48.0" 段参与切段比较
 // (字母段中的数字会被切段), 同一 CPU 版本仅 sub-build 不同的过渡期特例
-// (21.0.10+7 与 21.0.10+7.1) 会排反; junction.versionParts 对本地目录
-// 用同款切段, 展示顺序与本地语义一致, 且两者都已被更新版本超越,
+// (21.0.10+7 与 21.0.10+7.1) 会排反; junction.semverLess 对本地目录委托
+// 同一个比较器, 展示顺序与本地语义一致, 且两者都已被更新版本超越,
 // 不做特判 (版本比较的单一事实源在 app, 不在 provider)。
 // 纯函数, 便于表测。
 func releasesToAssets(rels []ghRelease, major int) []*app.Asset {

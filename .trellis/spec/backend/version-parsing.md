@@ -49,14 +49,46 @@ upstream APIs — extend it, not provider-local tests:
 - Kona: `21.0.13.0.3` (5-segment since 2026-10), `17.0.4.1`, `11.0.33`, `8.0.28`
 - Microsoft: LTS only, dotted; **`21.0.13.1-1`** (re-spin label, 2026-11-27: Microsoft re-issued all LTS builds to fix a cacerts vulnerability; the `-N` suffix exists only in the aka.ms label, the CDN zip keeps the original filename — microsoft.go keys version AND sidecar on the aka.ms label); GraalVM: 21/25, dotted; temurin-ea: `28+14-ea-beta`
 
+## Comparison contract
+
+`app.CompareVersions` is the only version comparator. It splits each input at
+the **first `+`** into three parts and compares them in order:
+
+1. **Version segments** — the part before `+`, split on non-digits, compared
+   segment by segment, the shorter side zero-padded (unchanged legacy rule).
+2. **Build number** — the first digit run after `+`; absent means `0`.
+3. **Rest** — the remaining digit runs after the build number (semeru's
+   `_openj9-0.48.0` tail), zero-padded like the version segments; only
+   consulted when the first two parts are equal.
+
+Consequences:
+
+- A build number never collides with an extra version segment:
+  `21.0.13+9 < 21.0.13.1+2`, `21+35 < 21.0.1+12`, `25.0.4+1 < 25.0.4.1`.
+  Inputs without `+`, or with equal version-segment counts, compare exactly
+  as before.
+- `junction.semverLess` is a thin wrapper: it strips the distro / `jdk-`
+  prefix and delegates. Do not re-introduce a second comparator for directory
+  names.
+- Distro-specific normalization is NOT part of the comparator. It belongs to
+  the distro's ordering key (microsoft `17.35.1` ≈ `17.0.0`, semeru's legacy
+  8 line `8uNNN-bNN_…` ≈ `8.0.NNN+NN_…`), applied by the provider before
+  comparing remote "latest" candidates only. Local directory selection stays
+  on the generic rule.
+- Known limitation (unchanged, deliberately not special-cased): digits
+  inside alphabetic tokens still take part in the split, so semeru's
+  transitional `21.0.10+7` vs `21.0.10+7.1` pair sorts in reverse order
+  (the `9` of `openj9` outranks the sub-build digit).
+
 ## Gotchas
 
 - "No dot ⇒ pure major" is a **wrong** predicate (liberica `8u504+1` proved
   it: exact versions silently resolved to latest-of-major). Always all-digits.
 - Loaded DLLs block both delete AND rename of a version dir (see uninstall
   messaging); unrelated to parsing but the same user-facing trap class.
-- `CompareVersions`/`versionSegments` split on non-digits, so dot-less forms
-  compare correctly already — never add provider-local comparison either.
+- `CompareVersions`/`versionSegments` split on non-digits (plus the `+`
+  split described in Comparison contract), so dot-less forms compare
+  correctly already — never add provider-local comparison either.
 - Directory names (`{distro}-{version}`) go through `junction.SplitDistro`
   first; `MajorOfVersion` does not know distro prefixes (`junction.MajorOf`
   composes the two).
