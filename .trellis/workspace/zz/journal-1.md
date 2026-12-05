@@ -170,3 +170,54 @@ P1（internal/checksum）、P2（Asset.Size 尺寸护栏）、M1（disco 客户�
 ### Next Steps
 
 - M2+M3 合并任务：短 PRD 给用户评审，通过后主会话直接写（注册 foojay、删 9 个 legacy 包、老目录名迁移、文档与 CHANGELOG），CI 集成验证
+
+
+## Session 3: foojay 重构：M2+M3 切换完成、合并到 main、预发布 v0.19.0-beta.1
+<!-- trellis-session: v=2 fp=b3d5a7c34029ff30 -->
+
+**Date**: 2026-12-05
+**Task**: foojay 重构：M2+M3 切换完成、合并到 main、预发布 v0.19.0-beta.1
+**Branch**: `main`
+
+### Summary
+
+M2+M3 合并任务由主会话直接写完（不派子代理）：注册 foojay 通用适配器、删除 9 个 legacy 适配器，老写法版本目录自动改名，镜像先探测再用、坏文件回退官方源，文档与 CHANGELOG 定稿；另带预发布支持（预发布 tag 发成 Pre-release，upgrade 与更新检查只认正式版）。用户选择直接合并回 main 再推 main，集成 workflow 在 main 上实跑全过。按用户要求把 ARM64 四家的下载链路补进集成脚本并在 CI 上验证（真实下载不在本机做），随后打了预发布 tag v0.19.0-beta.1 供试用。M2+M3 与父任务归档，foojay 重构收尾。
+
+### Main Changes
+
+- internal/provider/foojay：register.go 注册 10 张 profile，9 个 legacy 包与 parity 标签文件删除
+- internal/app、internal/junction、internal/doctor：老写法对照表、已装目录自动改名、报错提示新写法、doctor 提示
+- internal/jdk：镜像先 HEAD 探测再用，镜像文件内容不对就删掉、回退官方源重下
+- internal/app、internal/upgrade、internal/updatecheck 与发版配置：预发布支持，upgrade 与更新检查只认正式版
+- scripts/integration-test.sh：按切换后的现实更新并新增三个用例，补齐 ARM64 四家的下载链路
+- AGENTS.md、README、spec、CHANGELOG 同步；CHANGELOG 补回被截掉的文件头
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `d5cee02` | feat(release): 支持预发布 tag，upgrade 与更新检查只认正式版 |
+| `a3c882c` | feat(foojay)!: 切换到 foojay 单一数据源，删除 9 个 legacy 适配器 |
+| `ceee305` | feat(junction): 切换前的老写法版本目录自动改名，报错里提示新写法 |
+| `e1be135` | feat(jdk): 镜像先探测再用，镜像文件内容不对就回退官方源重下 |
+| `afe440b` | test(scripts): 集成脚本按 foojay 切换后的现实更新，新增两个用例 |
+| `c60ac69` | docs: 下载源切换后的文档与 CHANGELOG 定稿 |
+| `fce4681` | refactor: 清掉切换后失效的构建标签与注释 |
+| `b40d09b` | Merge feat/foojay-switch: 切换到 foojay 单一元数据源 + 预发布支持 |
+| `ce9be00` | test(scripts): 集成脚本补齐 ARM64 四个发行版的下载链路 |
+| `0f4e6c5` | docs: CHANGELOG 定稿 v0.19.0-beta.1 (Unreleased 落段 + compare 链接) |
+
+### Testing
+
+- [OK] 本机 make fmt / vet / test-race 全过，CI 单元测试 job 全过
+- [OK] 集成 workflow：run 47530306164（b40d09b，110 步）与 run 47532801662（0f4e6c5，113 步、157 处断言、0 失败）全过
+- [OK] 发版流水线 run 47532750867：v0.19.0-beta.1 发成 Pre-release，资产齐全，/releases/latest 仍是 v0.18.2
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 用户试用 v0.19.0-beta.1；反馈的问题修完后打正式版 v0.19.0（CHANGELOG 的 beta 段落并入正式段落）
+- 本地分支 feat/foojay-switch 已合并，可删
