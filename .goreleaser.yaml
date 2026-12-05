@@ -98,6 +98,12 @@ checksum:
   name_template: "checksums.txt"
 
 release:
+  # tag 带 SemVer 预发布后缀 (v0.19.0-beta.1 / v0.19.0-rc.1) 时发成 GitHub 的 Pre-release。
+  # goreleaser 的默认值是 false——不写这个键, 预发布 tag 会被发成正式版; auto = 按 tag 里的预发布后缀
+  # 判定 (v2.19.0 的 release 管线读解析出来的 SemVer.Prerelease)。预发布版同时被强制不标成 latest,
+  # /releases/latest 不返回它——所以 jvm upgrade、启动时的更新检查、install.ps1 (走 releases/latest/download/)
+  # 都只会拿到正式版。
+  prerelease: auto
   extra_files:
     - glob: dist/jvm-windows-amd64-setup.exe
     - glob: dist/jvm-windows-arm64-setup.exe

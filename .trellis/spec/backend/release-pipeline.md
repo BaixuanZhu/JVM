@@ -77,3 +77,16 @@ checksum:
 **Fix**: remove the entry via `internal/env.RemoveFromUserPath` (one-off `go run` main inside the repo — type-preserving registry write + broadcast). Do NOT `setx`/PowerShell-direct-write PATH (type truncation/downgrade risk).
 
 **Prevention**: always run snapshot/dist binaries with `JVM_NO_BOOTSTRAP=1` (+ `JVM_HOME` pointing at a temp dir when you want full isolation). A single deliberate bare run is the only way to *verify* bootstrap-on semantics — plan its cleanup in the same step.
+
+## Pre-releases (2026-12-05)
+
+**Contract**
+
+- Tag shape: stable `vX.Y.Z`; pre-release `vX.Y.Z-<semver pre-release>` (`v0.19.0-beta.1`, `-rc.1`, `-alpha.1`). `release.yml` validates the shape (`^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$`) before any build runs.
+- `.goreleaser.yaml` sets `release.prerelease: auto` **explicitly**. Verified against the v2.19.0 source (`internal/pipe/release/release.go`): the default is NOT auto — with no key, `ctx.PreRelease` stays false and a `-beta.N` tag ships as a regular release. With `auto`, `ctx.PreRelease = true` iff the parsed `Semver.Prerelease` is non-empty; `internal/client/github.go` then forces `make_latest = "false"` for pre-releases.
+- Consumers only ever see stable releases: `/releases/latest` excludes pre-releases, so `jvm upgrade`, the startup update check (`internal/updatecheck`) and `install.ps1` (`releases/latest/download/`) are unaffected. `internal/upgrade.stableVersion` additionally rejects a response carrying `prerelease: true` / `draft: true`.
+- Comparing jvm's own version numbers uses `app.CompareReleaseVersions` (pre-release < same-number stable, > older stable; `git describe` dev builds are newer than their tag). Never `CompareVersions` for this: it is the JDK comparator and treats `-beta.1` as a larger version.
+- Pre-release builds are installed by manual download from the Releases page. No `upgrade --pre`; never submit a pre-release to winget / scoop.
+- CHANGELOG section heading for a pre-release: `## [0.19.0-beta.1] - YYYY-MM-DD` (`scripts/gen-release-header.sh` looks up `## [<version>]`).
+
+**Validation**: `goreleaser check`; `make installer VERSION=0.19.0-beta.1` (NSIS accepts the suffix, verified 2026-12-05); tests `TestCompareReleaseVersions` (app), `TestStableVersion` (upgrade), `TestCheckPrereleaseCurrent` (updatecheck).

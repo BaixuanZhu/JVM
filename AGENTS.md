@@ -35,6 +35,8 @@ CI（`.github/workflows/ci.yml`）：push 到 main / PR 每次跑单元测试（
 - 提交信息用 Conventional Commits（中文描述），历史风格参考：`feat(jdk): ...` / `fix(shell): ...` / `docs: ...` / `refactor: ...`；可选 scope 用对应包名。
 - 发版：打 tag（`git tag vX.Y.Z && git push --tags`）→ CI 自动编 + 发 Release；管线改动后可 `gh workflow run release.yml --ref main` 手动触发 snapshot 演练（全链路但不建 Release 不发版）；详见下文 Setup / Hard constraints。
 
+**预发布版**（2026-12-05 起）：tag 带 SemVer 预发布后缀（`vX.Y.Z-beta.N` / `-rc.N` / `-alpha.N`）即预发布版。`.goreleaser.yaml` 的 `release.prerelease: auto` 按 tag 的预发布后缀把它发成 GitHub 的 **Pre-release**（goreleaser 的默认值是 `false`，不写这个键，预发布 tag 会被发成正式版）；预发布版不会被标成 latest，`/releases/latest` 不返回它，所以 `jvm upgrade`、启动时的更新检查（`internal/updatecheck`）与 `install.ps1` 都只会拿到正式版——`upgrade` 另外拒绝带 `prerelease` / `draft` 的响应。预发布版只从 Releases 页手动下载安装，不提供 `upgrade --pre`；不向 winget / scoop 提交。发版 workflow 在跑构建之前先校验 tag 的形状。jvm 自身发版号的比较用 `app.CompareReleaseVersions`（预发布版小于同号的正式版、大于更早的正式版；git describe 的开发构建比它的 tag 新），**不要用 `CompareVersions`**——那是 JDK 版本号的比较器，会把 `-beta.1` 当成更大。CHANGELOG 里预发布版单独一段 `## [0.19.0-beta.1] - 日期`。
+
 ## Architecture
 
 命令路由在 `main.go`（纯 switch，无框架），各子命令实现在 `cmd` 包（编排层：解析参数 → 调底层包 → 输出；`cmd.go` 主体 + 按命令分文件 `exec.go`/`outdated.go`/`auto.go`/`update.go`/`rc.go`（rc 文件消费侧共享逻辑）），基础设施按职责拆在 `internal/`：

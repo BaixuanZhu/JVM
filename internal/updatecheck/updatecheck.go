@@ -6,7 +6,7 @@
 //     未超过 24h 直接跳过, 不打 GitHub API, 避免拖慢每次启动。
 //   - 全程静默: 网络失败、解析失败一律忽略, 绝不阻断主命令 (更新检查是
 //     "锦上添花", 不能因为查不到版本而让 jvm use 等命令报错)。
-//   - 只依赖 app 基础设施层 (版本号、HTTP、CompareVersions、LatestGitHubTag),
+//   - 只依赖 app 基础设施层 (版本号、HTTP、CompareReleaseVersions、LatestGitHubTag),
 //     不依赖 upgrade 包 —— 更新检查只做 "查+比+提示", 不执行升级动作,
 //     职责与 upgrade 的 "下载+替换 exe" 分离。
 package updatecheck
@@ -67,7 +67,9 @@ func check(repo, current string, interval time.Duration, now time.Time,
 	}
 
 	latest := stripV(tag)
-	if app.CompareVersions(current, latest) < 0 {
+	// 发版号的比较 (预发布版 < 同号正式版) 用 CompareReleaseVersions: 装了预发布版的用户在同号的正式版
+	// 出来之前不该被提示"升级"到更旧的正式版, 出来之后要能被提示。/releases/latest 本身不返回预发布版。
+	if app.CompareReleaseVersions(current, latest) < 0 {
 		print("jvm 有新版本 %s (当前 %s), 运行 jvm upgrade 升级\n", tag, current)
 	}
 	writeLastCheck(now)

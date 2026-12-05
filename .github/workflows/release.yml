@@ -10,6 +10,8 @@
 #   checksums.txt                 GNU sha256sum 文本格式 (只含两个 zip, upgrade/install.ps1 消费)
 #   install.ps1                   一行安装脚本
 # 单测 gate 在 goreleaser before hooks (go vet + go test), 红则中止不发版。
+# 预发布: tag 带 SemVer 预发布后缀 (v0.19.0-beta.1 / v0.19.0-rc.1) 时发成 Pre-release
+#   (.goreleaser.yaml 的 prerelease: auto); jvm upgrade 与启动时的更新检查只认正式版。
 
 name: release
 
@@ -34,6 +36,19 @@ jobs:
         with:
           # 完整历史: goreleaser 需 tag 推导版本号与默认 changelog 的提交范围
           fetch-depth: 0
+
+      - name: 校验 tag 的形状
+        # 正式版 vX.Y.Z; 预发布版 vX.Y.Z-<后缀> (如 v0.19.0-beta.1 / v0.19.0-rc.1), 由 goreleaser 的
+        # prerelease: auto 发成 Pre-release。形状不对的 tag 在跑任何构建之前就拦下。
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::tag ${tag} 不是 vX.Y.Z 或 vX.Y.Z-<预发布后缀> (如 v0.19.0-beta.1)"
+            exit 1
+          fi
+          echo "tag ${tag} 形状正确"
 
       - name: Set up Go
         uses: actions/setup-go@v7
