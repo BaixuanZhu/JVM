@@ -91,6 +91,18 @@ expect_silent() {
     fi
 }
 
+# expect_absent <描述> <不该出现的子串>: 断言 LAST_OUT 不含该子串 (与 expect 相反)。
+expect_absent() {
+    local desc="$1" needle="$2"
+    if printf '%s' "$LAST_OUT" | grep -q -- "$needle"; then
+        echo "  ✗ $desc" >&2
+        echo "    输出不该含: $needle" >&2
+        printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+        exit 1
+    fi
+    echo "  ✓ $desc"
+}
+
 # run_fail <描述> <jvm args...>: 跑 jvm 命令, 期望它失败 (退出非 0); 成功则测试失败。
 # 失败输出仍存 LAST_OUT, 可用 expect 断言错误消息内容。供负向用例 (未知 distro 等)。
 run_fail() {
@@ -160,18 +172,29 @@ expect "java -version 实跑成功" "version"
 run "5a. home: 输出 JAVA_HOME 路径" home
 expect "home 指向 current" "current"
 
-# 覆盖全部 6 个 provider 的下载 + 校验路径:
-#   corretto/microsoft/zulu/graalvm 走 SHA256, liberica 走 SHA1 (多算法校验真实用例)。
-run "6a. install corretto@21 (SHA256, CloudFront)" install corretto@21
+# 各发行版的下载 + 校验路径。元数据 (版本列表、直链) 全部来自 foojay Disco API, 校验和按发行版取官方来源:
+#   corretto@21 是该大版本的最新 patch, 命中 Corretto 官方索引 → SHA256; microsoft 走 aka.ms 的 .sha256sum.txt;
+#   zulu / liberica / graalvm 取 foojay 列表里的官方内联值 (liberica 只有 sha1, 是多算法校验的真实用例;
+#   graalvm 没有内联值时取 Oracle 的 .sha256 旁路)。
+run "6a. install corretto@21 (SHA256, Corretto 官方索引)" install corretto@21
 expect "corretto 安装完成" "安装完成"
+
+# Corretto 的历史版本 (不是该大版本的最新 patch) 没有官方校验和——官方索引只收最新 patch。默认"警告并继续",
+# 不设开关: 明示提示 + 尺寸与 zip 结构护栏, 不打印"校验 ... 通过"。
+run "6a2. install corretto@21.0.5.11.1 (历史版本, 无官方校验和)" install corretto@21.0.5.11.1
+expect "corretto 历史版本安装完成" "安装完成"
+expect "无校验和的明示提示" "没有官方校验和，跳过完整性校验（只核对了尺寸与 zip 结构）"
+expect_absent "无校验和时不打印校验通过" "校验 SHA256"
+run "6a3. uninstall corretto@21.0.5.11.1" uninstall corretto@21.0.5.11.1 -y
+expect "corretto 历史版本已卸载" "已卸载"
+
 run "6b. install microsoft@21 (SHA256, aka.ms 旁路)" install microsoft@21
 expect "microsoft 安装完成" "安装完成"
-run "6c. install zulu@21 (SHA256, Azul 详情端点)" install zulu@21
+run "6c. install zulu@21 (SHA256, 官方内联值)" install zulu@21
 expect "zulu 安装完成" "安装完成"
-run "6d. install liberica@21 (SHA1, BellSoft)" install liberica@21
+run "6d. install liberica@21 (SHA1, 官方内联值)" install liberica@21
 expect "liberica 安装完成" "安装完成"
-# GraalVM: Oracle CDN 无 API, HEAD 顺序探测最新 patch + .sha256 旁路校验。
-run "6e. install graalvm@21 (SHA256, Oracle CDN 探测)" install graalvm@21
+run "6e. install graalvm@21 (SHA256, 官方内联值或 Oracle .sha256 旁路)" install graalvm@21
 expect "graalvm 安装完成" "安装完成"
 
 run "6f. available graalvm: 大版本列表" available graalvm
@@ -199,12 +222,11 @@ expect "EA 已卸载" "已卸载"
 run "6k. use 切回 temurin@21" use temurin@21
 expect "切回 temurin" "已切换"
 
-# --- 三发行版 GitHub releases provider (semeru/dragonwell/kona) ---
-# 元数据走 api.github.com (未认证 60 次/h/IP); CI runner 独立配额, 本块约 20 发, 远低于限额。
-# 本地手跑注意: 若本机配额被耗尽, available 的「最新版本」列会变 N/A, install 会 403。
-# kona 校验两源逐版本取最强: 21.0.11 命中官方索引 kona-v1.json → SHA256;
-#   最新版 (索引滞后 1~2 季度) → GitHub release 的 .md5 旁路 → MD5。
-#   若索引日后滚动把 21.0.11 挤出保留窗 (需 ≥8 个更新版本), 把此处换成当时仍在索引内的版本。
+# --- semeru / dragonwell / kona (元数据同样来自 foojay) ---
+# 校验和: semeru、dragonwell 取各自 GitHub release 的 .sha256.txt 旁路; kona 两源逐版本取最强——
+#   命中官方索引 kona-v1.json 的走 SHA256, 索引滞后 1~2 季度的最新版走 release 的 .md5 旁路 (MD5)。
+#   若索引日后滚动把 21.0.11 挤出保留窗, 把 6q 换成当时仍在索引内的版本。
+# 版本名取自发行包的文件名 (2026-12-05 起): dragonwell 是点分的五段 (21.0.13.1.29.1), 不再带 +。
 run "6l. available semeru: 大版本表" available semeru
 expect "semeru 大版本表" "可安装的大版本"
 expect "semeru 21 行有具体版本号" "21.0."
@@ -215,10 +237,14 @@ run "6n. available kona: 大版本表" available kona
 expect "kona 大版本表" "可安装的大版本"
 expect "kona 21 行有具体版本号" "21.0."
 
-run "6o. install semeru@21 (SHA256, IBM GitHub releases)" install semeru@21
+# 切换到 foojay 时 kona / dragonwell / semeru 的部分版本名换了写法: 老写法解析不到时提示新写法, 不下载。
+run_fail "6n2. install kona@8.0.11 (切换前的老写法)" install kona@8.0.11
+expect "老写法的报错提示新写法" "8.0.11.b2"
+
+run "6o. install semeru@21 (SHA256, release 的 .sha256.txt 旁路)" install semeru@21
 expect "semeru 安装完成" "安装完成"
 expect "semeru 走 SHA256 校验" "校验 SHA256"
-run "6p. install dragonwell@21 (SHA256, Alibaba GitHub releases)" install dragonwell@21
+run "6p. install dragonwell@21 (SHA256, release 的 .sha256.txt 旁路)" install dragonwell@21
 expect "dragonwell 安装完成" "安装完成"
 expect "dragonwell 走 SHA256 校验" "校验 SHA256"
 run "6q. install kona@21.0.11 (SHA256, 官方索引命中)" install kona@21.0.11
@@ -235,7 +261,7 @@ expect "dragonwell 输出 Dragonwell" "Dragonwell"
 run "6u. exec kona@21 -- java -version" exec kona@21 -- java -version
 expect "kona 输出 TencentKona" "TencentKona"
 
-# 五段版本目录名 (dragonwell-21.0.12.0.12+8) 过 junction 切换
+# 点分的五段版本目录名 (dragonwell-21.0.13.1.29.1) 过 junction 切换
 run "6v. use 切到 dragonwell (五段版本目录 junction)" use dragonwell@21
 expect "dragonwell 已切换" "已切换"
 run "6w. use 切回 temurin@21" use temurin@21
@@ -293,8 +319,8 @@ run_fail "13. exec: 未安装版本 fail-fast" exec zulu@99 -- java -version
 expect "提示先安装" "先安装"
 
 # --- available / outdated: 真实 API 查询 ---
-# available 打各 provider 的 Available 端点 (install 只覆盖 Resolve, outdated 只覆盖
-# LatestPatch, 这个端点各发行版独立), 与 outdated 一样只断言稳定表头防上游抖动。
+# available 打 foojay 的列表接口并取各大版本的最新版本 (install 只覆盖 Resolve, outdated 只覆盖
+# LatestPatch), 与 outdated 一样只断言稳定表头防上游抖动。
 run "14. available: 查询可安装大版本 (真实 API)" available
 expect "available 打印大版本表" "可安装的大版本"
 # 已装列只依赖本地安装状态 (步骤 2 已装 temurin 21), 不随上游抖动
