@@ -55,7 +55,7 @@
 - [x] AC2（R1）本机 `available <distro> --json --refresh` 对 10 张 profile × 2 个架构的大版本集合，与 M1 live 对拍的 lists 档逐个相同。
 - [x] AC3（R2）镜像探测的三个条件各有单测；镜像文件校验失败、尺寸失败都回退官方，各有单测。
 - [x] AC4（R3）三类改名的迁移各有单测；表里没有的目录不动且 `doctor` 有提示；老写法报错带新写法。
-- [ ] AC5（R4）集成脚本在 CI 上实跑通过（新增用例包含在内）。**待推送后触发 CI。**
+- [x] AC5（R4）集成脚本在 CI 上实跑通过（新增用例包含在内）。
 - [x] AC6（R5）AGENTS.md、README、两份 spec、CHANGELOG 定稿，CHANGELOG 覆盖设计 §5.10 的每一行。
 - [x] AC7 `make fmt`、`make vet`、`make test`、`make test-race` 通过。
 - [x] AC8（R6）版本比较的表测覆盖「beta < 同号正式版」「beta > 更早的正式版」「rc > beta」「alpha < beta」；当前是更新的预发布版时 `upgrade` 不降级；响应带 `prerelease: true` 时拒绝当成正式版；`.goreleaser.yaml` 过 `goreleaser check`。
@@ -94,6 +94,17 @@
 - AC8：`TestCompareReleaseVersions`（含点名的四组次序与开发构建）、`TestUpgradeDecisionForPrereleaseCurrent`、`TestStableVersion`、`TestCheckPrereleaseCurrent`；`goreleaser check` 通过；`prerelease: auto` 的判定依据是钉住的 goreleaser v2.19.0（tag 带预发布后缀才标 Pre-release，默认值是 false）。GitHub 上的 Pre-release 标记本身要到第一个预发布 tag 才会实跑。
 - 集成脚本的只读预检（防 CI 红在写死的版本号上）：`corretto@21.0.5.11.1`、`kona@21.0.11`、`temurin@21.0.2+13` 都在现网列表里且都不是所在大版本的最新 patch；Kona 官方索引的 21 线只到 `21.0.11`，所以 6q（`21.0.11` → SHA256）与 6r（`kona@21` = `21.0.13.1` → MD5 旁路）的断言成立；`jvm upgrade` 的断言「最新版本」在「已是最新 / 比最新正式版还新 / 下载更新」三个分支都会打印。脚本本身只做过 `bash -n`，实跑在 AC5。
 
+合并与 CI（2026-12-05）：
+
+- `git merge --no-ff` 合并提交 `b40d09b`（合并后的树与分支逐字节相同），main 推到 origin（`e964520..b40d09b`，22 个提交）；特性分支没有推。
+- 推送后手动触发 CI（[run 47530306164](https://github.com/BaixuanZhu/JVM/actions/runs/47530306164)，`b40d09b`）：单元测试与集成测试两个 job 都通过。
+- AC5 的证据：集成脚本 110 步、150 处 ✓、0 处失败，跑到最后一步（39. upgrade）。新增的 6a2 / 6a3（corretto 历史版本安装 + 无校验和提示 + 卸载）与 6n2（`kona@8.0.11` 报错并提示 `8.0.11.b2`）都在其中；kona `21.0.11` 走 SHA256、`kona@21` 走 MD5 的断言成立。
+
+合并之后的补笔：
+
+- 用户要求「真实下载走集成测试，不在本机」：集成脚本补上 ARM64 四个发行版（temurin / microsoft / zulu / liberica）的下载链路，逐家断言校验算法（`ce9be00`；AGENTS.md 同步记下这条规矩）。在 main 上实跑（[run 47532801662](https://github.com/BaixuanZhu/JVM/actions/runs/47532801662)，`0f4e6c5`）：113 步、157 处 ✓、0 处失败，四家的 ARM64 用例都通过。
+- 预发布版 `v0.19.0-beta.1`：tag 在 `0f4e6c5`（Go 代码与 `b40d09b` 相同），发版流水线 [run 47532750867](https://github.com/BaixuanZhu/JVM/actions/runs/47532750867) 通过，GitHub 标成 Pre-release，资产齐全，正文取自 CHANGELOG 的 `0.19.0-beta.1` 段落；`/releases/latest` 仍是 `v0.18.2`。落段时发现 `c60ac69` 改写 Unreleased 时把 CHANGELOG 的文件头截掉了，一并补回（`0f4e6c5`）。
+
 ## 评审记录（2026-12-05）
 
 - **镜像文件校验失败回退官方源（R2 第二条）：做。** 用户原话：“校验和对不上就删掉镜像下来的文件，自动改从官方源下一次，这个没问题。”
@@ -101,6 +112,7 @@
 - R6 的两个默认做法（放进本任务、单独一个提交；预发布版只从 Releases 页手动下载，不提供 `upgrade --pre`）用户未提异议，按默认执行。
 - 用户确认了上面第一条、对 PRD 其余内容未提异议，据此开工。
 - **推送仍需单独授权**：集成脚本只能在 CI 上跑（本机跑会改注册表和 PATH），做完要把分支推到 origin 再触发 CI，一共 21 个提交会上去（main 上积压的 12 个 + 分支上的 9 个），main 分支本身等合并后再推。
+- 实际走法（用户 2026-12-05 决定）：不推特性分支，直接合并回 main 再推 main；归档与记日志的后续推送、集成脚本红灯时的修复推送一并授权。
 ## Out of Scope
 
 - P3（CI 金丝雀与镜像健康）：用户同意从本轮拿掉。

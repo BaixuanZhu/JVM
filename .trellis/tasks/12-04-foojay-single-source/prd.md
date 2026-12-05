@@ -37,7 +37,7 @@
 | D9 | 大版本列表 | 有包就列：LTS 与 STS 一视同仁，不看维护状态、不设下限，每行显示最新 patch。JDK 6 / 7 照列（2026-12-04 晚确认） |
 | D10 | `CompareVersions` 修复 | 随本次重构的版本发布，不单独出补丁版 |
 
-尚未落定、但不阻塞当前子任务的（2026-12-05）：只剩关闭镜像的配置值（暂定 `mirror = "none"`，design 附录 B 的 Q2），在 M1 或 M2 规划时确认。已决定（2026-12-05）：Q3 不给 zulu 补 Azul Metadata API，接受"警告并继续"（"不要平白增加复杂度"）；Q4（temurin 8u302 / 8u342）保持取原包；Q5 版本名只用列表返回的字段，不为取名调 `/ids`。
+已决定（2026-12-05）：Q2 关闭镜像的配置值是 `mirror = "none"`（随 M1 落定）；Q3 不给 zulu 补 Azul Metadata API，接受"警告并继续"（"不要平白增加复杂度"）；Q4（temurin 8u302 / 8u342）保持取原包；Q5 版本名只用列表返回的字段，不为取名调 `/ids`。截至 2026-12-05 没有待决项。
 
 ## 子任务地图
 
@@ -48,8 +48,8 @@
 | P2 下载尺寸护栏（与 M0 并行） | `12-05-foojay-p2-size-guard` | **已完成并归档**（2026-12-05）：提交 `bb1c18d`；验收后补了官方源也没过尺寸核对时的本地安装出路提示 | `app.Asset.Size` 字段；下载后尺寸不符按"该源失败"处理：来自镜像则删文件回退官方，来自官方则删文件报错；httptest 表测 | 切换之前没有 provider 填 `Size`（0 表示未知，跳过核对），新逻辑只能靠单测覆盖，端到端要等 M2 |
 | M1 基建 | `12-05-foojay-m1-infrastructure` | **已完成并归档**（2026-12-05）：提交 `9738b12`；live 对拍两档 10 张 profile × 2 个架构违规 0（报告在归档任务目录 `archive/2026-12/`） | disco 客户端；通用适配器（暂不进全局注册表），在适配器里对接 P1 的取数与 P2 的 `Size`；来源链三类错误的去向；live 对拍（lists 档 + resolve 档） | foojay 对高频 `/ids` 的限流（resolve 档并发压到 4 路）；legacy 一侧的 GitHub 额度；Q2（`mirror = "none"`）在此落定 |
 | P3 CI 金丝雀与镜像健康（与 M1 并行） | 待创建，轻量 | 未创建；**2026-12-05 用户同意从本轮拿掉**，切换之后再考虑 | 每周一次的 workflow：temurin、microsoft、zulu 三家的厂商官方最新对 `jvm available <distro> --json`；清华镜像各文件的 HEAD 探测 | 切换前后 `available` 的大版本行数不同（zulu 4 行变 22 行），比对只取两边都列出的大版本 |
-| M2 切换 |  `12-05-foojay-m2-switch` |  **已创建，短 PRD 待用户评审**（2026-12-05 用户同意与 M3 合并：由主会话直接写、不派子代理，验证靠 CI 集成测试） | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 用户可见变化漏写 CHANGELOG |
-| M3 收尾 |  并入 `12-05-foojay-m2-switch` |  不单独建（2026-12-05 用户同意） | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
+| M2 切换 |  `12-05-foojay-m2-switch` |  **已完成并归档**（2026-12-05）：分支 `feat/foojay-switch` 上 9 个提交，`--no-ff` 合并提交 `b40d09b`；集成 workflow 在合并后的 main 上实跑通过（run 47530306164；补上 ARM64 四家的下载链路后 run 47532801662 也全过）。另带一项用户新增的需求：预发布支持（预发布 tag 发成 Pre-release，`upgrade` 与更新检查只认正式版） | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 已闭环：CHANGELOG 对照 design §5.10 逐行核过 |
+| M3 收尾 |  并入 `12-05-foojay-m2-switch` |  不单独建（2026-12-05 用户同意）；随 M2 一并完成 | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
 
 ### 执行顺序与并行
 
@@ -91,21 +91,21 @@
 
 ## 父任务收尾职责（全部子任务归档后）
 
-- [ ] 跨子任务验收逐条闭环，确认 M0 的对拍报告与 M1 的 live 对拍结论仍然成立
-- [ ] `AGENTS.md` 全面同步：架构（provider 目录列表）、Security considerations（校验和模型与 Corretto 历史版本例外）、网络端点清单（去掉不再访问的域名，加上 `api.foojay.io`）、Known gotchas（对拍夹具与 `parity` build tag）
-- [ ] `.trellis/spec/backend/` 同步：`version-parsing.md` 的比较契约与 profile 命名约定，`query-cache.md` 的变化（如有）
-- [ ] `CHANGELOG.md` 按 design §5.10 定稿
-- [ ] 发版前在待发布提交上实跑集成 workflow（沿用既有发版门禁）；何时打 tag 由用户决定
+- [x] 跨子任务验收逐条闭环，确认 M0 的对拍报告与 M1 的 live 对拍结论仍然成立（各子任务 PRD 的验收项全部勾选；`TestParityOffline` 在合并后的代码上仍是零违规；切换后的现网验证见 M2 的执行记录与 CI run 47530306164）
+- [x] `AGENTS.md` 全面同步：架构（provider 目录列表）、Security considerations（校验和模型与 Corretto 历史版本例外）、网络端点清单（去掉不再访问的域名，加上 `api.foojay.io`）、Known gotchas（对拍夹具；`parity` build tag 已随采集 harness 一起删除，文中写的是现状）
+- [x] `.trellis/spec/backend/` 同步：`version-parsing.md` 的比较契约与 profile 命名约定；`query-cache.md` 的契约与下载源实现无关，无需改。另新增 `release-pipeline.md` 的预发布约定
+- [x] `CHANGELOG.md` 按 design §5.10 定稿
+- [x] 发版前在待发布提交上实跑集成 workflow（沿用既有发版门禁）：2026-12-05 在 `b40d09b` 上实跑通过；预发布版 `v0.19.0-beta.1`（tag 在 `0f4e6c5`，Go 代码与 `b40d09b` 相同）已发布为 Pre-release 供试用，正式版何时打由用户决定
 
 ## Acceptance Criteria（父任务）
 
-- [ ] M0–M3 与并行任务 P1、P2、P3 全部完成并归档
-- [ ] `internal/provider/` 下 9 个 legacy 包及其测试全部删除，`main.go` 只空白导入 `jvm/internal/provider/foojay`
-- [ ] 对拍门禁在删除 legacy 之前通过，报告可查
-- [ ] 10 个发行版在 x64 下的 install / use / list / doctor / uninstall / available / outdated / update 链路，以及 ARM64 支持的 4 个发行版的下载链路，集成测试全绿
-- [ ] `make fmt` / `make vet` / `make test` / `make test-race` 全绿
-- [ ] design §5.10 列出的每一处用户可见变化都出现在 `CHANGELOG.md`
-- [ ] `AGENTS.md` 与 `.trellis/spec/` 同步完成
+- [x] M0–M3 与并行任务 P1、P2 全部完成并归档（P3 经用户同意于 2026-12-05 从本轮拿掉，不再创建）
+- [x] `internal/provider/` 下 9 个 legacy 包及其测试全部删除，`main.go` 只空白导入 `jvm/internal/provider/foojay`
+- [x] 对拍门禁在删除 legacy 之前通过，报告可查（M0 的离线对拍报告与 M1 的 live 对拍报告在 `archive/2026-12/` 的对应任务目录）
+- [x] 10 个发行版在 x64 下的 install / use / list / doctor / uninstall / available / outdated / update 链路，以及 ARM64 支持的 4 个发行版的下载链路，集成测试全绿（x64 全链路与 ARM64 四家的下载链路：CI run 47532801662，`0f4e6c5`，113 步、157 处断言、0 失败；此前在 `b40d09b` 上的 run 47530306164 也全过）
+- [x] `make fmt` / `make vet` / `make test` / `make test-race` 全绿（本机与 CI 的单元测试 job）
+- [x] design §5.10 列出的每一处用户可见变化都出现在 `CHANGELOG.md`
+- [x] `AGENTS.md` 与 `.trellis/spec/` 同步完成
 
 ## Out of Scope
 
@@ -117,4 +117,4 @@
 
 - M0 把 `CompareVersions` 修复与 profile 纯规则层放了进去（v2 初稿把它们排在 M1）。理由是对拍需要有被拍的对象，而规则层不过网，正好可以在录制数据上先验证。这是提请用户确认的规划决定之一。
 - "有包就列"的具体后果（zulu 列出 JDK 6 / 7，共 22 行；graalvm 7 行；ARM64 下不再有 N/A 行）见 design §5.7、§5.10。用户已于 2026-12-04 晚确认：JDK 6 / 7 有包就列，不设下限。
-- P1、P2、P3 是 2026-12-04 晚规划执行顺序时拆出来的。P1、P2 已于 2026-12-05 经用户同意创建，PRD 已写，等用户评审后再 `task.py start`；P3 在 M0 验收后、M1 开工时创建。
+- P1、P2、P3 是 2026-12-04 晚规划执行顺序时拆出来的。后续：P1、P2 已于 2026-12-05 完成归档；P3 经用户同意于 2026-12-05 从本轮拿掉。
