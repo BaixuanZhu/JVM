@@ -77,7 +77,21 @@ junction 是 NTFS 的 reparse point，创建时不校验 `SeCreateSymbolicLinkPr
 | Tencent Kona | `kona` | 无 |
 | IBM Semeru（OpenJ9） | `semeru` | 无 |
 
-十家的下载 API 形态各不相同：indexmap JSON、两步元数据查询、只给 SHA1 的校验、需要 CDN 顺序探测才能拿到资产、GitHub releases 旁路校验。这些差异统一收敛在 `internal/provider/` 的 `Provider` 接口之后。
+所有发行版的版本元数据都取自同一个来源：[foojay Disco API](https://api.foojay.io/swagger/foojay-discoapi-3.0/)。`internal/provider/foojay/` 里只有一个通用适配器，靠每家一张很小的 profile 参数化：接受哪些包、版本怎么命名、官方校验和从哪里取。安装包与校验和仍然取自各厂商自己的服务器——除 Liberica（官方只给 SHA1）和尚未进入 Kona 官方校验和索引的 Kona 版本（取 MD5 旁路）之外，都用 SHA256。
+
+`jvm available <发行版>` 列出当前架构下有包的全部大版本，LTS 与非 LTS 一视同仁，每行是它的最新 patch；`-a` 列出完整历史。
+
+有两类包没有官方校验和，安装时明示提示并改以字节数核对：不是所在大版本最新 patch 的 Corretto（Amazon 的校验和索引只收最新 patch），以及 zulu 的 17 个老版本。其余的包安装前都经过校验和核对。
+
+版本名跟随厂商自己的安装包文件名。2026-12-05 起有三家的写法变了：
+
+| 发行版 | 旧写法 | 现在的写法 |
+|---|---|---|
+| Dragonwell | `21.0.13.1.14+2`、`11.0.32.28` | `21.0.13.1.14.2`、`11.0.32.28.9` |
+| Kona（重建包） | `17.0.4.1`、`11.0.16.1`、`8.0.11` | `17.0.4.b2`、`11.0.16.b2`、`8.0.11.b2` |
+| Semeru | `8u352-b08-openj9-0.35.0` | `8u352-b08_openj9-0.35.0` |
+
+已安装的旧写法目录会在 jvm 下一次运行时自动改名；`.jvmrc` 里留着旧写法会报错，并告诉你新写法。
 
 ## 设计决策
 
@@ -87,7 +101,8 @@ junction 是 NTFS 的 reparse point，创建时不校验 `SeCreateSymbolicLinkPr
 | junction 创建 | 原生 `FSCTL_SET_REPARSE_POINT` | 不调 `cmd.exe`，无注入面 |
 | 当前终端生效 | 启动时注入 shell wrapper | 子进程改不了父进程环境 |
 | `PATH` 注入 | `HKCU\Environment` + 广播 `WM_SETTINGCHANGE` | `setx` 会截断长 `PATH` |
-| 下载源 | Temurin 走清华镜像，失败回退官方 CDN | 国内快，镜像滞后也不会错 |
+| 下载源 | Temurin 走清华镜像（用前先探测，文件有问题就回退），失败回退官方 CDN | 国内快，镜像坏了也不会装不上 |
+| 版本元数据 | foojay Disco API，一个适配器加每家一张 profile | 十个发行版一条代码路径，不再各写一套厂商 API |
 | 发行版 | 九家加 Temurin EA | 全部提供纯 zip，不必解包 MSI |
 
 ## 构建
@@ -100,7 +115,7 @@ make build-dist  # 发行构建，保留启动自举
 make installer   # NSIS 安装包，需要 scoop install nsis
 ```
 
-发版产物由 GoReleaser 生成。推一个 `v*` 标签会触发工作流。
+发版产物由 GoReleaser 生成。推一个 `v*` 标签会触发工作流。`vX.Y.Z-beta.N` 或 `-rc.N` 标签发出来的是 GitHub 的预发布版；`jvm upgrade` 只认正式版，预发布版请从 Releases 页手动下载安装。
 
 ## 许可
 

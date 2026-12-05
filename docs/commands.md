@@ -145,6 +145,7 @@ Optional, at `~/.jvm/config.toml`:
 
 ```toml
 # Download mirror (default: Tsinghua TUNA; only Temurin uses it)
+# "none" skips the mirror and downloads straight from the vendor.
 mirror = "https://mirrors.tuna.tsinghua.edu.cn/Adoptium"
 
 # Target architecture, defaults to the architecture of the jvm binary itself.

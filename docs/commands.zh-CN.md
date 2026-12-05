@@ -145,6 +145,7 @@ CMD 不支持：`cmd.exe` 没有等价于 `$PROFILE` 的机制，doskey 宏体�
 
 ```toml
 # 下载镜像源，默认清华 TUNA，仅 Temurin 走镜像
+# 填 "none" 表示不走镜像，直接从官方源下载。
 mirror = "https://mirrors.tuna.tsinghua.edu.cn/Adoptium"
 
 # 目标架构，默认跟随 jvm 二进制自身架构，也接受 amd64 / arm64
