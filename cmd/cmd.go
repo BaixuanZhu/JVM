@@ -608,7 +608,7 @@ func availableTable(opts AvailableOptions, distro string) {
 		}
 	}
 	if !opts.JSON {
-		fmt.Printf("正在查询 %s 可安装的大版本 (并发获取最新版本号)...\n", p.DisplayName())
+		fmt.Printf("正在查询 %s 可安装的大版本...\n", p.DisplayName())
 	}
 	releases, err := p.Available()
 	if err != nil {

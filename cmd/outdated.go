@@ -69,7 +69,7 @@ func Outdated(args []string) {
 	groups := groupInstalled(names)
 
 	if !jsonOut {
-		fmt.Printf("正在查询 %d 组已装版本的最新 patch (并发)...\n", len(groups))
+		fmt.Printf("正在查询 %d 组已装版本的最新 patch...\n", len(groups))
 	}
 
 	rows, allCached := queryLatestPatches(groups)

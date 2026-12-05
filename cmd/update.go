@@ -132,7 +132,7 @@ func updateAll(assumeYes bool) {
 		return
 	}
 	groups := groupInstalled(names)
-	fmt.Printf("正在查询 %d 组已装版本的最新 patch (并发)...\n", len(groups))
+	fmt.Printf("正在查询 %d 组已装版本的最新 patch...\n", len(groups))
 
 	// 与 outdated 同款数据链路 (含逐条缓存), 见 outdated.go 的 queryLatestPatches
 	rows, _ := queryLatestPatches(groups)
