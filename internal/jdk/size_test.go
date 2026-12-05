@@ -368,9 +368,15 @@ func TestInstallSizeGateMirrorUsed(t *testing.T) {
 	}
 	assertFileBytes(t, filepath.Join(paths.CacheDir, "fake-21.0.8+15.zip"), mirrorZip, "缓存文件 (应来自镜像)")
 	assertFileBytes(t, filepath.Join(paths.VersionsDir, "fake-21.0.8+15", "readme.txt"), []byte("MIRROR"), "落位文件 (应来自镜像)")
-	if strings.Contains(out, "尺寸") {
+	if hasSizeNotice(out) {
 		t.Errorf("尺寸相符不应有尺寸提示, 实际输出:\n%s", out)
 	}
+}
+
+// hasSizeNotice 报告输出里有没有尺寸相关的提示。按提示原文认, 不拿"尺寸"两个字当标记: 没有官方
+// 校验和的包在校验那一步输出的提示 (noChecksumNotice) 里也有这两个字。
+func hasSizeNotice(out string) bool {
+	return strings.Contains(out, "尺寸不符") || strings.Contains(out, "尺寸与元数据不符")
 }
 
 // TestInstallSizeNoticeWithChecksum 验证 R2 的另一半: 有校验和的包以校验和为准。
@@ -461,7 +467,7 @@ func TestInstallSizeUnknownIgnored(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Size 未知时不应因尺寸报错: %v\n输出:\n%s", err, out)
 			}
-			if strings.Contains(out, "尺寸") {
+			if hasSizeNotice(out) {
 				t.Errorf("Size 未知时不应有尺寸提示, 实际输出:\n%s", out)
 			}
 			// 模拟卸载后重装: 缓存命中 (字节数核对不参与), 不再下载。

@@ -1,11 +1,15 @@
 // Package foojay 基于 foojay Disco API 实现各发行版的元数据查询: 一个通用适配器
 // 加每发行版一张 profile, 取代各自为政的 legacy 适配器。
 //
-// 本包分两步落地。M0 只有不过网的纯规则层: 响应模型与解码 (model.go)、每张 profile
-// 的归类 / 命名 / 排序键 (profiles.go)、列表归并 (merge.go), 在录制的真实响应上与
-// legacy 的标准答案离线对拍 (parity_test.go)。取数与 Provider 接口实现属于 M1。
-// 在那之前本包不被 main 导入, 也不得调用 provider.Register (legacy 适配器仍占着同名);
-// 现网采集只在带 parity 构建标签的测试文件里 (capture_test.go)。
+// 分三层: 不过网的纯规则层——响应模型与解码 (model.go)、每张 profile 的归类 / 命名 /
+// 排序键 (profiles.go)、列表归并 (merge.go); Disco API 客户端 (client.go, 本包唯一的
+// 网络代码); 按 profile 参数化的通用适配器 (adapter.go, 实现 Provider 与 Configurable,
+// 校验和来源链在这里对接 internal/checksum)。规则层在录制的真实响应上与 legacy 的
+// 标准答案离线对拍 (parity_test.go)。
+//
+// 本包暂不被 main 导入, 也不得调用 provider.Register (legacy 适配器仍占着同名; 注册与
+// 切换属于 M2)。默认的测试全程离线 (offline_test.go 有护栏); 现网采集与 live 对拍只在
+// 带 parity 构建标签的测试文件里 (capture_test.go)。
 package foojay
 
 import (

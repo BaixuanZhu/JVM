@@ -71,11 +71,17 @@ type profile struct {
 	// 先留内联校验和非空的, 再留文件名自然序更大的 (后来的重建)。
 	Prefer func(a, b *entry) *entry
 
-	// Checksum 是校验和来源的先后顺序, 纯数据声明: 取数与解析在 internal/checksum
-	// (并行任务 P1), 由 M1 的通用适配器把两边接起来。来源链全部落空时默认报错中止
-	// (校验不可跳过); TolerateMissingChecksum 为 true 的发行版改为警告并继续。
+	// Checksum 是校验和来源的先后顺序, 纯数据声明: 取数与解析在 internal/checksum,
+	// 由通用适配器 (adapter.go 的 resolveChecksum) 把两边接起来。来源链全部落空时默认
+	// 报错中止 (校验不可跳过); TolerateMissingChecksum 为 true 的发行版改为留空返回,
+	// 提示由 internal/jdk 在校验那一步打。容忍只对「每一节都明确未命中」生效: 有一节
+	// 来源取不到 (网络、非 2xx) 仍然报错。
 	Checksum                []checksumSource
 	TolerateMissingChecksum bool
+
+	// Loose 是可选的宽松写法声明: Resolve 精确匹配落空后还接受哪些输入 (见 looseSpec),
+	// nil 表示只认与版本名逐字相等的输入。
+	Loose *looseSpec
 
 	// Mirror 是可选的镜像规则, nil 表示直连官方。
 	Mirror *mirrorRule
@@ -123,12 +129,25 @@ type mirrorRule struct {
 	Template string
 }
 
+// looseSpec 声明 Resolve 在精确匹配落空后还接受的输入写法, 与 legacy 接受过的一致 (用户的 .jvmrc
+// 里可能写着它们)。两项互相独立, 留空表示没有这种写法; 匹配到的包仍按规则层的名字安装 (目录名不变)。
+type looseSpec struct {
+	// AliasPrefix 是版本名的别名前缀: 输入去掉它之后与某个版本名逐字相等即算命中
+	// (temurin 的 "jdk-": jdk-21.0.13+9 等价于 21.0.13+9)。8 线的名字本来就带 jdk 前缀
+	// (jdk8u514-b01), 精确匹配直接命中, 走不到这里。
+	AliasPrefix string
+	// ShortTail 是版本名里可以省略的尾巴的起始标记: 输入后面接上它, 作为前缀去匹配版本名
+	// (semeru 的 "_openj9-": 21.0.5+11 对应 21.0.5+11_openj9-0.48.0)。唯一命中才接受。
+	ShortTail string
+}
+
 // Accept 是 Classify 的派生: 归类为空串即接受。
 func (p *profile) Accept(pkg Package) bool { return p.Classify(pkg) == "" }
 
-// listURL 返回 profile 在某架构下的 packages 列表请求地址。version 非空时追加
+// packagesURL 把根地址与 profile 在某架构下的 packages 查询拼成请求地址。version 非空时追加
 // version 参数 (EA 按大版本列: 不带 version 的 EA 全量有一千多条, 不要拉)。
-func (p *profile) listURL(arch, version string) string {
+// 查询参数只在这里拼一份: Client 传自己的根地址 (测试换成 httptest 的地址), listURL 传正式根地址。
+func packagesURL(base string, p *profile, arch, version string) string {
 	q := url.Values{}
 	q.Set("distro", p.Distribution)
 	q.Set("architecture", arch)
@@ -139,7 +158,12 @@ func (p *profile) listURL(arch, version string) string {
 	if version != "" {
 		q.Set("version", version)
 	}
-	return discoBase + "/packages?" + q.Encode() + p.ExtraQuery
+	return base + "/packages?" + q.Encode() + p.ExtraQuery
+}
+
+// listURL 返回 profile 在某架构下的 packages 列表请求地址 (正式根地址 discoBase)。
+func (p *profile) listURL(arch, version string) string {
+	return packagesURL(discoBase, p, arch, version)
 }
 
 // profiles 是全部 profile, 顺序即各处列举发行版的顺序。
@@ -154,6 +178,9 @@ var profiles = []*profile{
 		// 旁路与 Adoptium API 一致), 内联值只在拿不到旁路时兜底。
 		Checksum: []checksumSource{{Kind: checksumURI, Format: formatSHA256Sum, Algo: "sha256"}, {Kind: checksumInline, Algo: "sha256"}},
 		Mirror:   &mirrorRule{Template: "{mirror}/{major}/jdk/{arch}/windows/{filename}"},
+		// legacy 给完整版本号补 jdk- 前缀再去查 Adoptium 的 release_name, 所以 jdk-21.0.13+9 与
+		// 21.0.13+9 一直是同一个包。
+		Loose: &looseSpec{AliasPrefix: "jdk-"},
 	},
 	{
 		Name: "temurin-ea", Distribution: "temurin", DisplayName: "Temurin (Adoptium) 早期访问", ReleaseStatus: "ea",
@@ -162,6 +189,8 @@ var profiles = []*profile{
 		Prefer:      preferTemurin,
 		// EA 包重传得更勤 (28+11 到 28+19 的内联值都已过期), 同样旁路优先。
 		Checksum: []checksumSource{{Kind: checksumURI, Format: formatSHA256Sum, Algo: "sha256"}, {Kind: checksumInline, Algo: "sha256"}},
+		// legacy 的 EA 同样接受 jdk- 前缀 (jdk-28+14-ea-beta)。
+		Loose: &looseSpec{AliasPrefix: "jdk-"},
 	},
 	{
 		Name: "corretto", Distribution: "corretto", DisplayName: "Amazon Corretto", ReleaseStatus: "ga",
@@ -235,6 +264,8 @@ var profiles = []*profile{
 		// 正常条目带 checksum_uri; 与别的 tag 重复挂载的条目 (如 8u352-b08-openj9) 两个字段都是空的,
 		// 旁路是直链加 .sha256.txt。
 		Checksum: []checksumSource{{Kind: checksumURI, Format: formatSHA256Sum, Algo: "sha256"}, {Kind: checksumSidecar, Suffix: ".sha256.txt", Format: formatSHA256Sum, Algo: "sha256"}},
+		// legacy 的 matchVersion 接受省略 _openj9-… 尾巴的短形 (21.0.5+11), 组内唯一命中才接受。
+		Loose: &looseSpec{ShortTail: "_openj9-"},
 	},
 }
 

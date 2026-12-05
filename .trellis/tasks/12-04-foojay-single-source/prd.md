@@ -44,12 +44,12 @@
 | 里程碑 | 子任务 | 状态 | 交付物 | 关键风险 |
 | --- | --- | --- | --- | --- |
 | M0 对拍门禁 | `12-04-foojay-m0-parity-gate` | **已完成并归档**（2026-12-05）：离线对拍零违规；工作提交 `75c0016`（比较器修复）、`14cd259`（夹具与标准答案）、`34a7289`（规则层与离线对拍） | `CompareVersions` 修复；foojay 响应夹具；legacy 标准答案；profile 纯规则层；离线对拍 | 已闭环：命名差异全部由对拍拦下并修正（对拍报告在归档任务目录 `archive/2026-12/`）。M0 提出的三个待决项（Q3、Q4、Q5）均已决定 |
-| P1 校验和解析（与 M0 并行） | `12-05-foojay-p1-checksum-parser` | 已创建，**PRD 待评审**，未开工 | `internal/checksum` 包：sha256sum 双列、BSD md5、裸 hex 三种旁路格式的纯函数解析器，corretto 与 kona 两个官方索引的查找，带上限的取数函数；全部有表测 | 与 legacy 里现有的解析代码短期并存，M2 删 legacy 时一并消失；以 M0 夹具里的 509 份旁路原文做回归样本。kona 的 `.md5` 旁路可能其实是整个 JDK zip，取数必须带上限 |
-| P2 下载尺寸护栏（与 M0 并行） | `12-05-foojay-p2-size-guard` | 已创建，**PRD 待评审**，未开工 | `app.Asset.Size` 字段；下载后尺寸不符按"该源失败"处理：来自镜像则删文件回退官方，来自官方则删文件报错；httptest 表测 | 切换之前没有 provider 填 `Size`（0 表示未知，跳过核对），新逻辑只能靠单测覆盖，端到端要等 M2。PRD 里有两处取舍提请确认（有校验和的包不以尺寸为硬闸门；`Size` 已知时省掉 HEAD） |
-| M1 基建 | 待创建 | 未创建 | disco 客户端；通用适配器（暂不进全局注册表），在适配器里对接 P1 的取数与 P2 的 `Size`；live 对拍 | `/ids` 次数；上游失败时 `available` 现在只显示 N/A 且退出码为 0，单点之后要给出明确的失败提示 |
-| P3 CI 金丝雀与镜像健康（与 M1 并行） | 待创建，轻量 | 未创建 | 每周一次的 workflow：temurin、microsoft、zulu 三家的厂商官方最新对 `jvm available <distro> --json`；清华镜像各文件的 HEAD 探测 | 切换前后 `available` 的大版本行数不同（zulu 4 行变 22 行），比对只取两边都列出的大版本 |
-| M2 切换 | 待创建 | 未创建 | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 用户可见变化漏写 CHANGELOG |
-| M3 收尾 | 待创建 | 未创建 | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
+| P1 校验和解析（与 M0 并行） | `12-05-foojay-p1-checksum-parser` | **进行中**（2026-12-05 用户评审通过 PRD 后 `task.py start`） | `internal/checksum` 包：sha256sum 双列、BSD md5、裸 hex 三种旁路格式的纯函数解析器，corretto 与 kona 两个官方索引的查找，带上限的取数函数；全部有表测 | 与 legacy 里现有的解析代码短期并存，M2 删 legacy 时一并消失；以 M0 夹具里的 509 份旁路原文做回归样本。kona 的 `.md5` 旁路可能其实是整个 JDK zip，取数必须带上限 |
+| P2 下载尺寸护栏（与 M0 并行） | `12-05-foojay-p2-size-guard` | **进行中**（2026-12-05 用户评审通过 PRD，两处取舍按现稿） | `app.Asset.Size` 字段；下载后尺寸不符按"该源失败"处理：来自镜像则删文件回退官方，来自官方则删文件报错；httptest 表测 | 切换之前没有 provider 填 `Size`（0 表示未知，跳过核对），新逻辑只能靠单测覆盖，端到端要等 M2 |
+| M1 基建 | `12-05-foojay-m1-infrastructure` | 已创建，**规划已写（prd / design / implement），待用户评审**；开工前置是 P1、P2 完成 | disco 客户端；通用适配器（暂不进全局注册表），在适配器里对接 P1 的取数与 P2 的 `Size`；来源链三类错误的去向；live 对拍（lists 档 + resolve 档） | foojay 对高频 `/ids` 的限流（resolve 档并发压到 4 路）；legacy 一侧的 GitHub 额度；Q2（`mirror = "none"`）在此落定 |
+| P3 CI 金丝雀与镜像健康（与 M1 并行） | 待创建，轻量 | 未创建；**2026-12-05 用户同意从本轮拿掉**，切换之后再考虑 | 每周一次的 workflow：temurin、microsoft、zulu 三家的厂商官方最新对 `jvm available <distro> --json`；清华镜像各文件的 HEAD 探测 | 切换前后 `available` 的大版本行数不同（zulu 4 行变 22 行），比对只取两边都列出的大版本 |
+| M2 切换 | 待创建 | 未创建；**2026-12-05 用户同意与 M3 合成一个任务**，由主会话直接写（不派子代理），规划只写一份短 PRD，验证靠 CI 的集成测试 | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 用户可见变化漏写 CHANGELOG |
+| M3 收尾 | 待创建 | 未创建；并入 M2（2026-12-05 用户同意） | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
 
 ### 执行顺序与并行
 

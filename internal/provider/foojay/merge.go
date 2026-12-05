@@ -23,7 +23,24 @@ type entry struct {
 // details (id → /ids 详情) 只用来给 entry 挂上详情 (同名去重与校验和要用), 没有详情时传 nil。
 // zulu 缺 build 号的条目要在 Prepare 里向同批的兄弟条目借。推不出名字、或名字推出的大版本与
 // foojay 的 major_version 不一致, 都报错——说明命名规则或上游数据有问题, 不猜。
+//
+// 三段依次是 acceptPackages → buildEntries → dedupeByName。适配器 (adapter.go) 分段调用:
+// 它要留住去重之前的条目, Resolve 时才能把同名候选的详情都取回来再选 (见 candidates)。
 func indexEntries(p *profile, pkgs []Package, details map[string]Detail) ([]entry, error) {
+	accepted, err := acceptPackages(p, pkgs)
+	if err != nil {
+		return nil, err
+	}
+	entries, err := buildEntries(p, accepted, details)
+	if err != nil {
+		return nil, err
+	}
+	return dedupeByName(p, entries), nil
+}
+
+// acceptPackages 是 indexEntries 的第一段: 只留通过归类的条目, 再让 profile 整批预处理一遍
+// (Prepare 就地改写派生字段, 如 zulu 的 JavaBuild)。返回的切片与入参不共享底层数组。
+func acceptPackages(p *profile, pkgs []Package) ([]Package, error) {
 	accepted := make([]Package, 0, len(pkgs))
 	for _, pkg := range pkgs {
 		if p.Accept(pkg) {
@@ -35,6 +52,12 @@ func indexEntries(p *profile, pkgs []Package, details map[string]Detail) ([]entr
 			return nil, err
 		}
 	}
+	return accepted, nil
+}
+
+// buildEntries 是 indexEntries 的第二段: 给每个通过归类的条目算出名字与排序键, 按条目 id 从
+// details 挂上详情 (没有就是零值), 并核对名字推出的大版本与 foojay 给的一致。
+func buildEntries(p *profile, accepted []Package, details map[string]Detail) ([]entry, error) {
 	out := make([]entry, 0, len(accepted))
 	for _, pkg := range accepted {
 		name, err := p.ReleaseName(pkg)
@@ -46,9 +69,29 @@ func indexEntries(p *profile, pkgs []Package, details map[string]Detail) ([]entr
 			return nil, fmt.Errorf("%s 的版本名 %q 推出大版本 %d, 与 foojay 给的 major_version %d 不一致",
 				pkg.Filename, name, major, pkg.MajorVersion)
 		}
-		out = append(out, entry{Package: pkg, Detail: details[pkg.ID], Name: name, Order: orderKey(p, name), Major: major})
+		out = append(out, namedEntry(p, pkg, name, details[pkg.ID]))
 	}
-	return dedupeByName(p, out), nil
+	return out, nil
+}
+
+// namedEntry 由列表项与它已算出的名字拼出 entry; major 取自名字。
+func namedEntry(p *profile, pkg Package, name string, d Detail) entry {
+	return entry{Package: pkg, Detail: d, Name: name, Order: orderKey(p, name), Major: app.MajorOfVersion(name)}
+}
+
+// candidates 返回 accepted 里名字等于 name 的全部条目: 去重之前的集合, 不带详情, 先后同列表。
+// Resolve 的精确匹配用它——同名多包时要把每个候选的详情都取回来再选 (见 preferEntry),
+// 只拿去重之后的结果会漏掉带校验和的那个候选。accepted 必须是整批过了 Prepare 的条目
+// (acceptPackages 的结果): 名字依赖同批兄弟条目的发行版 (zulu 借 build 号) 要靠它。
+// 推不出名字的条目不在结果里: 那种错误在列表加载时 (buildEntries) 已经整批报过了。
+func candidates(accepted []Package, p *profile, name string) []entry {
+	var out []entry
+	for _, pkg := range accepted {
+		if got, err := p.ReleaseName(pkg); err == nil && got == name {
+			out = append(out, namedEntry(p, pkg, got, Detail{}))
+		}
+	}
+	return out
 }
 
 // orderKey 返回排序前的归一化结果; profile 没有特例时原样。

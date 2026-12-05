@@ -126,6 +126,75 @@ on top of the Disco API. The parity gate (`TestParityOffline`, offline, against
   test; a whitelist entry that is not hit also fails it (remove it when the
   difference is gone). After any rename, re-run the `roundtrip` capture stage.
 
+### Runtime conventions (adapter)
+
+Applies to `client.go` / `adapter.go`. The adapter implements
+`provider.Provider` + `Configurable` but is not registered (no
+`provider.Register`, no `init()`; `TestLayering` enforces it — registration is
+M2, legacy adapters still own the names).
+
+- **Checksum source chain: three failure classes, three destinations.**
+  `resolveChecksum` walks the profile's `Checksum` chain and stops at the first
+  hit. (1) *Miss* — the index has no entry, the field is absent: try the next
+  source. (2) *Unavailable* — `checksum.ErrUnavailable` (network, non-2xx):
+  also try the next source; a later hit makes it moot. (3) *Bad source* —
+  `checksum.ErrBadSource` (over the size cap, unparseable, malformed index
+  entry), an inline checksum whose algorithm contradicts the profile
+  (`errInlineChecksumAlgo`), and unclassified errors (an unknown `format` in a
+  profile declaration is a programming error): fail immediately, never degrade.
+  Wrong content means the upstream or the address is wrong; degrading would
+  hide it.
+- **Unreachable is not "absent": tolerance does not apply.** When every source
+  falls through, `TolerateMissingChecksum` (corretto, zulu) yields a
+  checksum-less `Asset` only if *every* source explicitly missed. One
+  unreachable source is enough to fail `Resolve` with an error wrapping
+  `errNoChecksum` that names the unreachable sources. Rationale: corretto's
+  chain is the official index alone; tolerating an unreachable index would turn
+  an outage into unverified installs, even for the newest patch, where legacy
+  errors. The adapter never prints — the notice is printed by `internal/jdk` at
+  the verification step (`只核对了尺寸与 zip 结构` when `Size` is known and the
+  size gate ran, `只核对了 zip 结构` otherwise; output is byte-identical to
+  before when a checksum exists).
+- **Same-name packages are chosen with details.** `Resolve` fetches `/ids` for
+  every candidate of the name (exactly as many calls as there are entries under
+  that name), then applies the same dedupe rule (`dedupeByName`) the list uses.
+  Without details the rule degrades to filename order and may pick the entry
+  without a checksum. `Available` / `LatestPatch` / `ListVersions` never call
+  `/ids`.
+- **An empty list for the architecture is an error, not an empty table.** When
+  the profile's list has no entry for the configured arch, every entry point
+  reports `errNoPackages`: `<DisplayName> 暂未提供 Windows <arch> 构建。\n
+  可改用 temurin 或 microsoft: jvm install 21  /  jvm install microsoft@21`
+  — same wording as legacy's `errNoWindowsARM64` (ARM64 is rendered as
+  `ARM64 (aarch64)`). `available` must not silently render an empty table, and
+  parity treats "both sides reject with this message" as not a violation.
+- **`Resolve` routing: exact first, then the profile's loose spelling.** A pure
+  major means latest-of-major (legacy semantics). Anything else is matched
+  verbatim against the list names; only if that misses is the profile's
+  optional `Loose *looseSpec` consulted — nothing else is tried:
+  - `AliasPrefix` (temurin, temurin-ea: `jdk-`): strip the prefix and match the
+    remainder verbatim. `jdk8u…` names are unaffected (they match exactly
+    first).
+  - `ShortTail` (semeru: `_openj9-`): `input + ShortTail` as a name prefix
+    inside that major, exactly like legacy's short form. Exactly one hit is
+    accepted; several hits are an error listing the candidates (newest first),
+    zero hits falls through to "not found". Never pick one for the user.
+
+  The loose path only selects an entry: the returned `ReleaseName` is always the
+  rule-layer name, so the directory name never changes. A profile without
+  `Loose` accepts nothing but exact names (`TestAdapterResolveLoose` asserts
+  both the hits and the untouched distros). Not-found errors carry the install
+  hint only when the major has other versions: `没有找到 <distro> 的 <input>
+  版本 (最新是 <top>, 用 jvm install <distro>@<major> 装最新)`, otherwise
+  `没有找到 <distro> 的 <input> 版本`.
+- **Lists are memoized per process; failures are not.** Keyed by
+  (arch, release_status, `version` parameter); a failed load is dropped from
+  the memo so the next call retries. `temurin-ea` lists only per major and
+  needs `WithGAMajors` with the **x64** GA list (EA probes max-GA + 1 / + 2; the
+  aarch64 GA list is incomplete and must not be the source). External fetchers
+  go through `checksumDeps` (runtime: `internal/checksum`; offline parity:
+  fixture readers), so both run the same chain logic.
+
 ## Gotchas
 
 - "No dot ⇒ pure major" is a **wrong** predicate (liberica `8u504+1` proved

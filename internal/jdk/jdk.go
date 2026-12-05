@@ -95,6 +95,23 @@ func InstallLocal(zipPath string, spec app.VersionSpec) error {
 	return nil
 }
 
+// Asset 没有校验和时, 校验那一步打印的提示 (替换掉"校验 ... 通过"): 说清楚没有做完整性校验, 以及
+// 实际核对过的只有什么。括号里按实际情况写 (见 noChecksumNotice): 尺寸已知的包下载后走过尺寸闸门,
+// 尺寸未知的只剩 zip 结构检查。两者都防不了篡改, 文案里不说满。
+const (
+	noChecksumNoticeWithSize = "没有官方校验和，跳过完整性校验（只核对了尺寸与 zip 结构）"
+	noChecksumNoticeBare     = "没有官方校验和，跳过完整性校验（只核对了 zip 结构）"
+)
+
+// noChecksumNotice 返回没有校验和的 Asset 在校验那一步应打印的提示: 以尺寸为闸门的包
+// (needsSizeGate: Size 已知) 核对过字节数, 其余只核对过 zip 结构。
+func noChecksumNotice(asset *app.Asset) string {
+	if needsSizeGate(asset) {
+		return noChecksumNoticeWithSize
+	}
+	return noChecksumNoticeBare
+}
+
 // Install 下载并安装一个已查好的 Asset (发行版无关)。
 //
 // name 是发行版标识 (用作目录命名前缀和文案), 通常传 asset.Distro;
@@ -182,23 +199,30 @@ func Install(asset *app.Asset, name string) error {
 		return fmt.Errorf("zip 顶层目录名不安全, 已中止: %s", topFolder)
 	}
 
-	// 完整性校验 (按 provider 提供的算法: sha256 / sha1; 为空则跳过)。
-	// 不匹配同样删缓存 (可能是镜像文件损坏或源被换过)。
-	algo := asset.ChecksumAlgo
-	if algo == "" {
-		algo = "sha256"
+	// 完整性校验 (按 provider 提供的算法: sha256 / sha1)。不匹配同样删缓存 (可能是镜像文件损坏或
+	// 源被换过)。
+	if asset.Checksum == "" {
+		// 没有官方校验和 (Corretto 的历史版本、zulu 的部分老版本): 不算摘要, 也不打印"校验 ... 通过"——
+		// 那一行在无校验和时什么都没比对, 会让人以为校验过了。这时只剩前面的尺寸闸门 (Size 已知时) 与
+		// zip 结构检查, 都防不了篡改, 文案里不说满: 核对过什么就写什么。
+		fmt.Println(noChecksumNotice(asset))
+	} else {
+		algo := asset.ChecksumAlgo
+		if algo == "" {
+			algo = "sha256"
+		}
+		fmt.Printf("校验 %s... ", strings.ToUpper(algo))
+		got, err := fileHash(zipPath, algo)
+		if err != nil {
+			os.Remove(zipPath)
+			return err
+		}
+		if got != asset.Checksum {
+			os.Remove(zipPath)
+			return fmt.Errorf("校验失败 (%s)\n   期望: %s\n   实际: %s", algo, asset.Checksum, got)
+		}
+		fmt.Println("通过")
 	}
-	fmt.Printf("校验 %s... ", strings.ToUpper(algo))
-	got, err := fileHash(zipPath, algo)
-	if err != nil {
-		os.Remove(zipPath)
-		return err
-	}
-	if asset.Checksum != "" && got != asset.Checksum {
-		os.Remove(zipPath)
-		return fmt.Errorf("校验失败 (%s)\n   期望: %s\n   实际: %s", algo, asset.Checksum, got)
-	}
-	fmt.Println("通过")
 
 	// 有校验和的包以校验和为准, 不设尺寸闸门 (理由见 needsSizeGate): 元数据里的
 	// 尺寸与实际不符时, 校验和已经证明文件没问题, 只提示一行。缓存命中与刚下载的

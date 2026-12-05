@@ -1,6 +1,7 @@
 package foojay
 
 import (
+	"errors"
 	"fmt"
 	"net/url"
 	"os"
@@ -14,6 +15,7 @@ import (
 	"time"
 
 	"jvm/internal/app"
+	"jvm/internal/checksum"
 )
 
 // 离线对拍 (常驻测试, 不联网): 规则层在录制的 foojay 夹具上重算, 与 legacy 标准答案逐项比较。
@@ -28,9 +30,9 @@ import (
 //	   做过精确解析时, 它选中的包必须与新规则的一致 (legacy 的列表会把同名多包都列出来,
 //	   只看"新规则的文件在 legacy 的文件集合里"不够)。都不满足时只允许 fileWhitelist 里的
 //	   条目, 命中时核实证据仍成立。
-//	P5 校验和: 两边都有值且算法相同的条目, 值相等。新规则这边按 profile 的来源链取第一个离线
-//	   有数据的来源 (内联值, 或录进夹具的旁路文件); 官方索引 (corretto、kona) 没录进夹具,
-//	   轮到它才取得到的条目比不了, 只计数。
+//	P5 校验和: 两边都有值且算法相同的条目, 值相等。新规则这边按 profile 的来源链取第一个离线有数据的
+//	   来源 (内联值, 或录进夹具的旁路文件), 求值调的是运行时同一个 resolveChecksum; 官方索引 (corretto、
+//	   kona) 没录进夹具, 轮到它才取得到的条目比不了, 只计数。
 //	P6 回环: legacy 回环成功的名字, 返回的版本名等于输入, 包按 P4 的口径一致。版本名本身就是
 //	   纯大版本号的 (GA 首发, 如 zulu 的 "12"、graalvm 的 "21") 不适用: 两边的 Resolve 对它
 //	   都是"该大版本最新", 不是精确匹配。
@@ -416,57 +418,54 @@ func checksumKey(algo, hexValue string) string {
 	return normalizeAlgo(algo) + ":" + strings.ToLower(hexValue)
 }
 
-// checksumOf 按 profile 声明的来源链取校验和: 第一个离线有数据的来源。返回算法 (小写)、
-// 十六进制值 (小写) 与来源种类; 都没有数据时 ok 为 false。
-// 旁路文件的解析这里只做最小实现, 正式解析器在 internal/checksum (并行任务 P1), 以同一批夹具做表测。
-func checksumOf(p *profile, e *entry) (algo, hexValue, source string, ok bool) {
+// offlineChecksumDeps 是离线对拍给来源链注入的取数能力 (运行时注入的是 internal/checksum 加 HTTP
+// 客户端, 见 Adapter.checksumDeps): 旁路原文从夹具里读 (采集时取回的 checksum_file), 两份官方索引
+// 没有录进夹具, 一律回未命中。
+func offlineChecksumDeps(e *entry) checksumDeps {
+	return checksumDeps{
+		fetch: func(_ string, format checksumFormat, filename string) (string, error) {
+			if e.Detail.ChecksumFile == "" {
+				// 夹具里没有这个包的旁路原文: 当作取不到。(kona 的 17.0.4 录的是"超过读取上限",
+				// 现网那是一条来源异常, 两边都装不了, 见 design §10。)
+				return "", fmt.Errorf("%w: 夹具里没有录这个包的旁路文件", checksum.ErrUnavailable)
+			}
+			return checksum.Parse(checksum.Format(format), e.Detail.ChecksumFile, filename)
+		},
+		corretto: func(string, int) (string, string, bool, error) { return "", "", false, nil },
+		kona:     func(string, string) (string, bool, error) { return "", false, nil },
+	}
+}
+
+// offlineChecksum 按 profile 的来源链在夹具上求校验和, 调的是运行时同一个 resolveChecksum (R3: 离线
+// 对拍、live 对拍与运行时用同一份逻辑, 这里不再留一份最小实现)。
+//
+// 拿到值时 have 为 true、err 为 nil。拿不到有三种, 都是离线的预期结果而不是违规:
+//   - missing: 每一节都落空, profile 容忍 (corretto、zulu 的版本名在离线对拍里算"没有校验和");
+//   - errNoChecksum: 每一节都落空, profile 不容忍——多半是官方索引没录进夹具 (corretto、kona), 或这个
+//     包的详情没有录 (只录了每个大版本最新的四家);
+//   - errInlineChecksumAlgo: 内联算法与 profile 声明不符, 调用方按 P5 违规报出来。
+//
+// 其余错误 (旁路原文解析不了、profile 声明不合法) 说明夹具或规则有问题, 直接让测试失败。
+func offlineChecksum(t *testing.T, p *profile, e *entry, arch string) (algo, hexValue, source string, have bool, err error) {
+	t.Helper()
+	algo, hexValue, source, missing, err := resolveChecksum(p, e, e.Detail, arch, offlineChecksumDeps(e))
+	if err == nil {
+		return algo, hexValue, source, !missing && hexValue != "", nil
+	}
+	if !errors.Is(err, errNoChecksum) && !errors.Is(err, errInlineChecksumAlgo) {
+		t.Errorf("%s/%s: 版本 %q 的校验和来源异常 (离线对拍不该出现): %v", arch, p.Name, e.Name, err)
+	}
+	return "", "", "", false, err
+}
+
+// inlineAlgo 返回 profile 给内联校验和声明的算法, 没有内联来源时为空。
+func inlineAlgo(p *profile) string {
 	for _, s := range p.Checksum {
-		switch s.Kind {
-		case checksumInline:
-			if e.Detail.Checksum != "" {
-				return normalizeAlgo(s.Algo), strings.ToLower(e.Detail.Checksum), string(s.Kind), true
-			}
-		case checksumURI, checksumSidecar:
-			if v, parsed := parseChecksumFile(s.Format, e.Detail.ChecksumFile); parsed {
-				return normalizeAlgo(s.Algo), v, string(s.Kind), true
-			}
+		if s.Kind == checksumInline {
+			return s.Algo
 		}
 	}
-	return "", "", "", false
-}
-
-// bsdMD5Re 匹配 BSD 格式的校验文件 "MD5 (文件名) = <hex>"。
-var bsdMD5Re = regexp.MustCompile(`=\s*([0-9A-Fa-f]{32})`)
-
-// parseChecksumFile 是校验和旁路文件的最小解析, 只供离线对拍: sha256sum 双列取首列, BSD md5
-// 取等号右侧, 裸 hex 取整体。认不出返回 false。
-func parseChecksumFile(format checksumFormat, body string) (string, bool) {
-	var v string
-	switch format {
-	case formatSHA256Sum:
-		if fields := strings.Fields(body); len(fields) > 0 {
-			v = fields[0]
-		}
-	case formatBSDMD5:
-		if m := bsdMD5Re.FindStringSubmatch(body); m != nil {
-			v = m[1]
-		}
-	case formatBareHex:
-		v = strings.TrimSpace(body)
-	}
-	if v == "" {
-		return "", false
-	}
-	for i := 0; i < len(v); i++ {
-		if !isHex(v[i]) {
-			return "", false
-		}
-	}
-	return strings.ToLower(v), true
-}
-
-func isHex(c byte) bool {
-	return c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F'
+	return ""
 }
 
 // parityOne 对一个 (架构, 发行版) 执行 P1–P6。
@@ -665,14 +664,15 @@ func parityOne(t *testing.T, p *profile, arch string) *parityResult {
 			continue // legacy 只给了名字 (轻量查询), 包与校验和都无从比较
 		}
 		newFile := normalizeFile(p.Name, e.Filename)
-		algo, hexValue, source, have := checksumOf(p, e)
+		algo, hexValue, source, have, cerr := offlineChecksum(t, p, e, arch)
 		key := ""
 		if have {
 			key = algo + ":" + hexValue
 		}
-		if have && source == string(checksumInline) && e.Detail.ChecksumType != "" && normalizeAlgo(e.Detail.ChecksumType) != algo {
+		// 内联算法与 profile 声明不符: 来源链按来源异常处理 (运行时这个版本装不了), 这里按 P5 违规报出来。
+		if errors.Is(cerr, errInlineChecksumAlgo) {
 			r.checksumDiff = append(r.checksumDiff, fmt.Sprintf("P5: 版本 %q 的内联校验和算法是 %s, profile 声明的是 %s",
-				name, e.Detail.ChecksumType, algo))
+				name, e.Detail.ChecksumType, inlineAlgo(p)))
 			continue
 		}
 		// foojay 的内联值是索引时的快照: 旁路里有更新的值且与之不同, 说明厂商重传过包 (信息)。
@@ -731,7 +731,7 @@ func parityOne(t *testing.T, p *profile, arch string) *parityResult {
 	// 来源链只有内联值与旁路, 详情齐了还拿不到就是 foojay 确实没给。
 	if detailFull[p.Name] && !slices.ContainsFunc(p.Checksum, func(s checksumSource) bool { return s.Kind == checksumIndex }) {
 		for _, name := range sortedKeys(byName) {
-			if _, _, _, have := checksumOf(p, byName[name]); have {
+			if _, _, _, have, _ := offlineChecksum(t, p, byName[name], arch); have {
 				continue
 			}
 			r.noChecksum = append(r.noChecksum, name)
