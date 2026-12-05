@@ -87,3 +87,47 @@ fmt/vet/test 全绿; emoji 复扫仅剩 doctor ✓/✗。提交三笔:
 
 遗留: 用户机器 (Administrator) 需 `jvm upgrade` 后自测 temurin@8 升级;
 被占用的 17.0.20+8 停进程后 `jvm uninstall temurin-17.0.20+8` 即可。
+
+
+## Session 1: M0 对拍门禁：foojay 夹具、legacy 标准答案、profile 规则层与离线对拍
+<!-- trellis-session: v=2 fp=071b9059da8716b0 -->
+
+**Date**: 2026-12-05
+**Task**: M0 对拍门禁：foojay 夹具、legacy 标准答案、profile 规则层与离线对拍
+**Branch**: `main`
+
+### Summary
+
+下载源层重构（foojay 单一元数据源）的 M0 完成并归档：CompareVersions 修复、foojay 响应夹具与 legacy 标准答案、10 张 profile 的纯规则层、离线对拍零违规。用户决定 Q3（zulu 不补 Azul 来源）、Q4（temurin 8u302/8u342 取原包）、Q5（版本名只用列表字段，不为取名调 /ids）。
+
+### Main Changes
+
+- fix(app): 版本比较把 +build 与版本段分开比较，junction.semverLess 委托 app.CompareVersions
+- internal/provider/foojay：模型、10 张 profile、indexEntries 归并、离线对拍 TestParityOffline（P1–P6，带证据的白名单）、parity 标签的采集 harness
+- testdata/disco（24 份 214 KB）与 testdata/oracle（20 份）录制数据，尚未接入 main
+- Q5 落地：版本名只由列表项推出，dragonwell 55 个 / kona 3 个改名、semeru 并入 1 个同 zip 别名，对拍对它们按文件一一对应
+- Disco API 参数全量对照（/parameters + OpenAPI，含 v4.0），结论继续用 v3 的列表 + /ids
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `75c0016` | fix(app): 版本比较把 +build 与版本段分开比较 |
+| `14cd259` | test(provider): 录制 foojay 夹具与 legacy 标准答案 |
+| `34a7289` | feat(provider): foojay profile 纯规则层与离线对拍 |
+| `874e5a5` | chore(task): foojay 下载源层重构任务树 (父任务、M0、P1/P2 规划工件) |
+
+### Testing
+
+- [OK] make vet / make test / make test-race / go vet -tags parity / go build ./... 全绿
+- [OK] TestParityOffline 零违规；CompareVersions 修复前后 20 份 available 基线逐字一致
+- [OK] 中间提交 75c0016 / 14cd259 在临时 worktree 各自编译并通过全部单测
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- P1（internal/checksum）与 P2（Asset.Size）：等用户评审 PRD 后 task.py start
+- M1 基建（disco 客户端 + 通用适配器 + live 对拍）：待创建任务并规划
