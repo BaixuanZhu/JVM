@@ -708,3 +708,31 @@ func TestVolatileFixSkip(t *testing.T) {
 		})
 	}
 }
+
+// TestCheckVersionsIntegrityStaleLegacyName 覆盖"切换前的老写法、且不在自动改名的对照表里"的目录:
+// 目录本身完整也要报出来, 提示重装 (不猜新写法)。
+func TestCheckVersionsIntegrityStaleLegacyName(t *testing.T) {
+	versionsDir := t.TempDir()
+	mkdirBin := func(name string) {
+		if err := os.MkdirAll(filepath.Join(versionsDir, name, "bin"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(versionsDir, name, "bin", "java.exe"), []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mkdirBin("temurin-21.0.5+11")
+	mkdirBin("semeru-8u400-b10-openj9-0.40.0") // 老写法的形状, 对照表里没有
+	mkdirBin("semeru-8u352-b08_openj9-0.35.0") // 新写法: 不报
+
+	c := checkVersionsIntegrity(versionsDir)
+	if c.ok {
+		t.Error("期望失败 (有对不上新写法的旧写法目录)")
+	}
+	if !strings.Contains(c.detail, "semeru-8u400-b10-openj9-0.40.0") {
+		t.Errorf("detail 应含该目录名, got %q", c.detail)
+	}
+	if strings.Contains(c.detail, "semeru-8u352-b08_openj9-0.35.0") {
+		t.Errorf("detail 不该把新写法的目录算进去, got %q", c.detail)
+	}
+}

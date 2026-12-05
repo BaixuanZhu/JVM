@@ -333,13 +333,24 @@ func (a *Adapter) Resolve(spec app.VersionSpec) (*app.Asset, error) {
 		}
 	}
 	if len(cands) == 0 {
-		if top := latest(m.entries, major); top != nil {
-			return nil, fmt.Errorf("没有找到 %s 的 %s 版本 (最新是 %s, 用 jvm install %s@%d 装最新)",
-				a.p.Name, v, top.Name, a.p.Name, major)
-		}
-		return nil, errNoVersion(a.p.Name, v)
+		return nil, a.errNotFound(m, major, v)
 	}
 	return a.choose(cands)
+}
+
+// errNotFound 是"列表里没有这个版本名"的错误。输入是切换到 foojay 之前的老写法且对照表里有它时直接告知新写法
+// (dragonwell / kona / semeru 的部分版本名换了写法, 见 app.LegacyReleaseName; .jvmrc 里留着老写法的人会走到
+// 这里); 否则该大版本有别的版本时附"装最新"的提示, 没有可装的版本时只留前半句 (见 errNoVersion)。
+func (a *Adapter) errNotFound(m *listMemo, major int, v string) error {
+	if renamed, ok := app.LegacyReleaseName(a.p.Name, v); ok {
+		return fmt.Errorf("没有找到 %s 的 %s 版本: 版本名的写法已改为 %s, 请用 jvm install %s@%s",
+			a.p.Name, v, renamed, a.p.Name, renamed)
+	}
+	if top := latest(m.entries, major); top != nil {
+		return fmt.Errorf("没有找到 %s 的 %s 版本 (最新是 %s, 用 jvm install %s@%d 装最新)",
+			a.p.Name, v, top.Name, a.p.Name, major)
+	}
+	return errNoVersion(a.p.Name, v)
 }
 
 // looseCandidates 按 profile 的宽松写法声明 (looseSpec) 找精确匹配落空之后的候选, 只在该大版本里找

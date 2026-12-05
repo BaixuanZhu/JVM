@@ -93,7 +93,7 @@ type fakeNet struct {
 }
 
 // newFakeNet 按夹具建好全部路由。旁路地址与采集时同一个算法: 按这个包所属 profile 的来源链,
-// 取第一个取得到地址的旁路来源 (checksum_uri, 或直链加后缀), 见 capture_test.go 的 fetchChecksumFiles。
+// 取第一个取得到地址的旁路来源 (checksum_uri, 或直链加后缀), 与夹具采集时的取法相同。
 func newFakeNet(t *testing.T) *fakeNet {
 	t.Helper()
 	net := &fakeNet{

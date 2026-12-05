@@ -312,6 +312,8 @@ func legacyToNewName(name string) string {
 // 行为:
 //   - 符合新规范的目录跳过 (含纯 semver 旧目录和 {distro}-{semver} 新命名)。
 //   - 旧目录 (jdk-X.Y.Z+B / jdk{N}u{U}-b{B}) 就地 rename 成新名。
+//   - 2026-12-05 切换到 foojay 时版本名换了写法的目录 (dragonwell / kona / semeru 的一部分) 按封闭表
+//     (app.LegacyReleaseName) 就地改成新写法; 表里没有的不动 (不联网、不猜), doctor 提示重装。
 //   - 新名已存在 → 跳过并提示 (用户可能已装新名版本)。
 //   - current 链接若指向被 rename 的旧目录, rename 后重建指向新路径。
 //   - 无法识别的目录 → 打 warning 跳过, 不动用户数据。
@@ -339,6 +341,11 @@ func MigrateLegacyDirs() error {
 			continue // 已是新规范 (纯 semver, 旧的无前缀目录)
 		}
 		newName := legacyToNewName(name)
+		if newName == "" {
+			// 2026-12-05 切换到 foojay 时写法变了的版本名 (dragonwell / kona / semeru 的一部分): 按封闭表改名。
+			// 只认表里有的, 不联网、不按前缀猜; 形状像老写法而表里没有的不动, 由 doctor 提示重装。
+			newName = renamedByTable(name)
+		}
 		if newName == "" {
 			// 非遗留目录。可能是新的 {distro}-{version} 命名 —— 各发行版版本号格式不一
 			// (Temurin 用 21.0.5+11, Corretto 用 21.0.12.8.1), 不能用固定正则判断。
@@ -389,6 +396,17 @@ func MigrateLegacyDirs() error {
 		fmt.Fprintln(os.Stderr, "旧版本目录已迁移到新命名格式")
 	}
 	return nil
+}
+
+// renamedByTable 按老写法对照表 (app.LegacyReleaseName) 给出目录该改成的新名字; 不是表里的老写法时返回空。
+// 表的内容与来历见 internal/app/legacy_names.go。
+func renamedByTable(name string) string {
+	distro, version := SplitDistro(name)
+	newVersion, ok := app.LegacyReleaseName(distro, version)
+	if !ok {
+		return ""
+	}
+	return distro + "-" + newVersion
 }
 
 // SplitDistro 把本地版本目录名拆成 (distro, version)。
