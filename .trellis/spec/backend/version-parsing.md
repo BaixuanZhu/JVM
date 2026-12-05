@@ -80,6 +80,52 @@ Consequences:
   transitional `21.0.10+7` vs `21.0.10+7.1` pair sorts in reverse order
   (the `9` of `openj9` outranks the sub-build digit).
 
+## Foojay profile contract (rule layer)
+
+Applies to the profiles in `internal/provider/foojay` and to any distro added
+on top of the Disco API. The parity gate (`TestParityOffline`, offline, against
+`testdata/oracle`) enforces most of it mechanically.
+
+- **`Classify` returns a reason, not a boolean.** `""` means accept; anything
+  else is a known reason constant that MUST be listed in the profile's
+  `Rejects`. Runtime drops `reasonUnknown` entries silently — a new upstream
+  variant must not fail `jvm install 21` for everyone. Fixture tests fail on
+  any `reasonUnknown` entry, so an upstream rename surfaces when fixtures are
+  re-recorded, on the developer side.
+- **Every recorded entry must be classifiable.** `TestClassifyFixtures` walks
+  all list fixtures and asserts each entry is accepted or falls into a declared
+  reason. Adding a reject reason without declaring it, or re-recording fixtures
+  that contain an unclassified shape, fails the test.
+- **Names come from list fields only** (`filename`, plus `java_version` for
+  build numbers zulu / early liberica filenames lack). Never from `/ids`
+  details (release tags): fetching `/ids` per package just to keep legacy's
+  spelling is not worth it (decision 2026-12-05), which is why dragonwell
+  (`21.0.13.1.14.2`, not `21.0.13.1.14+2`), kona rebuilds (`17.0.4.b2`, not
+  `17.0.4.1`) and one semeru same-zip alias differ from legacy — the only
+  exception to D1. `TestNamesNeedNoDetails` asserts the name set is identical
+  with and without details. `java_version` and `distribution_version` are
+  lossy on their own (trailing zeros dropped, 4th segment dropped): zulu only
+  borrows the build number and cross-checks the version core against the
+  filename.
+- **A name that cannot be derived is an error** carrying the filename. Never
+  guess, never fall back to a "close enough" form: directory names are the
+  compatibility contract (D1).
+- **Dedupe order for same-name entries**: profile `Prefer` hook → entry with an
+  inline checksum → greater filename in natural order → smaller direct URL.
+  `Resolve` must fetch `/ids` for every same-name entry before choosing;
+  without details the rule degrades to filename order and may pick the entry
+  without a checksum.
+- **Checksum chain order is per profile.** A distro with a vendor sidecar goes
+  sidecar-first: foojay's inline `checksum` is an index snapshot and goes stale
+  after the vendor re-uploads a package (17 stale entries recorded on
+  2026-12-05).
+- **List requests carry no `javafx_bundled` parameter.** Variant filtering is
+  done by filename in `Classify`; the server-side flag silently drops packages
+  (15 liberica versions legacy can install).
+- **Parity differences need evidence.** A diff outside the whitelists fails the
+  test; a whitelist entry that is not hit also fails it (remove it when the
+  difference is gone). After any rename, re-run the `roundtrip` capture stage.
+
 ## Gotchas
 
 - "No dot ⇒ pure major" is a **wrong** predicate (liberica `8u504+1` proved
