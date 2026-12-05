@@ -215,6 +215,6 @@ go build ./...
 
 ## `task.py start` 之前的检查
 
-- [ ] `prd.md`、`design.md`、`implement.md` 已由用户评审
-- [ ] `implement.jsonl`、`check.jsonl` 有真实条目
-- [ ] 用户在规划摘要之后明确批准开工
+- [x] `prd.md`、`design.md`、`implement.md` 已由用户评审
+- [x] `implement.jsonl`、`check.jsonl` 有真实条目
+- [x] 用户在规划摘要之后明确批准开工
