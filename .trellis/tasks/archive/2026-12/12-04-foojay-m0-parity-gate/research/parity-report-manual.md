@@ -2,8 +2,8 @@
 导出命令 (路径相对于包目录, `go test` 在包目录下运行; 手写部分单独放在 `parity-report-manual.md`, 导出时接在报告末尾):
 
 ```
-JVM_PARITY_REPORT=../../../.trellis/tasks/12-04-foojay-m0-parity-gate/research/parity-report.md \
-JVM_PARITY_REPORT_MANUAL=../../../.trellis/tasks/12-04-foojay-m0-parity-gate/research/parity-report-manual.md \
+JVM_PARITY_REPORT=../../../.trellis/tasks/archive/2026-12/12-04-foojay-m0-parity-gate/research/parity-report.md \
+JVM_PARITY_REPORT_MANUAL=../../../.trellis/tasks/archive/2026-12/12-04-foojay-m0-parity-gate/research/parity-report-manual.md \
 go test -run TestParityOffline -count=1 ./internal/provider/foojay/
 ```
 
