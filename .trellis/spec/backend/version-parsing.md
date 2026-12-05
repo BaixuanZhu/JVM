@@ -45,8 +45,10 @@ upstream APIs — extend it, not provider-local tests:
 - Zulu: `8.0.452+9` (assembled from `java_version` array)
 - Liberica: `21.0.5+11`, **`8u504+1`** (JDK 8, dot-less)
 - Semeru: `21.0.13.0` (new 4-segment since 2026-04), `21.0.5+11_openj9-0.48.0` (legacy, `_openj9` tail omittable in Resolve), `8u402-b06_openj9-0.43.0` (JDK 8 legacy), `8.0.492.0`
-- Dragonwell: `21.0.12.0.12+8`, `25.0.4.0.4+7`, `11.0.32.28` (no build segment), `8.30.29`
-- Kona: `21.0.13.0.3` (5-segment since 2026-10), `17.0.4.1`, `11.0.33`, `8.0.28`
+- Dragonwell: `21.0.12.0.12.8`, `25.0.4.0.4.7` (dotted build segment — names come from the package
+  file names since 2026-12-05; the `+` spellings are gone), `11.0.32.28.9`, `8.30.29`
+- Kona: `21.0.13.0.3` (5-segment since 2026-10), `17.0.4.b2` (rebuilt package; was `17.0.4.1` before
+  2026-12-05), `11.0.33`, `8.0.28`
 - Microsoft: LTS only, dotted; **`21.0.13.1-1`** (re-spin label, 2026-11-27: Microsoft re-issued all LTS builds to fix a cacerts vulnerability; the `-N` suffix exists only in the aka.ms label, the CDN zip keeps the original filename — microsoft.go keys version AND sidecar on the aka.ms label); GraalVM: 21/25, dotted; temurin-ea: `28+14-ea-beta`
 
 ## Comparison contract
@@ -128,10 +130,13 @@ on top of the Disco API. The parity gate (`TestParityOffline`, offline, against
 
 ### Runtime conventions (adapter)
 
-Applies to `client.go` / `adapter.go`. The adapter implements
-`provider.Provider` + `Configurable` but is not registered (no
-`provider.Register`, no `init()`; `TestLayering` enforces it — registration is
-M2, legacy adapters still own the names).
+Applies to `client.go` / `adapter.go` / `register.go`. The adapter implements
+`provider.Provider` + `Configurable`; `register.go`'s `init()` creates one
+instance per profile and registers it (the only implementation — the nine
+per-vendor adapters were removed on 2026-12-05; "legacy" below means those,
+as measured by the parity runs before the switch). `TestLayering` confines
+`init` / `provider.Register` / the provider and checksum imports to
+`adapter.go` and `register.go`; `TestRegisteredNames` pins the registry.
 
 - **Checksum source chain: three failure classes, three destinations.**
   `resolveChecksum` walks the profile's `Checksum` chain and stops at the first

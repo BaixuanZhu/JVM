@@ -18,7 +18,7 @@ import (
 )
 
 // 夹具 (testdata/disco) 与 legacy 标准答案 (testdata/oracle) 的装载辅助。离线对拍
-// (parity_test.go) 与带 parity 标签的现网采集 (capture_test.go) 共用: 采集写下的格式
+// (parity_test.go) 读; 夹具是 2026-12-05 之前由现网采集写下的冻结快照 (采集工具已随 legacy 删除), 这里读的是它写下的格式
 // 就是这里读的格式。
 //
 // 夹具是 foojay 的原始响应体 (gzip 压缩), 不解析、不重排; manifest.json 记录每个
@@ -317,7 +317,7 @@ func TestFixturesIntact(t *testing.T) {
 		t.Fatalf("%v", err)
 	}
 	if len(entries) == 0 {
-		t.Fatalf("%s/%s 不存在或为空: 夹具未录制 (采集命令见 capture_test.go)", fixtureDir, manifestFile)
+		t.Fatalf("%s/%s 不存在或为空: 夹具未录制 (夹具是 2026-12-04/05 的冻结快照)", fixtureDir, manifestFile)
 	}
 	listed := map[string]bool{}
 	var totalIDs, totalBytes int64

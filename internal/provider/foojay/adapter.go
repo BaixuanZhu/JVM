@@ -14,7 +14,7 @@ import (
 	"jvm/internal/provider"
 )
 
-// Adapter 实现 Provider 与 Configurable; 本包不注册 (注册与 main 的接入属于 M2, legacy 适配器仍占着同名)。
+// Adapter 实现 Provider 与 Configurable; 注册在 register.go (每张 profile 一个实例, init 里完成)。
 var (
 	_ provider.Provider     = (*Adapter)(nil)
 	_ provider.Configurable = (*Adapter)(nil)
@@ -59,7 +59,7 @@ type Option func(*Adapter)
 // 决定探测哪两个大版本 (eaProbeMajors)。注入的必须是完整的 GA 清单: 注册时传 temurin 适配器在
 // x64 下的 Available (另建一个 Configure 成 x64 的实例), 不能传同架构的那个——foojay 的 temurin GA
 // 列表在 aarch64 下只有 21 / 23, 拿它当"GA 最大大版本"会去探测 24 / 25, 探不到 28 (采集夹具时
-// 同样从 x64 列表推导, 见 capture_test.go)。
+// 同样从 x64 列表推导)。
 func WithGAMajors(f func() ([]app.Release, error)) Option {
 	return func(a *Adapter) { a.gaMajors = f }
 }
@@ -333,13 +333,24 @@ func (a *Adapter) Resolve(spec app.VersionSpec) (*app.Asset, error) {
 		}
 	}
 	if len(cands) == 0 {
-		if top := latest(m.entries, major); top != nil {
-			return nil, fmt.Errorf("没有找到 %s 的 %s 版本 (最新是 %s, 用 jvm install %s@%d 装最新)",
-				a.p.Name, v, top.Name, a.p.Name, major)
-		}
-		return nil, errNoVersion(a.p.Name, v)
+		return nil, a.errNotFound(m, major, v)
 	}
 	return a.choose(cands)
+}
+
+// errNotFound 是"列表里没有这个版本名"的错误。输入是切换到 foojay 之前的老写法且对照表里有它时直接告知新写法
+// (dragonwell / kona / semeru 的部分版本名换了写法, 见 app.LegacyReleaseName; .jvmrc 里留着老写法的人会走到
+// 这里); 否则该大版本有别的版本时附"装最新"的提示, 没有可装的版本时只留前半句 (见 errNoVersion)。
+func (a *Adapter) errNotFound(m *listMemo, major int, v string) error {
+	if renamed, ok := app.LegacyReleaseName(a.p.Name, v); ok {
+		return fmt.Errorf("没有找到 %s 的 %s 版本: 版本名的写法已改为 %s, 请用 jvm install %s@%s",
+			a.p.Name, v, renamed, a.p.Name, renamed)
+	}
+	if top := latest(m.entries, major); top != nil {
+		return fmt.Errorf("没有找到 %s 的 %s 版本 (最新是 %s, 用 jvm install %s@%d 装最新)",
+			a.p.Name, v, top.Name, a.p.Name, major)
+	}
+	return errNoVersion(a.p.Name, v)
 }
 
 // looseCandidates 按 profile 的宽松写法声明 (looseSpec) 找精确匹配落空之后的候选, 只在该大版本里找

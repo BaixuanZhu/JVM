@@ -30,7 +30,7 @@ func newAdapter(net *fakeNet, p *profile, opts ...Option) *Adapter {
 
 // gaMajorsOfX64 给 EA 适配器注入"GA 有哪些大版本": 取 temurin 在 x64 下的列表。
 // 必须是 x64——foojay 的 temurin GA 列表在 aarch64 下只有 21 / 23, 拿它当"GA 最大大版本"会去探测
-// 24 / 25, 探不到 28 (采集夹具时同样从 x64 列表推导, 见 capture_test.go)。
+// 24 / 25, 探不到 28 (采集夹具时同样从 x64 列表推导)。
 func gaMajorsOfX64(net *fakeNet) func() ([]app.Release, error) {
 	ga := newAdapter(net, profileOf("temurin"))
 	ga.Configure("x64", "")
@@ -115,7 +115,7 @@ func TestAdapterListParity(t *testing.T) {
 				entries := fixtureListEntries(t, p, arch)
 				var opts []Option
 				if p.ReleaseStatus == "ea" {
-					// EA 的探测范围取 x64 的 GA 大版本 (与采集夹具时同一个来源, 见 capture_test.go)。
+					// EA 的探测范围取 x64 的 GA 大版本 (与采集夹具时同一个来源)。
 					opts = append(opts, WithGAMajors(gaMajorsOfX64(net)))
 				}
 				a := newAdapter(net, p, opts...)

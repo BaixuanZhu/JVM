@@ -494,14 +494,15 @@ func checkJavaVersion(javaBin string, run versionRunner) check {
 	return check{ok: true, name: "java 版本", detail: "java -version 可正常执行"}
 }
 
-// checkVersionsIntegrity 检查 versions 目录下各版本子目录是否都有 bin/java.exe。
+// checkVersionsIntegrity 检查 versions 目录下各版本子目录是否都有 bin/java.exe, 以及有没有"切换到 foojay
+// 之前的老写法、且不在自动改名的对照表里"的目录 (那种目录没法自动改名, 只能提示重装)。
 // 只检查能解析出大版本号的目录 (与 junction.ListLocal 一致), 跳过临时/无关目录。
 func checkVersionsIntegrity(versionsDir string) check {
 	entries, err := os.ReadDir(versionsDir)
 	if err != nil {
 		return check{ok: true, name: "版本目录完整性", detail: "versions 目录不存在或不可读, 已由上文检查"}
 	}
-	var broken []string
+	var broken, stale []string
 	total := 0
 	for _, e := range entries {
 		if !e.IsDir() {
@@ -515,6 +516,9 @@ func checkVersionsIntegrity(versionsDir string) check {
 		if _, err := os.Stat(javaExe); err != nil {
 			broken = append(broken, e.Name())
 		}
+		if distro, version := junction.SplitDistro(e.Name()); app.UnmappedLegacyReleaseName(distro, version) {
+			stale = append(stale, e.Name())
+		}
 	}
 	if total == 0 {
 		return check{ok: true, name: "版本目录完整性", detail: "无已安装版本"}
@@ -525,6 +529,14 @@ func checkVersionsIntegrity(versionsDir string) check {
 			name:   "版本目录完整性",
 			detail: fmt.Sprintf("缺少 bin/java.exe 的目录: %s", strings.Join(broken, ", ")),
 			fix:    "这些可能是解压中断的半成品, 建议 jvm uninstall <目录名> 后重装",
+		}
+	}
+	if len(stale) > 0 {
+		return check{
+			ok:     false,
+			name:   "版本目录完整性",
+			detail: fmt.Sprintf("版本名是切换到 foojay 之前的旧写法、且不在自动改名的对照表里: %s", strings.Join(stale, ", ")),
+			fix:    "不猜新写法: 用新写法 jvm install <distro>@<版本> 重装, 再 jvm uninstall <目录名> 删掉旧目录",
 		}
 	}
 	return check{ok: true, name: "版本目录完整性", detail: fmt.Sprintf("%d 个版本目录均完整", total)}

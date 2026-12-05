@@ -6,7 +6,9 @@
 // .bak 若因旧进程占用没删掉, 由 CleanupStaleBak 在下次启动时清理。
 //
 // 部署说明 (发 release 时):
-//   - tag 用 v0.2.0 格式
+//   - 正式版的 tag 用 v0.19.0 格式; 带 SemVer 预发布后缀的 (v0.19.0-beta.1 / v0.19.0-rc.1) 由发版管线发成
+//     GitHub 的 Pre-release。本包与启动时的更新检查 (internal/updatecheck) 只认正式版: /releases/latest 不返回
+//     预发布版, 响应里带了 prerelease / draft 的也拒绝当成更新。预发布版只从 Releases 页手动下载安装。
 //   - 上传 asset: jvm-windows-amd64.zip (zip 里放单个 jvm.exe)
 package upgrade
 
@@ -15,6 +17,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -33,10 +36,12 @@ const githubRepo = "BaixuanZhu/JVM"
 
 // githubRelease 对应 GitHub API releases/latest 的响应 (只取需要的字段)
 type githubRelease struct {
-	TagName string `json:"tag_name"`
-	Name    string `json:"name"`
-	HTMLURL string `json:"html_url"`
-	Assets  []struct {
+	TagName    string `json:"tag_name"`
+	Prerelease bool   `json:"prerelease"`
+	Draft      bool   `json:"draft"`
+	Name       string `json:"name"`
+	HTMLURL    string `json:"html_url"`
+	Assets     []struct {
 		Name               string `json:"name"`
 		BrowserDownloadURL string `json:"browser_download_url"`
 		Size               int64  `json:"size"`
@@ -57,11 +62,20 @@ func Run() {
 		app.Fail("检查更新失败: " + err.Error())
 	}
 
-	latestVersion := strings.TrimPrefix(rel.TagName, "v")
+	latestVersion, err := stableVersion(rel)
+	if err != nil {
+		app.Fail("检查更新失败: " + err.Error() +
+			"\n   jvm upgrade 只更新到正式版; 预发布版请到 Release 页手动下载: " + rel.HTMLURL)
+	}
 	fmt.Printf("   最新版本: %s (当前: %s)\n", latestVersion, app.Version)
 
-	if latestVersion == app.Version {
+	// 发版号的比较 (预发布版 < 同号正式版): 当前是比最新正式版还新的预发布版时, "升级"就是降级, 不做。
+	switch app.CompareReleaseVersions(app.Version, latestVersion) {
+	case 0:
 		fmt.Println("已经是最新版本, 无需更新。")
+		return
+	case 1:
+		fmt.Printf("已经是最新版本, 无需更新 (当前 %s 比最新的正式版还新; jvm upgrade 只更新到正式版)。\n", app.Version)
 		return
 	}
 
@@ -151,6 +165,22 @@ func fetchLatestGitHubRelease() (*githubRelease, error) {
 		return nil, fmt.Errorf("解析 GitHub 响应失败: %w", err)
 	}
 	return &rel, nil
+}
+
+// errNotStableRelease 是 /releases/latest 回来的不是正式版 (预发布版或草稿)。
+var errNotStableRelease = errors.New("GitHub 返回的最新版本不是正式版")
+
+// stableVersion 从 /releases/latest 的响应里取正式版的版本号 (去掉 v 前缀)。按 GitHub 的约定这个接口只返回
+// 「最新的非预发布、非草稿」的 release, 所以这里是防御: 万一回了预发布版或草稿, 不能把它当更新推给用户
+// (jvm upgrade 只认正式版)。纯函数。
+func stableVersion(rel *githubRelease) (string, error) {
+	switch {
+	case rel.Prerelease:
+		return "", fmt.Errorf("%w: %s 是预发布版", errNotStableRelease, rel.TagName)
+	case rel.Draft:
+		return "", fmt.Errorf("%w: %s 是草稿", errNotStableRelease, rel.TagName)
+	}
+	return strings.TrimPrefix(rel.TagName, "v"), nil
 }
 
 // extractSingleExe 从 zip 里解压出单个 jvm.exe 到 dir 目录下的临时文件, 返回其路径。

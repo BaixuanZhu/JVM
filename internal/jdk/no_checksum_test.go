@@ -11,7 +11,7 @@ import (
 	"jvm/internal/paths"
 )
 
-// TestInstallNoChecksumNotice 验证 M1 对本包的改动: Asset 没有校验和时, 校验那一步输出一行
+// TestInstallNoChecksumNotice 验证: Asset 没有校验和时, 校验那一步输出一行
 // 提示, 不再输出"校验 ... 通过" (无校验和时什么都没比对, 那一行等于谎报校验过); 有校验和时输出
 // 逐字不变。提示括号里的内容按实际情况写: Size 已知 (走过尺寸闸门) 是"只核对了尺寸与 zip 结构",
 // Size 未知是"只核对了 zip 结构"。搭法沿用 size_test.go (假下载源 + 内存里构造的最小 zip + captureStdout)。

@@ -77,7 +77,21 @@ The second half is harder. A child process cannot modify its parent shell's envi
 | Tencent Kona | `kona` | — |
 | IBM Semeru (OpenJ9) | `semeru` | — |
 
-Each vendor publishes a different API shape — indexmap JSON, two-step metadata queries, SHA1-only checksums, CDN probing. All of it is normalised behind a `Provider` interface in `internal/provider/`.
+Version metadata for every distribution comes from one source, the [foojay Disco API](https://api.foojay.io/swagger/foojay-discoapi-3.0/). A single generic adapter in `internal/provider/foojay/` is parameterised by a small profile per distribution: which packages to accept, how to name a version, where the official checksum comes from. Packages and checksums still come from each vendor's own servers — SHA256 everywhere except Liberica (the vendor only publishes SHA1) and Kona releases that are not yet in Kona's official checksum index (MD5 sidecar).
+
+`jvm available <distro>` lists every major that has a Windows build for your architecture, LTS and non-LTS alike, each with its latest patch; `-a` lists the full history.
+
+Two groups of builds have no official checksum and are installed with a warning and a byte-size check instead: Corretto builds that are no longer the latest patch of their major (Amazon's checksum index only covers the latest), and 17 old Zulu versions. Everything else is verified by checksum before it is installed.
+
+Version names follow the vendor's own package file names. They changed for three distributions on 2026-12-05:
+
+| Distribution | Old spelling | Current spelling |
+|---|---|---|
+| Dragonwell | `21.0.13.1.14+2`, `11.0.32.28` | `21.0.13.1.14.2`, `11.0.32.28.9` |
+| Kona (rebuilt packages) | `17.0.4.1`, `11.0.16.1`, `8.0.11` | `17.0.4.b2`, `11.0.16.b2`, `8.0.11.b2` |
+| Semeru | `8u352-b08-openj9-0.35.0` | `8u352-b08_openj9-0.35.0` |
+
+Installed directories with an old spelling are renamed automatically the next time jvm runs, and an old spelling in `.jvmrc` produces an error that names the new one.
 
 ## Design decisions
 
@@ -87,7 +101,8 @@ Each vendor publishes a different API shape — indexmap JSON, two-step metadata
 | Junction creation | Native `FSCTL_SET_REPARSE_POINT` | No `cmd.exe` in the path, no injection surface |
 | Current-session effect | Shell wrapper injected on startup | A child process cannot touch the parent's environment |
 | `PATH` injection | `HKCU\Environment` + `WM_SETTINGCHANGE` | `setx` truncates long `PATH` values |
-| Download source | Tsinghua mirror first, official CDN fallback | Fast in mainland China, still correct if the mirror lags |
+| Download source | Tsinghua mirror first (probed before use; a bad file falls back), official CDN fallback | Fast in mainland China, a broken mirror never blocks an install |
+| Version metadata | foojay Disco API, one adapter plus a profile per distribution | One code path for ten distributions instead of nine vendor APIs |
 | Distribution | Nine vendors plus Temurin EA | All ship plain zips; no MSI installers to unpackage |
 
 ## Build
@@ -100,7 +115,7 @@ make build-dist  # release build, keeps startup self-bootstrap
 make installer   # NSIS installer, requires scoop install nsis
 ```
 
-Release artefacts are produced by GoReleaser. Pushing a `v*` tag triggers the workflow.
+Release artefacts are produced by GoReleaser. Pushing a `v*` tag triggers the workflow. A `vX.Y.Z-beta.N` or `-rc.N` tag ships as a GitHub pre-release; `jvm upgrade` only ever offers stable releases, so pre-releases are installed by downloading them from the Releases page.
 
 ## Licence
 

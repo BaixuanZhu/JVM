@@ -835,6 +835,11 @@ func TestAdapterResolveLoose(t *testing.T) {
 				}
 				_, err := x.Resolve(app.VersionSpec{Version: input})
 				want := fmt.Sprintf("没有找到 %s 的 %s 版本 (最新是 %s, 用 jvm install %s@%d 装最新)", p.Name, input, top.Name, p.Name, e.Major)
+				if renamed, ok := app.LegacyReleaseName(p.Name, input); ok {
+					// 截短之后正好是切换之前的老写法 (dragonwell 11 线的四段、kona 的 8.0.11): 报错改为提示新写法,
+					// 见 TestResolveLegacyNameHint。
+					want = fmt.Sprintf("没有找到 %s 的 %s 版本: 版本名的写法已改为 %s, 请用 jvm install %s@%s", p.Name, input, renamed, p.Name, renamed)
+				}
 				if err == nil || err.Error() != want {
 					t.Errorf("%s: Resolve(%q) = %v, want %q", p.Name, input, err, want)
 				}

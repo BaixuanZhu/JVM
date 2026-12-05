@@ -1,16 +1,13 @@
-//go:build !parity
-
 package foojay
 
-// 本包默认的测试 (不带 parity 标签) 必须全程离线: 默认的 go test ./... 不得发任何请求。列表、详情与
-// 校验和旁路一律回放 testdata/disco 的夹具, HTTP 客户端一律挂假 RoundTripper 或指向 httptest 服务器。
+// 本包的测试必须全程离线: 默认的 go test ./... 不得发任何请求。列表、详情与校验和旁路一律回放
+// testdata/disco 的夹具, HTTP 客户端一律挂假 RoundTripper 或指向 httptest 服务器。
 // TestMain 把 http.DefaultTransport 换成只放行回环地址的版本, 让这条约束由测试自己把守: 哪个用例漏了
 // 改发到真实主机 (比如忘了给 http.Client 挂假 transport, 落到了 app.HTTPClient), 请求会在这里被拦下
 // 并让测试失败, 而不是悄悄访问一次真实主机。
 //
 // 护栏的覆盖范围: Transport 为 nil 的 http.Client (含 http.DefaultClient 与 app.HTTPClient)。自带
-// Transport 的客户端不经过它, 由各用例自己保证挂的是假 transport。带 parity 标签时本文件不参与编译:
-// 那是现网采集与 live 对拍, 本来就要联网。
+// Transport 的客户端不经过它, 由各用例自己保证挂的是假 transport。
 
 import (
 	"fmt"

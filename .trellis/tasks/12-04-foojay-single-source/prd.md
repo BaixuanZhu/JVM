@@ -48,8 +48,8 @@
 | P2 下载尺寸护栏（与 M0 并行） | `12-05-foojay-p2-size-guard` | **已完成并归档**（2026-12-05）：提交 `bb1c18d`；验收后补了官方源也没过尺寸核对时的本地安装出路提示 | `app.Asset.Size` 字段；下载后尺寸不符按"该源失败"处理：来自镜像则删文件回退官方，来自官方则删文件报错；httptest 表测 | 切换之前没有 provider 填 `Size`（0 表示未知，跳过核对），新逻辑只能靠单测覆盖，端到端要等 M2 |
 | M1 基建 | `12-05-foojay-m1-infrastructure` | **已完成并归档**（2026-12-05）：提交 `9738b12`；live 对拍两档 10 张 profile × 2 个架构违规 0（报告在归档任务目录 `archive/2026-12/`） | disco 客户端；通用适配器（暂不进全局注册表），在适配器里对接 P1 的取数与 P2 的 `Size`；来源链三类错误的去向；live 对拍（lists 档 + resolve 档） | foojay 对高频 `/ids` 的限流（resolve 档并发压到 4 路）；legacy 一侧的 GitHub 额度；Q2（`mirror = "none"`）在此落定 |
 | P3 CI 金丝雀与镜像健康（与 M1 并行） | 待创建，轻量 | 未创建；**2026-12-05 用户同意从本轮拿掉**，切换之后再考虑 | 每周一次的 workflow：temurin、microsoft、zulu 三家的厂商官方最新对 `jvm available <distro> --json`；清华镜像各文件的 HEAD 探测 | 切换前后 `available` 的大版本行数不同（zulu 4 行变 22 行），比对只取两边都列出的大版本 |
-| M2 切换 | 待创建 | 未创建；**2026-12-05 用户同意与 M3 合成一个任务**，由主会话直接写（不派子代理），规划只写一份短 PRD，验证靠 CI 的集成测试 | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 用户可见变化漏写 CHANGELOG |
-| M3 收尾 | 待创建 | 未创建；并入 M2（2026-12-05 用户同意） | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
+| M2 切换 |  `12-05-foojay-m2-switch` |  **已创建，短 PRD 待用户评审**（2026-12-05 用户同意与 M3 合并：由主会话直接写、不派子代理，验证靠 CI 集成测试） | 注册 foojay provider、删除 9 个 legacy 包与现网采集、镜像探测校验、集成脚本；dragonwell / kona / semeru 老写法的已装目录迁移（Q5） | 用户可见变化漏写 CHANGELOG |
+| M3 收尾 |  并入 `12-05-foojay-m2-switch` |  不单独建（2026-12-05 用户同意） | AGENTS.md、README、spec、CHANGELOG 定稿 | — |
 
 ### 执行顺序与并行
 

@@ -56,6 +56,9 @@ type fakeSource struct {
 	head int32
 	gets int32
 
+	// onHead 非 nil 时 HEAD 请求交给它应答 (镜像探测的用例要回 404 / 网页 / 指定大小); 为 nil 时回 200、不带响应头。
+	onHead func(w http.ResponseWriter)
+
 	mu     sync.Mutex
 	ranges []string // 每个 GET 的 Range 头, 没带时记为空串
 }
@@ -68,6 +71,10 @@ func newFakeSource(t *testing.T, body []byte, resume bool) *fakeSource {
 		switch r.Method {
 		case http.MethodHead:
 			atomic.AddInt32(&src.head, 1)
+			if src.onHead != nil {
+				src.onHead(w)
+				return
+			}
 			w.WriteHeader(http.StatusOK)
 		case http.MethodGet:
 			atomic.AddInt32(&src.gets, 1)
