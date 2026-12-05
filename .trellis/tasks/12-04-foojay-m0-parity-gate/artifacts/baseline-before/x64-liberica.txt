@@ -1,0 +1,15 @@
+正在查询 BellSoft Liberica JDK 可安装的大版本 (并发获取最新版本号)...
+可安装的大版本 (BellSoft Liberica JDK):
+
++--------+---------------+------+------+
+| 大版本 | 最新版本      | 类型 | 已装 |
++--------+---------------+------+------+
+|     25 | 25.0.5.0.3+5  | LTS  | -    |
+|     21 | 21.0.13.0.3+5 | LTS  | -    |
+|     17 | 17.0.21.0.3+5 | LTS  | -    |
+|     11 | 11.0.33.0.3+7 | LTS  | -    |
++--------+---------------+------+------+
+
+安装: jvm install liberica@<大版本>      例如: jvm install liberica@21
+      jvm install liberica@<完整版本号>  (从上表复制, 格式因发行版而异)
+查看全部子版本: jvm available liberica -a  或  jvm available liberica --major 21

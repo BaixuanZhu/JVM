@@ -1,0 +1,3 @@
+正在查询 GraalVM (Oracle) 可安装的大版本 (并发获取最新版本号)...
+查询失败: Oracle GraalVM 官方未提供 Windows ARM64 (aarch64) 构建 (仅 Linux/macOS 有 AArch64)。
+   可改用 temurin 或 microsoft: jvm install 21  /  jvm install microsoft@21

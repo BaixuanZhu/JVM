@@ -1,0 +1,5 @@
+{"file": ".trellis/tasks/12-05-foojay-p2-size-guard/prd.md", "reason": "需求 R1–R7 与验收口径 AC1–AC8"}
+{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "总体设计：§5.4 的 Corretto 历史版本护栏（尺寸与 zip 结构）、§5.5 的 Asset.Size 与「尺寸不符视为该源失败」"}
+{"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/design.md", "reason": "§11.2 上游数据事实（foojay 元数据会过期），R2 不以尺寸为有校验和的包的硬闸门的依据"}
+{"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Asset 新增字段跨 provider 与 jdk 两层；本任务只加字段与消费方，填值方在 M1"}

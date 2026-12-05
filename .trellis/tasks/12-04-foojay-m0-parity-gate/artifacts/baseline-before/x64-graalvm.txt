@@ -1,0 +1,13 @@
+正在查询 GraalVM (Oracle) 可安装的大版本 (并发获取最新版本号)...
+可安装的大版本 (GraalVM (Oracle)):
+
++--------+----------+------+------+
+| 大版本 | 最新版本 | 类型 | 已装 |
++--------+----------+------+------+
+|     25 | 25.0.4   | LTS  | -    |
+|     21 | 21.0.12  | LTS  | -    |
++--------+----------+------+------+
+
+安装: jvm install graalvm@<大版本>      例如: jvm install graalvm@21
+      jvm install graalvm@<完整版本号>  (从上表复制, 格式因发行版而异)
+查看全部子版本: jvm available graalvm -a  或  jvm available graalvm --major 21

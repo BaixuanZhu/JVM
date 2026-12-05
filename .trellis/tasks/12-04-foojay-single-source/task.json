@@ -1,0 +1,30 @@
+{
+  "id": "foojay-single-source",
+  "name": "foojay-single-source",
+  "title": "下载源层重构：foojay 单一元数据源（父任务）",
+  "description": "把 10 个发行版的元数据查询收敛到 foojay Disco API 一个通用适配器加 10 张 profile，删除 9 个 legacy 适配器包；目录命名逐字不变；校验和回到厂商官方源，Corretto 历史版本为明示的无校验例外（默认警告并继续）；大版本有包就列（LTS 与 STS 一视同仁）；CompareVersions 修复随本版本发布。父任务持有需求源、子任务地图、跨子任务验收与最终集成收尾，本身不做实现。",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P1",
+  "creator": "zz",
+  "assignee": "zz",
+  "createdAt": "2026-12-04",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "12-04-foojay-m0-parity-gate",
+    "12-05-foojay-p1-checksum-parser",
+    "12-05-foojay-p2-size-guard"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

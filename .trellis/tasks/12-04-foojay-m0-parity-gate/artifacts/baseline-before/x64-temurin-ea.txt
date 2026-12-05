@@ -1,0 +1,12 @@
+正在查询 Temurin (Adoptium) 早期访问 可安装的大版本 (并发获取最新版本号)...
+可安装的大版本 (Temurin (Adoptium) 早期访问):
+
++--------+---------------+------+------+
+| 大版本 | 最新版本      | 类型 | 已装 |
++--------+---------------+------+------+
+|     28 | 28+26-ea-beta |      | -    |
++--------+---------------+------+------+
+
+安装: jvm install temurin-ea@<大版本>      例如: jvm install temurin-ea@21
+      jvm install temurin-ea@<完整版本号>  (从上表复制, 格式因发行版而异)
+查看全部子版本: jvm available temurin-ea -a  或  jvm available temurin-ea --major 21

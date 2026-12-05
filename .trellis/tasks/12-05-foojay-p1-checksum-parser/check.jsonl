@@ -1,0 +1,3 @@
+{"file": ".trellis/tasks/12-05-foojay-p1-checksum-parser/prd.md", "reason": "逐条核对验收标准 AC1–AC7 是否闭环"}
+{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "核对与总体设计一致：取数与声明分离、只收原始参数、不导入 foojay"}
+{"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引"}
