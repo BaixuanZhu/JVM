@@ -690,17 +690,28 @@ expect "提示组不存在" "没有安装"
 run_fail "34h. uninstall --all 拒绝完整版本号" uninstall zulu@21.0.1 --all
 expect "提示只接受大版本号" "--all 只接受大版本号"
 
-# ARM64 下载链路: amd64 runner 只验证到 install/校验/解压, 不跑 java -version
-# (aarch64 二进制在 amd64 跑不了)。用 microsoft@17 避开上面 x64 已装的版本撞名。
-echo "### 35. ARM64 install microsoft@17 (仅下载+校验+解压) ###"
-if LAST_OUT="$(JVM_ARCH=aarch64 "$JVM" install microsoft@17 2>&1)"; then
-    expect "ARM64 microsoft@17 安装完成" "安装完成"
-else
-    rc=$?
-    echo "  ✗ ARM64 install 退出 $rc" >&2
-    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
-    exit 1
-fi
+# ARM64 下载链路: amd64 runner 只验证到 install/校验/解压, 不跑 java -version (aarch64 二进制在
+# amd64 跑不了)。提供 Windows ARM64 包的四个发行版各装一个大版本, 校验和按各家的官方来源取: temurin
+# 取旁路、microsoft 取 aka.ms 的 .sha256sum.txt、zulu 取列表里的内联值, 都是 SHA256; liberica 官方只给
+# SHA1。大版本避开上面 x64 已装过的: 版本目录名不带架构, 同名会被判成"已安装"而跳过下载。
+#   每行: 发行版 大版本 期望的校验算法
+while read -r distro major algo; do
+    echo "### 35. ARM64 install ${distro}@${major} (仅下载+校验+解压) ###"
+    rc=0
+    LAST_OUT="$(JVM_ARCH=aarch64 "$JVM" install "${distro}@${major}" 2>&1)" || rc=$?
+    if [ "$rc" -ne 0 ]; then
+        echo "  ✗ ARM64 install ${distro}@${major} 退出 $rc" >&2
+        printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+        exit 1
+    fi
+    expect "ARM64 ${distro}@${major} 安装完成" "安装完成"
+    expect "ARM64 ${distro}@${major} 走 ${algo} 校验" "校验 ${algo}"
+done <<'ARM64_CASES'
+temurin 23 SHA256
+microsoft 17 SHA256
+zulu 17 SHA256
+liberica 17 SHA1
+ARM64_CASES
 
 echo ""
 echo "--- 负向用例 (命令应拒绝并退出非 0) ---"
