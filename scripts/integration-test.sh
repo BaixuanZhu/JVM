@@ -353,8 +353,8 @@ expect "outdated 缓存命中说明" "缓存结果"
 # "最新版已装 → Install 幂等跳过下载, 直接切换 + 删旧" 编排路径 (全新下载
 # 链路由步骤 2 的 install 覆盖, 免去重复下载 ~200MB), 也串起缓存 zip 的
 # 生命周期联动 (cmd/cache_zip.go): uninstall -y 默认保留 → 重装命中缓存 →
-# update 顺带删旧 zip。21.0.2+13 是 Adoptium 历史 GA, release_name 端点
-# 长期可查。
+# update 顺带删旧 zip。21.0.2+13 是 Temurin 的历史 GA 版本, foojay 的列表里长期有
+# 这个包 (不是 21 线的最新 patch)。
 run "15a. install temurin@21.0.2+13 (旧 patch, 落缓存 zip)" install temurin@21.0.2+13
 expect "旧 patch 安装完成" "安装完成"
 

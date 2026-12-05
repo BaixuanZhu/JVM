@@ -50,8 +50,7 @@ type Provider interface {
 	Resolve(spec app.VersionSpec) (*app.Asset, error)
 
 	// ListVersions 返回指定大版本的全部子版本 (供 jvm available -a 展示)。
-	// provider 自己负责拉全量 (必要时循环翻页), 上层假定返回的就是完整列表。
-	// 某些发行版 (如 Corretto/Microsoft) 每个 major 只维护最新 patch, 可只返回单条。
+	// provider 自己负责拿到完整列表, 上层假定返回的就是完整的。
 	ListVersions(major int) ([]*app.Asset, error)
 }
 
@@ -59,7 +58,7 @@ type Provider interface {
 // 适配器嵌入 Base 后, 只需 override 真正不同的方法。
 //
 // 用结构体而非空接口是因为 Go 没有"接口默认实现", 嵌入结构体能让适配器
-// 一行 type Corretto struct{ provider.Base } 就拿到所有默认值。
+// 一行 type Adapter struct{ provider.Base } 就拿到所有默认值 (foojay 的适配器就是这么嵌的)。
 //
 // Name/DisplayName/LatestPatch/Available/Resolve/ListVersions 不在 Base 提供
 // 默认 (它们没有合理的通用值或需各自实现), 各 provider 必须自己实现。

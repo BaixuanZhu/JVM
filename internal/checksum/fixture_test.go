@@ -43,8 +43,8 @@ type sidecarSource struct {
 }
 
 // sidecarChains 镜像 foojay 包 profiles.go 里各 profile 的 Checksum 声明中的旁路来源 (不能导入那个包, 只能
-// 抄一份; 那边改了声明, 这里要跟着改)。内联值与官方索引没有旁路文件, 不在此列; 链的先后顺序照抄, 采集夹具
-// 时也是按它取第一个有地址的旁路来源 (capture_test.go 的 fetchChecksumFiles)。
+// 抄一份; 那边改了声明, 这里要跟着改)。内联值与官方索引没有旁路文件, 不在此列; 链的先后顺序照抄, 夹具里的
+// 旁路原文也是按它取第一个有地址的旁路来源录下来的。
 var sidecarChains = map[string][]sidecarSource{
 	"temurin":    {{"uri", SHA256Sum, "", "sha256"}},
 	"temurin-ea": {{"uri", SHA256Sum, "", "sha256"}},

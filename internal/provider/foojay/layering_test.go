@@ -1,5 +1,3 @@
-//go:build !parity
-
 package foojay
 
 import (
@@ -23,7 +21,7 @@ import (
 //   - init 函数与对 provider.Register 的调用只出现在 register.go (注册是它的全部职责: 只建实例, 不发请求)。
 //
 // "go list -deps . 不含本包与 internal/checksum" 已不成立 (切换之后 main 依赖本包), 那是 main 的依赖图,
-// 由全量验证的命令核对。带 parity 标签的文件不在本断言之内, 所以本文件不参与带标签的编译。
+// 由全量验证的命令核对。
 func TestLayering(t *testing.T) {
 	files, err := os.ReadDir(".")
 	if err != nil {
