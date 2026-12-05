@@ -2,8 +2,9 @@
 //
 // InstallVersion 按 VersionSpec 调 provider 适配器拿 Asset 元数据 (发行版细节
 // 由适配器消化), 再交给 Install 完成取包 (缓存命中复用, 否则下载到缓存;
-// 镜像优先, 无镜像则直连)、完整性校验 (SHA256/SHA1, 按 provider 提供)、
-// 解压到数据面 versions/。安装包 zip 留存缓存目录供重装复用。
+// 镜像优先, 无镜像则直连)、完整性校验 (SHA256/SHA1, 按 provider 提供;
+// 没有校验和但 Size 已知的包改以 Asset.Size 核对字节数)、解压到数据面 versions/。
+// 安装包 zip 留存缓存目录供重装复用。
 // DownloadFile 是通用带进度下载, 被 upgrade 包复用。
 package jdk
 
@@ -100,7 +101,8 @@ func InstallLocal(zipPath string, spec app.VersionSpec) error {
 // 单独传参是为了让调用方在目录命名上不被 asset.Distro 绑死。
 //
 // 流程: 检查已装 → 取包 (缓存命中直接用, 否则下载到缓存; MirrorURL 非空走
-// 双源, 否则直连 ZipURL) → SHA256 校验 → 解压 → 原子替换到
+// 双源, 否则直连 ZipURL) → 尺寸闸门 (仅没有校验和且 Size 已知的包, 见 sizeGate)
+// → SHA256 校验 → 解压 → 原子替换到
 // {dataRoot}/versions/{name}-{ReleaseName}。安装包 zip 留在缓存目录
 // ({dataRoot}/cache/{finalName}.zip), 卸载后重装同版本免重新下载。
 func Install(asset *app.Asset, name string) error {
@@ -131,7 +133,14 @@ func Install(asset *app.Asset, name string) error {
 		fmt.Printf("将安装 %s %s\n", name, asset.Semver)
 		fmt.Println("命中下载缓存, 跳过下载:", filepath.Base(cacheFile))
 	} else {
-		sizeMB := remoteSizeMB(asset.ZipURL)
+		// Size 已知时 "大小约 X MB" 直接取元数据, 不再对官方直链发 HEAD (镜像可用时
+		// 也就不必先去碰官方源); 未知 (Size <= 0) 时照旧探测。
+		var sizeMB float64
+		if asset.Size > 0 {
+			sizeMB = float64(asset.Size) / 1024 / 1024
+		} else {
+			sizeMB = remoteSizeMB(asset.ZipURL)
+		}
 		fmt.Printf("将安装 %s %s\n", name, asset.Semver)
 		if sizeMB > 0 {
 			fmt.Printf("   大小约 %.1f MB\n", sizeMB)
@@ -140,15 +149,16 @@ func Install(asset *app.Asset, name string) error {
 		// 下载: Asset.MirrorURL 非空 → 镜像优先, 失败回退官方; 否则直连官方。
 		// (镜像/CDN 直链的解析已由 provider 适配器内化填入 asset, 这里只消费。
 		// 下载直接落到缓存路径, DownloadFile 的 .part→rename 语义保证只有完整
-		// 下载成功后才会出现最终 zip 文件。)
+		// 下载成功后才会出现最终 zip 文件。没有校验和且 Size 已知的包在每个源
+		// 下载完后还要过一道尺寸闸门, 见 sizeGate。)
 		fmt.Print("解析下载地址...\n")
 		if asset.MirrorURL != "" {
-			if err := downloadWithFallback(cacheFile, asset.MirrorURL, asset.ZipURL); err != nil {
+			if err := downloadWithFallback(cacheFile, asset); err != nil {
 				return fmt.Errorf("下载失败: %w", err)
 			}
 		} else {
 			fmt.Print("下载 (无国内镜像, 直连官方源)...\n")
-			if err := download(asset.ZipURL, cacheFile); err != nil {
+			if err := downloadOfficial(cacheFile, asset); err != nil {
 				return fmt.Errorf("下载失败: %w", err)
 			}
 		}
@@ -189,6 +199,15 @@ func Install(asset *app.Asset, name string) error {
 		return fmt.Errorf("校验失败 (%s)\n   期望: %s\n   实际: %s", algo, asset.Checksum, got)
 	}
 	fmt.Println("通过")
+
+	// 有校验和的包以校验和为准, 不设尺寸闸门 (理由见 needsSizeGate): 元数据里的
+	// 尺寸与实际不符时, 校验和已经证明文件没问题, 只提示一行。缓存命中与刚下载的
+	// 文件同样对待, 两种来源都可能带着过期的尺寸。
+	if asset.Checksum != "" && asset.Size > 0 {
+		if info, statErr := os.Stat(zipPath); statErr == nil && info.Size() != asset.Size {
+			fmt.Printf("尺寸与元数据不符 (期望 %d 字节, 实际 %d 字节), 校验和一致\n", asset.Size, info.Size())
+		}
+	}
 
 	// 解压 (先解到临时目录, 成功后原子替换, 避免半解压状态 / 文件占用)。
 	// 解压/落位失败保留缓存 zip (内容已校验过, 是好的, 重试不该重新下载)。
@@ -233,13 +252,17 @@ func extractAndPlace(zipPath, topFolder, finalName string) error {
 // cacheHit 判断缓存文件是否可直接复用: 文件存在且非空 (DownloadFile 只在
 // 完整下载成功后才 rename 出最终文件, 存在即完整), 且校验和匹配
 // (asset 未提供校验和时跳过内容比对)。
+// 没有校验和但 Size 已知的包改核对字节数 (与下载后的 sizeGate 是同一道闸门):
+// 没有校验和可比, 这是缓存路径上唯一的完整性闸门, 缓存里的文件若是截断的、
+// 字节数对不上的, 视为未命中、重新下载 (字节数相同的被换包发现不了, 防不了篡改)。
 func cacheHit(file string, asset *app.Asset) bool {
 	info, err := os.Stat(file)
 	if err != nil || info.IsDir() || info.Size() == 0 {
 		return false
 	}
 	if asset.Checksum == "" {
-		return true
+		// Size 未知 (<= 0) 时保持原行为: 存在非空即命中。
+		return !needsSizeGate(asset) || info.Size() == asset.Size
 	}
 	algo := asset.ChecksumAlgo
 	if algo == "" {
@@ -269,13 +292,83 @@ func remoteSizeMB(url string) float64 {
 
 // downloadWithFallback 优先用镜像源, 失败则回退到官方源。
 // 续传模式下镜像→官方切换时保留 .part (两者内容一致, SHA256 相同, 可继续续传)。
-func downloadWithFallback(dest, mirrorURL, officialURL string) error {
+// 镜像文件没过尺寸闸门是例外: 那份内容可疑, 最终文件与 .part 都已被 sizeGate 删除,
+// 官方源从头下载。
+func downloadWithFallback(dest string, asset *app.Asset) error {
 	fmt.Print("尝试国内镜像...\n")
-	if err := download(mirrorURL, dest); err == nil {
+	if err := download(asset.MirrorURL, dest); err != nil {
+		fmt.Print("国内镜像失败, 回退到官方源 (可能较慢)...\n")
+	} else if err := sizeGate(dest, asset); err != nil {
+		fmt.Printf("镜像%s, 回退官方源...\n", err)
+	} else {
 		return nil
 	}
-	fmt.Print("国内镜像失败, 回退到官方源 (可能较慢)...\n")
-	return download(officialURL, dest)
+	return downloadOfficial(dest, asset)
+}
+
+// downloadOfficial 从官方直链 (asset.ZipURL) 下载到 dest, 完成后过尺寸闸门。
+// 直连与镜像回退两个入口共用, 官方源只走这一处, 闸门不会漏。
+func downloadOfficial(dest string, asset *app.Asset) error {
+	if err := download(asset.ZipURL, dest); err != nil {
+		return err
+	}
+	if err := sizeGate(dest, asset); err != nil {
+		// 官方源的包也没过闸门, 多半是元数据里的尺寸过期了。这类包没有校验和可比, 远程安装
+		// 对这一个版本会一直失败, 所以给一条出路: 本地包安装 (InstallLocal) 不核对尺寸。
+		fmt.Printf("官方源的安装包没通过尺寸核对, 元数据记载的尺寸可能已过期。"+
+			"可手动下载安装包后本地安装: jvm install %s <zip文件>\n", localInstallTarget(asset))
+		return err
+	}
+	return nil
+}
+
+// localInstallTarget 是本地包安装命令里的版本参数 ("[distro@]版本"), 默认发行版省略前缀
+// (与 UseTarget 同一口径)。
+func localInstallTarget(asset *app.Asset) string {
+	if asset.Distro == "" || asset.Distro == app.DefaultDistro {
+		return asset.ReleaseName
+	}
+	return asset.Distro + "@" + asset.ReleaseName
+}
+
+// sizeGate 是尺寸闸门: 只对 needsSizeGate 的包生效, 核对刚下载落位的文件字节数
+// 等于 asset.Size。不符时删除最终文件与 .part 并返回带期望/实际字节数的错误,
+// 调用方据此不再往下走 (来自镜像 → 回退官方源; 来自官方 → 报错, 不进入解压)。
+// 无需核对或相符时返回 nil。
+//
+// 只核对最终文件, 不核对 .part: .part 本来就是半截。DownloadFile 续传完成、把 .part
+// 改名成最终文件之后才会走到这里, 所以首传与续传不必区分。
+func sizeGate(dest string, asset *app.Asset) error {
+	if !needsSizeGate(asset) {
+		return nil
+	}
+	info, err := os.Stat(dest)
+	if err != nil {
+		return fmt.Errorf("读取下载文件大小失败: %w", err)
+	}
+	if info.Size() == asset.Size {
+		return nil
+	}
+	removeDownload(dest)
+	return fmt.Errorf("文件尺寸不符 (期望 %d 字节, 实际 %d 字节)", asset.Size, info.Size())
+}
+
+// needsSizeGate 报告是否以 asset.Size 作为下载后的硬闸门: 仅当包没有校验和
+// (Checksum 为空) 且尺寸已知 (Size > 0)。这类包 (Corretto 的历史版本、zulu 的部分
+// 老版本) 没有别的完整性依据, 字节数核对是唯一的主动护栏 (防截断与损坏, 防不了篡改)。
+//
+// 有校验和的包以校验和为准, 不设这道闸门: 元数据里的尺寸会过期 (厂商重传包后
+// 字节数变了, 而 foojay 的索引不更新), 不能让一个可能过期的字段把校验和通过的
+// 合法包拦在外面。
+func needsSizeGate(asset *app.Asset) bool {
+	return asset.Checksum == "" && asset.Size > 0
+}
+
+// removeDownload 删除一次下载留下的最终文件与续传分片 .part (不存在时忽略)。
+// 用在下载内容可疑的时候, 不留给下一次续传或缓存命中。
+func removeDownload(dest string) {
+	os.Remove(dest)
+	os.Remove(dest + ".part")
 }
 
 // download 是 jdk 包内部的统一下载入口: 3 次重试 + 断点续传。

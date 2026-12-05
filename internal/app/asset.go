@@ -30,12 +30,23 @@ type Asset struct {
 	// 双源策略; 为空时直接走 ZipURL (适用于无国内镜像的发行版)。
 	MirrorURL string
 
-	// Checksum 是官方/镜像提供的校验和 (十六进制小写)。为空时 jdk 包跳过校验。
+	// Checksum 是官方/镜像提供的校验和 (十六进制小写)。为空时 jdk 包跳过校验
+	// (此时若 Size 已知, 由下载后的字节数核对兜底, 见 Size)。
 	// 各 provider 按发行版官方提供的方式校验 (多数 sha256, Liberica 为 sha1)。
 	Checksum string
 
 	// ChecksumAlgo 是校验算法: "sha256" (默认, 空串等价) / "sha1"。
 	ChecksumAlgo string
+
+	// Size 是压缩包 (zip) 的字节数。<= 0 表示未知: jdk 包不核对, 其余行为与没有
+	// 这个字段时相同。
+	//
+	// 已知时 jdk 包这样用它: 没有校验和的包 (Checksum 为空) 在下载后与缓存命中时
+	// 以它为硬闸门 (字节数必须相等), 这是这类包唯一的主动护栏; 有校验和的包以校验和
+	// 为准, 尺寸不符只提示 (元数据可能过期)。另外 "大小约 X MB" 直接取它, 不再发 HEAD。
+	//
+	// M1 起由适配器从 foojay 列表项的 size 填; foojay 未知时给 -1, 由适配器归一为 0。
+	Size int64
 
 	// ReleaseName 是规整后的版本号, 用于本地目录命名 (不含 distro 前缀)。
 	// 由 provider 的 ShortSemver 产出, 如 "21.0.5+11" / "21.0.12.8.1"。
