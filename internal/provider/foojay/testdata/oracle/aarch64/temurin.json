@@ -1,0 +1,394 @@
+{
+  "arch": "aarch64",
+  "distro": "temurin",
+  "captured_at": "2026-12-05T10:09:22+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 8,
+      "lts": true
+    },
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 16,
+      "lts": false
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 18,
+      "lts": false
+    },
+    {
+      "major": 19,
+      "lts": false
+    },
+    {
+      "major": 20,
+      "lts": false
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 22,
+      "lts": false
+    },
+    {
+      "major": 23,
+      "lts": false
+    },
+    {
+      "major": 24,
+      "lts": false
+    },
+    {
+      "major": 25,
+      "lts": true
+    },
+    {
+      "major": 26,
+      "lts": false
+    },
+    {
+      "major": 27,
+      "lts": false
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "",
+      "patch_err": "查询大版本 11 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 11 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 11 (windows/aarch64) 失败: API 返回 404"
+    },
+    "16": {
+      "patch_name": "",
+      "patch_err": "查询大版本 16 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 16 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 16 (windows/aarch64) 失败: API 返回 404"
+    },
+    "17": {
+      "patch_name": "",
+      "patch_err": "查询大版本 17 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 17 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 17 (windows/aarch64) 失败: API 返回 404"
+    },
+    "18": {
+      "patch_name": "",
+      "patch_err": "查询大版本 18 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 18 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 18 (windows/aarch64) 失败: API 返回 404"
+    },
+    "19": {
+      "patch_name": "",
+      "patch_err": "查询大版本 19 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 19 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 19 (windows/aarch64) 失败: API 返回 404"
+    },
+    "20": {
+      "patch_name": "",
+      "patch_err": "查询大版本 20 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 20 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 20 (windows/aarch64) 失败: API 返回 404"
+    },
+    "21": {
+      "patch_name": "21.0.12.1+1",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.12.1+1",
+        "semver": "21.0.12+101.0.LTS",
+        "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+        "checksum": "ccf2e51f527d542a70ba5794a600d3aac04b4e967950e227834c7566cb1bec7b",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.12.1+1",
+          "semver": "21.0.12+101.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12.1_1.zip",
+          "checksum": "ccf2e51f527d542a70ba5794a600d3aac04b4e967950e227834c7566cb1bec7b",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12+8",
+          "semver": "21.0.12+8.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12_8.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12%2B8/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.12_8.zip",
+          "checksum": "e7ddf1cf45885cae2cfb8a018db60b0041ef69e96843b93a92b447d9a4cba676",
+          "algo": ""
+        },
+        {
+          "name": "21.0.11+10",
+          "semver": "21.0.11+10.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.11_10.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.11_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.11_10.zip",
+          "checksum": "a6ef0829c261f856ef93d64724be6bc8fd8355c2bbddbd26d6544478a8353f87",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10+7",
+          "semver": "21.0.10+7.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.10_7.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.10_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.10_7.zip",
+          "checksum": "0e1f016cd74c05ab4fe2b2a839f6439e3dc516c9bb201bfb75d12b3fb2a63334",
+          "algo": ""
+        },
+        {
+          "name": "21.0.9+10",
+          "semver": "21.0.9+10.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.9_10.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.9%2B10/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.9_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.9_10.zip",
+          "checksum": "260a71ee94cdefba0937fad3f88ae017d5d37a9474ae91798bc8dffb8f308a83",
+          "algo": ""
+        },
+        {
+          "name": "21.0.8+9",
+          "semver": "21.0.8+9.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.8_9.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.8%2B9/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.8_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.8_9.zip",
+          "checksum": "66617116409d3106eb5c8d230919773c01e09460562972633a09a89116c446e5",
+          "algo": ""
+        },
+        {
+          "name": "21.0.7+6",
+          "semver": "21.0.7+6.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.7_6.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.7_6.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.7_6.zip",
+          "checksum": "4006aeb28561b5bd30cf1e75eb14bf1c68d689054f24cce2a8048369a67cc4dc",
+          "algo": ""
+        },
+        {
+          "name": "21.0.6+7",
+          "semver": "21.0.6+7.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.6_7.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.6_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.6_7.zip",
+          "checksum": "d3f4584e6bbbed5dc657fd0d95a3856a3d8c7acc42c3d7469136b3fb8bd89534",
+          "algo": ""
+        },
+        {
+          "name": "21.0.5+11",
+          "semver": "21.0.5+11.0.LTS",
+          "file": "OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.5_11.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.5%2B11/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.5_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/aarch64/windows/OpenJDK21U-jdk_aarch64_windows_hotspot_21.0.5_11.zip",
+          "checksum": "05a0bceabb9038b2f5cd843177b86028c14d246f6152e07a27cca0c74ed83dad",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "22": {
+      "patch_name": "",
+      "patch_err": "查询大版本 22 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 22 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 22 (windows/aarch64) 失败: API 返回 404"
+    },
+    "23": {
+      "patch_name": "23.0.2+7",
+      "patch_err": "",
+      "latest": {
+        "name": "23.0.2+7",
+        "semver": "23.0.2+7",
+        "file": "OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+        "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/aarch64/windows/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+        "checksum": "f5dee715b12a0f0fb75bba53750854297d0bc337f88576ab4b3921c290f3d26c",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "23.0.2+7",
+          "semver": "23.0.2+7",
+          "file": "OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+          "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/aarch64/windows/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.2_7.zip",
+          "checksum": "f5dee715b12a0f0fb75bba53750854297d0bc337f88576ab4b3921c290f3d26c",
+          "algo": ""
+        },
+        {
+          "name": "23.0.1+11",
+          "semver": "23.0.1+11",
+          "file": "OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.1_11.zip",
+          "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.1%2B11/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.1_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/aarch64/windows/OpenJDK23U-jdk_aarch64_windows_hotspot_23.0.1_11.zip",
+          "checksum": "00ea8896d42ac26cb6887eef08cd6e3b2a54f30e9e87b0fc965e66813567ac87",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "24": {
+      "patch_name": "",
+      "patch_err": "查询大版本 24 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 24 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 24 (windows/aarch64) 失败: API 返回 404"
+    },
+    "25": {
+      "patch_name": "",
+      "patch_err": "查询大版本 25 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 25 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 25 (windows/aarch64) 失败: API 返回 404"
+    },
+    "26": {
+      "patch_name": "",
+      "patch_err": "查询大版本 26 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 26 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 26 (windows/aarch64) 失败: API 返回 404"
+    },
+    "27": {
+      "patch_name": "",
+      "patch_err": "查询大版本 27 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 27 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 27 (windows/aarch64) 失败: API 返回 404"
+    },
+    "8": {
+      "patch_name": "",
+      "patch_err": "查询大版本 8 (windows/aarch64) 失败: API 返回 404",
+      "latest": {
+        "name": "",
+        "semver": "",
+        "file": "",
+        "url": "",
+        "mirror_url": "",
+        "checksum": "",
+        "algo": ""
+      },
+      "latest_err": "查询大版本 8 (windows/aarch64) 失败: API 返回 404",
+      "versions": [],
+      "versions_err": "查询大版本 8 (windows/aarch64) 失败: API 返回 404"
+    }
+  },
+  "roundtrip": {},
+  "roundtrip_captured_at": "2026-12-05T10:53:16+08:00"
+}

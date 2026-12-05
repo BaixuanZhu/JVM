@@ -1,0 +1,1942 @@
+{
+  "arch": "x64",
+  "distro": "kona",
+  "captured_at": "2026-12-05T10:36:46+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 8,
+      "lts": true
+    },
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1",
+        "semver": "11.0.33.1",
+        "file": "TencentKona-11.0.33.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.33.1/TencentKona-11.0.33.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "dbf3d5fe0fb1f85228ccaa03f579e6f6",
+        "algo": "md5"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1",
+          "semver": "11.0.33.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.33",
+          "semver": "11.0.33",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32",
+          "semver": "11.0.32",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.31",
+          "semver": "11.0.31",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.30",
+          "semver": "11.0.30",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.29",
+          "semver": "11.0.29",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.28",
+          "semver": "11.0.28",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.27",
+          "semver": "11.0.27",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.26",
+          "semver": "11.0.26",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.25",
+          "semver": "11.0.25",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.24",
+          "semver": "11.0.24",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.23",
+          "semver": "11.0.23",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.22",
+          "semver": "11.0.22",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.21",
+          "semver": "11.0.21",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20",
+          "semver": "11.0.20",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.19",
+          "semver": "11.0.19",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.18",
+          "semver": "11.0.18",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.17",
+          "semver": "11.0.17",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.16.1",
+          "semver": "11.0.16.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.16",
+          "semver": "11.0.16",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.15",
+          "semver": "11.0.15",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.14",
+          "semver": "11.0.14",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.13",
+          "semver": "11.0.13",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1",
+        "semver": "17.0.21.1",
+        "file": "TencentKona-17.0.21.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.21.1/TencentKona-17.0.21.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "812d12f14cc6e2db3ae40b0d20c4c54e",
+        "algo": "md5"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1",
+          "semver": "17.0.21.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.21.0.3",
+          "semver": "17.0.21.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20",
+          "semver": "17.0.20",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.19",
+          "semver": "17.0.19",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.18",
+          "semver": "17.0.18",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.17",
+          "semver": "17.0.17",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.16",
+          "semver": "17.0.16",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.15",
+          "semver": "17.0.15",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.14",
+          "semver": "17.0.14",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.13",
+          "semver": "17.0.13",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.12",
+          "semver": "17.0.12",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.11",
+          "semver": "17.0.11",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.10",
+          "semver": "17.0.10",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.9",
+          "semver": "17.0.9",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8",
+          "semver": "17.0.8",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.7",
+          "semver": "17.0.7",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.6",
+          "semver": "17.0.6",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.5",
+          "semver": "17.0.5",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.4.1",
+          "semver": "17.0.4.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.4",
+          "semver": "17.0.4",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.3",
+          "semver": "17.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.2",
+          "semver": "17.0.2",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1",
+        "semver": "21.0.13.1",
+        "file": "TencentKona-21.0.13.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.13.1/TencentKona-21.0.13.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "89cdd4e181149de024800342ce34ce7a",
+        "algo": "md5"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1",
+          "semver": "21.0.13.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.13.0.3",
+          "semver": "21.0.13.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12",
+          "semver": "21.0.12",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.11",
+          "semver": "21.0.11",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10",
+          "semver": "21.0.10",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.9",
+          "semver": "21.0.9",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.8",
+          "semver": "21.0.8",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.7",
+          "semver": "21.0.7",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.6",
+          "semver": "21.0.6",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.5",
+          "semver": "21.0.5",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.4",
+          "semver": "21.0.4",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.3",
+          "semver": "21.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.2",
+          "semver": "21.0.2",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.1",
+          "semver": "21.0.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1",
+        "semver": "25.0.5.1",
+        "file": "TencentKona-25.0.5.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.5.1/TencentKona-25.0.5.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "95b5e2dbd71100d31a26c52501c773f9",
+        "algo": "md5"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1",
+          "semver": "25.0.5.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.5.0.3",
+          "semver": "25.0.5.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4",
+          "semver": "25.0.4",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.3",
+          "semver": "25.0.3",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.2",
+          "semver": "25.0.2",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.1",
+          "semver": "25.0.1",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "8": {
+      "patch_name": "8.0.29",
+      "patch_err": "",
+      "latest": {
+        "name": "8.0.29",
+        "semver": "8.0.29",
+        "file": "TencentKona8.0.29.b1_jdk_windows-x86_64_8u514_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.29-GA/TencentKona8.0.29.b1_jdk_windows-x86_64_8u514_signed.zip",
+        "mirror_url": "",
+        "checksum": "c140b10bdc452d20013041b8e43d4f41",
+        "algo": "md5"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "8.0.29",
+          "semver": "8.0.29",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.28",
+          "semver": "8.0.28",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.27",
+          "semver": "8.0.27",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.26",
+          "semver": "8.0.26",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.25",
+          "semver": "8.0.25",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.24",
+          "semver": "8.0.24",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.23",
+          "semver": "8.0.23",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.22",
+          "semver": "8.0.22",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.21",
+          "semver": "8.0.21",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.20",
+          "semver": "8.0.20",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.19",
+          "semver": "8.0.19",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.18",
+          "semver": "8.0.18",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.17",
+          "semver": "8.0.17",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.16",
+          "semver": "8.0.16",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.15",
+          "semver": "8.0.15",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.14",
+          "semver": "8.0.14",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.13",
+          "semver": "8.0.13",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.12",
+          "semver": "8.0.12",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.11",
+          "semver": "8.0.11",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.10",
+          "semver": "8.0.10",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.9",
+          "semver": "8.0.9",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.0.8",
+          "semver": "8.0.8",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "11.0.13": {
+      "asset": {
+        "name": "11.0.13",
+        "semver": "11.0.13",
+        "file": "TencentKona-11.0.13.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.13/TencentKona-11.0.13.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "13c1a98bd97c422884155113a188bff8",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.14": {
+      "asset": {
+        "name": "11.0.14",
+        "semver": "11.0.14",
+        "file": "TencentKona-11.0.14.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.14/TencentKona-11.0.14.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "69b4bb60684fe1b976f8723c8e3dad04",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.15": {
+      "asset": {
+        "name": "11.0.15",
+        "semver": "11.0.15",
+        "file": "TencentKona-11.0.15.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.15/TencentKona-11.0.15.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "ba250b32c350375ef768086135fa0745",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.16": {
+      "asset": {
+        "name": "11.0.16",
+        "semver": "11.0.16",
+        "file": "TencentKona-11.0.16.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.16/TencentKona-11.0.16.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "297644849712aeca78a56e96e2cffbf2",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.16.1": {
+      "asset": {
+        "name": "11.0.16.1",
+        "semver": "11.0.16.1",
+        "file": "TencentKona-11.0.16.b2_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.16.1/TencentKona-11.0.16.b2_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "84d0c37a145d624094af7c260c040578",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.17": {
+      "asset": {
+        "name": "11.0.17",
+        "semver": "11.0.17",
+        "file": "TencentKona-11.0.17.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.17/TencentKona-11.0.17.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "7d944d9825b0f0a4c5813617c83d41cb",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.18": {
+      "asset": {
+        "name": "11.0.18",
+        "semver": "11.0.18",
+        "file": "TencentKona-11.0.18.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.18/TencentKona-11.0.18.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "f36f697313e4856c93e6fb72b928681f",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.19": {
+      "asset": {
+        "name": "11.0.19",
+        "semver": "11.0.19",
+        "file": "TencentKona-11.0.19.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.19/TencentKona-11.0.19.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "b40c75c87630fcd7d4cb0536e8331ffb",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.20": {
+      "asset": {
+        "name": "11.0.20",
+        "semver": "11.0.20",
+        "file": "TencentKona-11.0.20.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.20/TencentKona-11.0.20.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "cc665f044a253b2fa84519449486f44b",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.21": {
+      "asset": {
+        "name": "11.0.21",
+        "semver": "11.0.21",
+        "file": "TencentKona-11.0.21.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.21/TencentKona-11.0.21.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "517949aa510d50df9ee895aca599cf81",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.22": {
+      "asset": {
+        "name": "11.0.22",
+        "semver": "11.0.22",
+        "file": "TencentKona-11.0.22.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.22/TencentKona-11.0.22.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "e774a9017ba3591886d2528edcabbe47",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.23": {
+      "asset": {
+        "name": "11.0.23",
+        "semver": "11.0.23",
+        "file": "TencentKona-11.0.23.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.23/TencentKona-11.0.23.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "7d950c71098c000648ded001adbc0eaa",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.24": {
+      "asset": {
+        "name": "11.0.24",
+        "semver": "11.0.24",
+        "file": "TencentKona-11.0.24.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.24/TencentKona-11.0.24.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "222b135f637af85e3092921a9c9bfc45a743944c179e4170d93e4eea82165858",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.25": {
+      "asset": {
+        "name": "11.0.25",
+        "semver": "11.0.25",
+        "file": "TencentKona-11.0.25.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.25/TencentKona-11.0.25.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "05c470c5da4b3bc1844117f611ecd241d3ae9e5d01c17ffafffde0f23825aad7",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.26": {
+      "asset": {
+        "name": "11.0.26",
+        "semver": "11.0.26",
+        "file": "TencentKona-11.0.26.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.26/TencentKona-11.0.26.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "abeb6617ae411a72d647a90cfc597dc0596d380c39be9e7b15a8d20994b82861",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.27": {
+      "asset": {
+        "name": "11.0.27",
+        "semver": "11.0.27",
+        "file": "TencentKona-11.0.27.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.27/TencentKona-11.0.27.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "0bbdde09d272bfe7adb7bb77530335a25de8e0333737a311d935b1bfae57d2a8",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.28": {
+      "asset": {
+        "name": "11.0.28",
+        "semver": "11.0.28",
+        "file": "TencentKona-11.0.28.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.28/TencentKona-11.0.28.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "78dd108268753addeba17c76c1a5e0be17af519832c23f4d39c484aa3f33e892",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.29": {
+      "asset": {
+        "name": "11.0.29",
+        "semver": "11.0.29",
+        "file": "TencentKona-11.0.29.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.29/TencentKona-11.0.29.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "db0e89a21466ec0c74c4c00ab4ab986899c0c59956f74a209a6bab6024e0baa6",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.30": {
+      "asset": {
+        "name": "11.0.30",
+        "semver": "11.0.30",
+        "file": "TencentKona-11.0.30.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.30/TencentKona-11.0.30.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "26b136ba87539cca6f77a800d5849e819b1f4704e4c1b54e663f81b1bf016d31",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.31": {
+      "asset": {
+        "name": "11.0.31",
+        "semver": "11.0.31",
+        "file": "TencentKona-11.0.31.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.31/TencentKona-11.0.31.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "4435fd33583ab905a0cf69a6ff80e259d26fe068c5062b23aaff216d6f5d7776",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "11.0.32": {
+      "asset": {
+        "name": "11.0.32",
+        "semver": "11.0.32",
+        "file": "TencentKona-11.0.32.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.32/TencentKona-11.0.32.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "0366047ec8c5de15b4154020e6bf2284",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.33": {
+      "asset": {
+        "name": "11.0.33",
+        "semver": "11.0.33",
+        "file": "TencentKona-11.0.33.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.33/TencentKona-11.0.33.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "a6c855e97c4745a50aa37993365296b3",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "11.0.33.1": {
+      "asset": {
+        "name": "11.0.33.1",
+        "semver": "11.0.33.1",
+        "file": "TencentKona-11.0.33.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-11/releases/download/kona11.0.33.1/TencentKona-11.0.33.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "dbf3d5fe0fb1f85228ccaa03f579e6f6",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.10": {
+      "asset": {
+        "name": "17.0.10",
+        "semver": "17.0.10",
+        "file": "TencentKona-17.0.10.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.10/TencentKona-17.0.10.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "55f5e9f1273d5a833e971be49b282a4e",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.11": {
+      "asset": {
+        "name": "17.0.11",
+        "semver": "17.0.11",
+        "file": "TencentKona-17.0.11.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.11/TencentKona-17.0.11.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "c3684c04da4237edfc7379bd9a027132",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.12": {
+      "asset": {
+        "name": "17.0.12",
+        "semver": "17.0.12",
+        "file": "TencentKona-17.0.12.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.12/TencentKona-17.0.12.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "0a0bc7c10cd9d0852f368674d02ee6d39200ef4d8857904004b677a15937e412",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.13": {
+      "asset": {
+        "name": "17.0.13",
+        "semver": "17.0.13",
+        "file": "TencentKona-17.0.13.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.13/TencentKona-17.0.13.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "616089018151e8e5daf8e88276063633a2cb28a718a2afce49bb8fc10541e83d",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.14": {
+      "asset": {
+        "name": "17.0.14",
+        "semver": "17.0.14",
+        "file": "TencentKona-17.0.14.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.14/TencentKona-17.0.14.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "2156ac70d81839ed88dcd57031c7901b0dc37fd0d9dd54d762bbe5ef854097f4",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.15": {
+      "asset": {
+        "name": "17.0.15",
+        "semver": "17.0.15",
+        "file": "TencentKona-17.0.15.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.15/TencentKona-17.0.15.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "98a1c7663abcba9ce020a5a118759676ab4bd02256c227e224a0462c0368f49b",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.16": {
+      "asset": {
+        "name": "17.0.16",
+        "semver": "17.0.16",
+        "file": "TencentKona-17.0.16.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.16/TencentKona-17.0.16.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "db012d9788265601ff0705b33851ce65de94870a9ca0935b5dbb2cd1ee8b8105",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.17": {
+      "asset": {
+        "name": "17.0.17",
+        "semver": "17.0.17",
+        "file": "TencentKona-17.0.17.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.17/TencentKona-17.0.17.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "1f9dea5eaf020d3141cb7aadacac50a77c1a91df2eaacc54ea29bd5509c799a7",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.18": {
+      "asset": {
+        "name": "17.0.18",
+        "semver": "17.0.18",
+        "file": "TencentKona-17.0.18.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.18/TencentKona-17.0.18.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "6c6254f327ce2812ff1ad67f81fc50701a40e741dfa833314a98c96485179405",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.19": {
+      "asset": {
+        "name": "17.0.19",
+        "semver": "17.0.19",
+        "file": "TencentKona-17.0.19.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.19/TencentKona-17.0.19.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "da141271281dcd12a17a7c7ec7399bf57d62f0a809ccf64101341a9ba6e49eaa",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "17.0.2": {
+      "asset": {
+        "name": "17.0.2",
+        "semver": "17.0.2",
+        "file": "TencentKona-17.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.2/TencentKona-17.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "4b9d2ad62bd5ede999f9a2dc303ef865",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.20": {
+      "asset": {
+        "name": "17.0.20",
+        "semver": "17.0.20",
+        "file": "TencentKona-17.0.20.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.20/TencentKona-17.0.20.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "696cf0dfa93bbf2c56f566d0e410c29d",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.21.0.3": {
+      "asset": {
+        "name": "17.0.21.0.3",
+        "semver": "17.0.21.0.3",
+        "file": "TencentKona-17.0.21.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.21.0.3/TencentKona-17.0.21.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "dcab4c9a13236e8e7e21779c4833b1c0",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.21.1": {
+      "asset": {
+        "name": "17.0.21.1",
+        "semver": "17.0.21.1",
+        "file": "TencentKona-17.0.21.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.21.1/TencentKona-17.0.21.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "812d12f14cc6e2db3ae40b0d20c4c54e",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.3": {
+      "asset": {
+        "name": "17.0.3",
+        "semver": "17.0.3",
+        "file": "TencentKona-17.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.3/TencentKona-17.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "fb594f427c18a342d1b402530f926513",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.4": {
+      "asset": null,
+      "err": "Kona 17.0.4 无法获取校验和 (官方索引未收录, .md5 旁路也缺失): context deadline exceeded (Client.Timeout or context cancellation while reading body)"
+    },
+    "17.0.4.1": {
+      "asset": {
+        "name": "17.0.4.1",
+        "semver": "17.0.4.1",
+        "file": "TencentKona-17.0.4.b2_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.4.1/TencentKona-17.0.4.b2_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "dba1be82e991c8d83ff521812e4a5be1",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.5": {
+      "asset": {
+        "name": "17.0.5",
+        "semver": "17.0.5",
+        "file": "TencentKona-17.0.5.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.5/TencentKona-17.0.5.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "5500837e83fcc430e666e49f0cfb00c4",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.6": {
+      "asset": {
+        "name": "17.0.6",
+        "semver": "17.0.6",
+        "file": "TencentKona-17.0.6.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.6/TencentKona-17.0.6.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "f8e4f892a55a7501b4874d1510a8c19a",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.7": {
+      "asset": {
+        "name": "17.0.7",
+        "semver": "17.0.7",
+        "file": "TencentKona-17.0.7.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.7/TencentKona-17.0.7.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "b228d6995bab4cf609742675e2754479",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.8": {
+      "asset": {
+        "name": "17.0.8",
+        "semver": "17.0.8",
+        "file": "TencentKona-17.0.8.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.8/TencentKona-17.0.8.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "bca32c5a9e26afd56e5854b71ecd16cf",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "17.0.9": {
+      "asset": {
+        "name": "17.0.9",
+        "semver": "17.0.9",
+        "file": "TencentKona-17.0.9.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-17/releases/download/TencentKona-17.0.9/TencentKona-17.0.9.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "c5c0b9434e46a6b2fe6aff0c6ec87449",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.0": {
+      "asset": null,
+      "err": "没有找到 Kona 大版本 21 的版本 \"21.0.0\" (最新是 21.0.13.1, 用 jvm install kona@21 装最新)"
+    },
+    "21.0.1": {
+      "asset": {
+        "name": "21.0.1",
+        "semver": "21.0.1",
+        "file": "TencentKona-21.0.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.1/TencentKona-21.0.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "533a194d070c1fba0751a77636f01d42",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.10": {
+      "asset": {
+        "name": "21.0.10",
+        "semver": "21.0.10",
+        "file": "TencentKona-21.0.10.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.10/TencentKona-21.0.10.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "dac342c627ef16a1d7ab1ee6a5866a40efd01d11fac567e8ea068539d40205f5",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.11": {
+      "asset": {
+        "name": "21.0.11",
+        "semver": "21.0.11",
+        "file": "TencentKona-21.0.11.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.11/TencentKona-21.0.11.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "ca272ae1c7361c6a996264bc7c1c1080a719c8c062662fc6bd45c50cb4044309",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.12": {
+      "asset": {
+        "name": "21.0.12",
+        "semver": "21.0.12",
+        "file": "TencentKona-21.0.12.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.12/TencentKona-21.0.12.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "8fad226da55767aaefa1b3fefe0d33ab",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.13.0.3": {
+      "asset": {
+        "name": "21.0.13.0.3",
+        "semver": "21.0.13.0.3",
+        "file": "TencentKona-21.0.13.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.13.0.3/TencentKona-21.0.13.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "82a87aefb260ec0e672986bbc43abc08",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.13.1": {
+      "asset": {
+        "name": "21.0.13.1",
+        "semver": "21.0.13.1",
+        "file": "TencentKona-21.0.13.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.13.1/TencentKona-21.0.13.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "89cdd4e181149de024800342ce34ce7a",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.2": {
+      "asset": {
+        "name": "21.0.2",
+        "semver": "21.0.2",
+        "file": "TencentKona-21.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.2/TencentKona-21.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "719bb7dedb5c2c9a7013aa0784e7c6f6",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.3": {
+      "asset": {
+        "name": "21.0.3",
+        "semver": "21.0.3",
+        "file": "TencentKona-21.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.3/TencentKona-21.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "41b9b0455fc5c6e05f5e61cc5d3df3f0",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "21.0.4": {
+      "asset": {
+        "name": "21.0.4",
+        "semver": "21.0.4",
+        "file": "TencentKona-21.0.4.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.4/TencentKona-21.0.4.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "0e10f33df898567dd33c2cdd8e5352dee86b699e810c16b3a4e5e38715d26447",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.5": {
+      "asset": {
+        "name": "21.0.5",
+        "semver": "21.0.5",
+        "file": "TencentKona-21.0.5.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.5/TencentKona-21.0.5.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "ee1ee730fc5e02268d91b9df602b65122dad25b3d3898069331ebc8338005da1",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.6": {
+      "asset": {
+        "name": "21.0.6",
+        "semver": "21.0.6",
+        "file": "TencentKona-21.0.6.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.6/TencentKona-21.0.6.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "4af308a385fce03dddda279cd663f766c30cb51f76d0bc8cf206d5fa1001670a",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.7": {
+      "asset": {
+        "name": "21.0.7",
+        "semver": "21.0.7",
+        "file": "TencentKona-21.0.7.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.7/TencentKona-21.0.7.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "a307ea722889341187a6ba8a74878f14dd9b426feb8319eda2271f960c83e157",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.8": {
+      "asset": {
+        "name": "21.0.8",
+        "semver": "21.0.8",
+        "file": "TencentKona-21.0.8.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.8/TencentKona-21.0.8.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "6145d728d3d4058171eb5a875236d8198321272b6a487f4b10593853de1e13b3",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "21.0.9": {
+      "asset": {
+        "name": "21.0.9",
+        "semver": "21.0.9",
+        "file": "TencentKona-21.0.9.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-21/releases/download/TencentKona-21.0.9/TencentKona-21.0.9.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "e34c7656725dd09054ee305aa8bc98ebaac1517b206859ca84afcd32ea6bd3ff",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "25.0.1": {
+      "asset": {
+        "name": "25.0.1",
+        "semver": "25.0.1",
+        "file": "TencentKona-25.0.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.1/TencentKona-25.0.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "5a9cfdcce60da92f57cb0af4c362e477",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "25.0.2": {
+      "asset": {
+        "name": "25.0.2",
+        "semver": "25.0.2",
+        "file": "TencentKona-25.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.2/TencentKona-25.0.2.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "b2fda4d1427ab49105dddb1144d76b6d8e2ddf6f40a3dd5c0dbbe59ee32b6636",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "25.0.3": {
+      "asset": {
+        "name": "25.0.3",
+        "semver": "25.0.3",
+        "file": "TencentKona-25.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.3/TencentKona-25.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "865bce92ccbbca75115076e618a98baa1d0f30fcccdce954c0a22bee33d6ae83",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "25.0.4": {
+      "asset": {
+        "name": "25.0.4",
+        "semver": "25.0.4",
+        "file": "TencentKona-25.0.4.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.4/TencentKona-25.0.4.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "b4a96b119e6344702a294c14084ab53c",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "25.0.5.0.3": {
+      "asset": {
+        "name": "25.0.5.0.3",
+        "semver": "25.0.5.0.3",
+        "file": "TencentKona-25.0.5.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.5.0.3/TencentKona-25.0.5.0.3.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "d6813db220a6a03f66a9e9f2db022488",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "25.0.5.1": {
+      "asset": {
+        "name": "25.0.5.1",
+        "semver": "25.0.5.1",
+        "file": "TencentKona-25.0.5.1.b1_jdk_windows-x86_64_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-25/releases/download/TencentKona-25.0.5.1/TencentKona-25.0.5.1.b1_jdk_windows-x86_64_signed.zip",
+        "mirror_url": "",
+        "checksum": "95b5e2dbd71100d31a26c52501c773f9",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.10": {
+      "asset": {
+        "name": "8.0.10",
+        "semver": "8.0.10",
+        "file": "TencentKona8.0.10.b1_jdk_windows-x86_64_8u332_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.10-GA/TencentKona8.0.10.b1_jdk_windows-x86_64_8u332_signed.zip",
+        "mirror_url": "",
+        "checksum": "b454b9e3cdb8dd8c5699c04dd2553732",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.11": {
+      "asset": {
+        "name": "8.0.11",
+        "semver": "8.0.11",
+        "file": "TencentKona8.0.11.b2_jdk_windows-x86_64_8u345_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.11-GA/TencentKona8.0.11.b2_jdk_windows-x86_64_8u345_signed.zip",
+        "mirror_url": "",
+        "checksum": "498272481622bc509474276faf386f39",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.12": {
+      "asset": {
+        "name": "8.0.12",
+        "semver": "8.0.12",
+        "file": "TencentKona8.0.12.b1_jdk_windows-x86_64_8u352_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.12-GA/TencentKona8.0.12.b1_jdk_windows-x86_64_8u352_signed.zip",
+        "mirror_url": "",
+        "checksum": "50fd93317bbf3b5dcd006181085c4688",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.13": {
+      "asset": {
+        "name": "8.0.13",
+        "semver": "8.0.13",
+        "file": "TencentKona8.0.13.b1_jdk_windows-x86_64_8u362_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.13-GA/TencentKona8.0.13.b1_jdk_windows-x86_64_8u362_signed.zip",
+        "mirror_url": "",
+        "checksum": "c5d41b0e1d2f69782bc97b2ff458abd5",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.14": {
+      "asset": {
+        "name": "8.0.14",
+        "semver": "8.0.14",
+        "file": "TencentKona8.0.14.b1_jdk_windows-x86_64_8u372_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.14-GA/TencentKona8.0.14.b1_jdk_windows-x86_64_8u372_signed.zip",
+        "mirror_url": "",
+        "checksum": "c7825f9280b41129df5cf2aa25e4422e",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.15": {
+      "asset": {
+        "name": "8.0.15",
+        "semver": "8.0.15",
+        "file": "TencentKona8.0.15.b1_jdk_windows-x86_64_8u382_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.15-GA/TencentKona8.0.15.b1_jdk_windows-x86_64_8u382_signed.zip",
+        "mirror_url": "",
+        "checksum": "18cc533d7f1cb638b6283701487cbc78",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.16": {
+      "asset": {
+        "name": "8.0.16",
+        "semver": "8.0.16",
+        "file": "TencentKona8.0.16.b1_jdk_windows-x86_64_8u392_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.16-GA/TencentKona8.0.16.b1_jdk_windows-x86_64_8u392_signed.zip",
+        "mirror_url": "",
+        "checksum": "df6a8e7856e0877b7e0f9b1dc6f2f18b",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.17": {
+      "asset": {
+        "name": "8.0.17",
+        "semver": "8.0.17",
+        "file": "TencentKona8.0.17.b1_jdk_windows-x86_64_8u402_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.17-GA/TencentKona8.0.17.b1_jdk_windows-x86_64_8u402_signed.zip",
+        "mirror_url": "",
+        "checksum": "dbe0b1b67a98d12647fe75c5eac9dc62",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.18": {
+      "asset": {
+        "name": "8.0.18",
+        "semver": "8.0.18",
+        "file": "TencentKona8.0.18.b1_jdk_windows-x86_64_8u412_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.18-GA/TencentKona8.0.18.b1_jdk_windows-x86_64_8u412_signed.zip",
+        "mirror_url": "",
+        "checksum": "f7ca66b91637c94c5a31176fafce8244",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.19": {
+      "asset": {
+        "name": "8.0.19",
+        "semver": "8.0.19",
+        "file": "TencentKona8.0.19.b1_jdk_windows-x86_64_8u422_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.19-GA/TencentKona8.0.19.b1_jdk_windows-x86_64_8u422_signed.zip",
+        "mirror_url": "",
+        "checksum": "afc16c4d048f6c90099841e16ad50314ae710340ec057ef19c845f5d43b6ee9e",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.20": {
+      "asset": {
+        "name": "8.0.20",
+        "semver": "8.0.20",
+        "file": "TencentKona8.0.20.b1_jdk_windows-x86_64_8u432_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.20-GA/TencentKona8.0.20.b1_jdk_windows-x86_64_8u432_signed.zip",
+        "mirror_url": "",
+        "checksum": "339646817254dbcb5c17904807bbfdeafaa8e4bac9f2aae25434870cdeaba296",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.21": {
+      "asset": {
+        "name": "8.0.21",
+        "semver": "8.0.21",
+        "file": "TencentKona8.0.21.b1_jdk_windows-x86_64_8u442_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.21-GA/TencentKona8.0.21.b1_jdk_windows-x86_64_8u442_signed.zip",
+        "mirror_url": "",
+        "checksum": "614fe8f6d2ee0ab10445613221f53897b9d5c3597faef16001e653e8d32896f0",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.22": {
+      "asset": {
+        "name": "8.0.22",
+        "semver": "8.0.22",
+        "file": "TencentKona8.0.22.b1_jdk_windows-x86_64_8u452_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.22-GA/TencentKona8.0.22.b1_jdk_windows-x86_64_8u452_signed.zip",
+        "mirror_url": "",
+        "checksum": "d8ea3aa32cad86c216dbe032f6d12e68bf6ef40ff65839f8f57a5d8437c4c647",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.23": {
+      "asset": {
+        "name": "8.0.23",
+        "semver": "8.0.23",
+        "file": "TencentKona8.0.23.b1_jdk_windows-x86_64_8u462_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.23-GA/TencentKona8.0.23.b1_jdk_windows-x86_64_8u462_signed.zip",
+        "mirror_url": "",
+        "checksum": "730ea613a32066b3f618282fd8e8907be3a2040e11e244ef3556623adbf3ab3e",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.24": {
+      "asset": {
+        "name": "8.0.24",
+        "semver": "8.0.24",
+        "file": "TencentKona8.0.24.b1_jdk_windows-x86_64_8u472_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.24-GA/TencentKona8.0.24.b1_jdk_windows-x86_64_8u472_signed.zip",
+        "mirror_url": "",
+        "checksum": "e351ddc4b55610a0b9c7ad514f269cba923c8473d4e70045dfe5ad15c512a362",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.25": {
+      "asset": {
+        "name": "8.0.25",
+        "semver": "8.0.25",
+        "file": "TencentKona8.0.25.b1_jdk_windows-x86_64_8u482_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.25-GA/TencentKona8.0.25.b1_jdk_windows-x86_64_8u482_signed.zip",
+        "mirror_url": "",
+        "checksum": "97a897a7dde24b330a82403b2e9649c6f71dc373adc60aaf93d5b11c70c9e2e5",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.26": {
+      "asset": {
+        "name": "8.0.26",
+        "semver": "8.0.26",
+        "file": "TencentKona8.0.26.b1_jdk_windows-x86_64_8u492_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.26-GA/TencentKona8.0.26.b1_jdk_windows-x86_64_8u492_signed.zip",
+        "mirror_url": "",
+        "checksum": "37d3a7bee43435ebe034a7d38813c35fd38f64979aa82f5c053872d9beb056dd",
+        "algo": "sha256"
+      },
+      "err": ""
+    },
+    "8.0.27": {
+      "asset": {
+        "name": "8.0.27",
+        "semver": "8.0.27",
+        "file": "TencentKona8.0.27.b1_jdk_windows-x86_64_8u502_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.27-GA/TencentKona8.0.27.b1_jdk_windows-x86_64_8u502_signed.zip",
+        "mirror_url": "",
+        "checksum": "2a8bdb77d4a1c19d0ee2491409af7208",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.28": {
+      "asset": {
+        "name": "8.0.28",
+        "semver": "8.0.28",
+        "file": "TencentKona8.0.28.b1_jdk_windows-x86_64_8u512_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.28-GA/TencentKona8.0.28.b1_jdk_windows-x86_64_8u512_signed.zip",
+        "mirror_url": "",
+        "checksum": "2196083e32ab493c8035a13da2b50e82",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.29": {
+      "asset": {
+        "name": "8.0.29",
+        "semver": "8.0.29",
+        "file": "TencentKona8.0.29.b1_jdk_windows-x86_64_8u514_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.29-GA/TencentKona8.0.29.b1_jdk_windows-x86_64_8u514_signed.zip",
+        "mirror_url": "",
+        "checksum": "c140b10bdc452d20013041b8e43d4f41",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.8": {
+      "asset": {
+        "name": "8.0.8",
+        "semver": "8.0.8",
+        "file": "TencentKona8.0.8.b1_jdk_windows-x86_64_8u312_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.8-GA/TencentKona8.0.8.b1_jdk_windows-x86_64_8u312_signed.zip",
+        "mirror_url": "",
+        "checksum": "fe6dfd878dadc8db705969f4efa6251b",
+        "algo": "md5"
+      },
+      "err": ""
+    },
+    "8.0.9": {
+      "asset": {
+        "name": "8.0.9",
+        "semver": "8.0.9",
+        "file": "TencentKona8.0.9.b1_jdk_windows-x86_64_8u322_signed.zip",
+        "url": "https://github.com/Tencent/TencentKona-8/releases/download/8.0.9-GA/TencentKona8.0.9.b1_jdk_windows-x86_64_8u322_signed.zip",
+        "mirror_url": "",
+        "checksum": "5f163f8c236f8325dd45ddeeeb795f3e",
+        "algo": "md5"
+      },
+      "err": ""
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:59:24+08:00"
+}

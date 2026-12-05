@@ -1,0 +1,968 @@
+{
+  "arch": "x64",
+  "distro": "corretto",
+  "captured_at": "2026-12-05T10:07:36+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 8,
+      "lts": true
+    },
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    },
+    {
+      "major": 26,
+      "lts": false
+    },
+    {
+      "major": 27,
+      "lts": false
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1.1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1.1",
+        "semver": "11.0.33.1.1",
+        "file": "amazon-corretto-11.0.33.1.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "a14687cfc240373b36277d354484ab36a45f7e604f345e7b977b21143c6e9775",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1.1",
+          "semver": "11.0.33.1.1",
+          "file": "amazon-corretto-11.0.33.1.1-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/11.0.33.1.1/amazon-corretto-11.0.33.1.1-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "a14687cfc240373b36277d354484ab36a45f7e604f345e7b977b21143c6e9775",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1.2",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1.2",
+        "semver": "17.0.21.1.2",
+        "file": "amazon-corretto-17.0.21.1.2-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "2c8f079d861a42574718085186dccd0a15376dd6922f6abd395b4be436d780c2",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1.2",
+          "semver": "17.0.21.1.2",
+          "file": "amazon-corretto-17.0.21.1.2-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "2c8f079d861a42574718085186dccd0a15376dd6922f6abd395b4be436d780c2",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1.2",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1.2",
+        "semver": "21.0.13.1.2",
+        "file": "amazon-corretto-21.0.13.1.2-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/21.0.13.1.2/amazon-corretto-21.0.13.1.2-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "e91d8d38fe7af1e13ddde5c65d6c0cdd62d68fe091e9003464f5b45c422fb683",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1.2",
+          "semver": "21.0.13.1.2",
+          "file": "amazon-corretto-21.0.13.1.2-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/21.0.13.1.2/amazon-corretto-21.0.13.1.2-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "e91d8d38fe7af1e13ddde5c65d6c0cdd62d68fe091e9003464f5b45c422fb683",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1.2",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1.2",
+        "semver": "25.0.5.1.2",
+        "file": "amazon-corretto-25.0.5.1.2-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/25.0.5.1.2/amazon-corretto-25.0.5.1.2-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "7536e55e8cd5f43ad2f91ece72255afb55cd1d467406c3019c49f518675ce24f",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1.2",
+          "semver": "25.0.5.1.2",
+          "file": "amazon-corretto-25.0.5.1.2-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/25.0.5.1.2/amazon-corretto-25.0.5.1.2-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "7536e55e8cd5f43ad2f91ece72255afb55cd1d467406c3019c49f518675ce24f",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "26": {
+      "patch_name": "26.0.2.11.1",
+      "patch_err": "",
+      "latest": {
+        "name": "26.0.2.11.1",
+        "semver": "26.0.2.11.1",
+        "file": "amazon-corretto-26.0.2.11.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/26.0.2.11.1/amazon-corretto-26.0.2.11.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "06856f7aae1ae2f8b0c7c9eaac4ffa7e58e1bf8c5d3067791c0da93656fe4f7c",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "26.0.2.11.1",
+          "semver": "26.0.2.11.1",
+          "file": "amazon-corretto-26.0.2.11.1-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/26.0.2.11.1/amazon-corretto-26.0.2.11.1-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "06856f7aae1ae2f8b0c7c9eaac4ffa7e58e1bf8c5d3067791c0da93656fe4f7c",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "27": {
+      "patch_name": "27.0.1.1.4",
+      "patch_err": "",
+      "latest": {
+        "name": "27.0.1.1.4",
+        "semver": "27.0.1.1.4",
+        "file": "amazon-corretto-27.0.1.1.4-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "9d3edd9e4ad1136bb2c18b4a23f073516e9c4308b2188787880e29693e958df2",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "27.0.1.1.4",
+          "semver": "27.0.1.1.4",
+          "file": "amazon-corretto-27.0.1.1.4-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/27.0.1.1.4/amazon-corretto-27.0.1.1.4-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "9d3edd9e4ad1136bb2c18b4a23f073516e9c4308b2188787880e29693e958df2",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "8": {
+      "patch_name": "8.514.01.1",
+      "patch_err": "",
+      "latest": {
+        "name": "8.514.01.1",
+        "semver": "8.514.01.1",
+        "file": "amazon-corretto-8.514.01.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/8.514.01.1/amazon-corretto-8.514.01.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "73aaa322a40c9a9786075618e16384e3cadd83ef9c264ae48cf1afbd4b5f549c",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "8.514.01.1",
+          "semver": "8.514.01.1",
+          "file": "amazon-corretto-8.514.01.1-windows-x64-jdk.zip",
+          "url": "https://corretto.aws/downloads/resources/8.514.01.1/amazon-corretto-8.514.01.1-windows-x64-jdk.zip",
+          "mirror_url": "",
+          "checksum": "73aaa322a40c9a9786075618e16384e3cadd83ef9c264ae48cf1afbd4b5f549c",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "11.0.10.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.10.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.11.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.11.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.12.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.12.7.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.13.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.13.8.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.14.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.14.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.14.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.14.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.15.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.15.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.16.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.16.8.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.16.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.16.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.17.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.17.8.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.18.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.18.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.19.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.19.7.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.20.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.20.8.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.20.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.20.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.21.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.21.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.22.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.22.7.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.23.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.23.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.24.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.24.8.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.25.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.25.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.26.4.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.26.4.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.27.6.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.27.6.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.28.6.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.28.6.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.29.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.29.7.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.30.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.30.7.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.31.11.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.31.11.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.32.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.32.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.32.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.32.12.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.32.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.32.9.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.33.0.10": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.33.0.10 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.33.0.9": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.33.0.9 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.4.11.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.4.11.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.5.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.5.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.6.10.1-1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.6.10.1-1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.7.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.7.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.8.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.8.10.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.9.11.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.9.11.2 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "11.0.9.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 11 的最新是 11.0.33.1.1, 你输入的 11.0.9.12.1 不可用。\n用 jvm install corretto@11 装最新版"
+    },
+    "15.0.0.36.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 15 的最新是 15.0.2.7.1, 你输入的 15.0.0.36.1 不可用。\n用 jvm install corretto@15 装最新版"
+    },
+    "15.0.1.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 15 的最新是 15.0.2.7.1, 你输入的 15.0.1.9.1 不可用。\n用 jvm install corretto@15 装最新版"
+    },
+    "15.0.2.7.1": {
+      "asset": {
+        "name": "15.0.2.7.1",
+        "semver": "15.0.2.7.1",
+        "file": "amazon-corretto-15.0.2.7.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/15.0.2.7.1/amazon-corretto-15.0.2.7.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "39bf4a60ab2b7335f627d6d3121e44163caf458a0299d0f696fb351a128c2c4f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "16.0.0.36.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 16 的最新是 16.0.2.7.1, 你输入的 16.0.0.36.1 不可用。\n用 jvm install corretto@16 装最新版"
+    },
+    "16.0.1.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 16 的最新是 16.0.2.7.1, 你输入的 16.0.1.9.1 不可用。\n用 jvm install corretto@16 装最新版"
+    },
+    "16.0.2.7.1": {
+      "asset": {
+        "name": "16.0.2.7.1",
+        "semver": "16.0.2.7.1",
+        "file": "amazon-corretto-16.0.2.7.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/16.0.2.7.1/amazon-corretto-16.0.2.7.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "d3a1790dabe0a11f57a84db9bf28cab6fe658757ff43248cea14eb4ba32f314f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.0.35.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.0.35.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.1.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.1.12.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.10.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.10.7.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.11.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.11.9.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.12.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.12.7.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.13.11.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.13.11.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.14.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.14.7.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.15.6.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.15.6.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.16.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.16.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.17.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.17.10.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.18.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.18.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.18.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.18.9.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.19.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.19.10.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.2.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.2.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.20.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.20.10.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.20.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.20.12.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.20.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.20.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.21.0.10": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.21.0.10 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.21.0.11": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.21.0.11 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.3.6.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.3.6.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.4.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.4.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.4.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.4.9.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.5.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.5.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.6.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.6.10.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.7.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.7.7.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.8.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.8.7.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.8.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.8.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "17.0.9.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 17 的最新是 17.0.21.1.2, 你输入的 17.0.9.8.1 不可用。\n用 jvm install corretto@17 装最新版"
+    },
+    "18.0.0.37.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 18 的最新是 18.0.2.9.1, 你输入的 18.0.0.37.1 不可用。\n用 jvm install corretto@18 装最新版"
+    },
+    "18.0.1.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 18 的最新是 18.0.2.9.1, 你输入的 18.0.1.10.1 不可用。\n用 jvm install corretto@18 装最新版"
+    },
+    "18.0.2.9.1": {
+      "asset": {
+        "name": "18.0.2.9.1",
+        "semver": "18.0.2.9.1",
+        "file": "amazon-corretto-18.0.2.9.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/18.0.2.9.1/amazon-corretto-18.0.2.9.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "dab8b4fb8beddf6b714f4cfb1dc5aa81a10ba297e5fcab2777702d4ce01bd36d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "19.0.0.36.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 19 的最新是 19.0.2.7.1, 你输入的 19.0.0.36.1 不可用。\n用 jvm install corretto@19 装最新版"
+    },
+    "19.0.1.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 19 的最新是 19.0.2.7.1, 你输入的 19.0.1.10.1 不可用。\n用 jvm install corretto@19 装最新版"
+    },
+    "19.0.2.7.1": {
+      "asset": {
+        "name": "19.0.2.7.1",
+        "semver": "19.0.2.7.1",
+        "file": "amazon-corretto-19.0.2.7.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/19.0.2.7.1/amazon-corretto-19.0.2.7.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "57745d92bb3e078a7217721ddd4202a601e9ae34d8a18f51ae8c46828621b470",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "20.0.0.36.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 20 的最新是 20.0.2.10.1, 你输入的 20.0.0.36.1 不可用。\n用 jvm install corretto@20 装最新版"
+    },
+    "20.0.1.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 20 的最新是 20.0.2.10.1, 你输入的 20.0.1.9.1 不可用。\n用 jvm install corretto@20 装最新版"
+    },
+    "20.0.2.10.1": {
+      "asset": {
+        "name": "20.0.2.10.1",
+        "semver": "20.0.2.10.1",
+        "file": "amazon-corretto-20.0.2.10.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/20.0.2.10.1/amazon-corretto-20.0.2.10.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "118e8258d5aa5c26a98778f11820c9910c677258152909636f3adfc2e5c93d4c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "20.0.2.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 20 的最新是 20.0.2.10.1, 你输入的 20.0.2.9.1 不可用。\n用 jvm install corretto@20 装最新版"
+    },
+    "21.0.0.34.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.0.34.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.0.35.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.0.35.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.1.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.1.12.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.10.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.10.7.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.11.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.11.10.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.12.12.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.12.12.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.12.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.12.8.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.12.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.12.9.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.13.0.10": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.13.0.10 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.13.0.11": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.13.0.11 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.2.13.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.2.13.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.3.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.3.9.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.4.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.4.7.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.5.11.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.5.11.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.6.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.6.7.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.7.6.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.7.6.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.8.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.8.9.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "21.0.9.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 21 的最新是 21.0.13.1.2, 你输入的 21.0.9.10.1 不可用。\n用 jvm install corretto@21 装最新版"
+    },
+    "22.0.0.36.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 22 的最新是 22.0.2.9.1, 你输入的 22.0.0.36.2 不可用。\n用 jvm install corretto@22 装最新版"
+    },
+    "22.0.1.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 22 的最新是 22.0.2.9.1, 你输入的 22.0.1.8.1 不可用。\n用 jvm install corretto@22 装最新版"
+    },
+    "22.0.2.9.1": {
+      "asset": {
+        "name": "22.0.2.9.1",
+        "semver": "22.0.2.9.1",
+        "file": "amazon-corretto-22.0.2.9.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/22.0.2.9.1/amazon-corretto-22.0.2.9.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "c510db7c8de7b68a8ff73d01fd2293edfb82baed3ab1e1150509c46191de903c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "23.0.0.37.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 23 的最新是 23.0.2.7.1, 你输入的 23.0.0.37.1 不可用。\n用 jvm install corretto@23 装最新版"
+    },
+    "23.0.1.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 23 的最新是 23.0.2.7.1, 你输入的 23.0.1.8.1 不可用。\n用 jvm install corretto@23 装最新版"
+    },
+    "23.0.2.7.1": {
+      "asset": {
+        "name": "23.0.2.7.1",
+        "semver": "23.0.2.7.1",
+        "file": "amazon-corretto-23.0.2.7.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/23.0.2.7.1/amazon-corretto-23.0.2.7.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "eb3d27969fc0ddf07df6799bd84515312a5b9735f6925b0eead40ae6e71cde95",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "24.0.0.36.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 24 的最新是 24.0.2.12.1, 你输入的 24.0.0.36.2 不可用。\n用 jvm install corretto@24 装最新版"
+    },
+    "24.0.1.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 24 的最新是 24.0.2.12.1, 你输入的 24.0.1.9.1 不可用。\n用 jvm install corretto@24 装最新版"
+    },
+    "24.0.2.12.1": {
+      "asset": {
+        "name": "24.0.2.12.1",
+        "semver": "24.0.2.12.1",
+        "file": "amazon-corretto-24.0.2.12.1-windows-x64-jdk.zip",
+        "url": "https://corretto.aws/downloads/resources/24.0.2.12.1/amazon-corretto-24.0.2.12.1-windows-x64-jdk.zip",
+        "mirror_url": "",
+        "checksum": "70ce42b1c4f0903051ae288bc226d9a3bdb350095e66c14d0254b6a1bde1a68a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.0.34.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.0.34.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.0.36.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.0.36.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.0.36.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.0.36.2 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.1.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.1.8.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.2.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.2.10.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.3.9.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.3.9.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.4.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.4.10.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.4.7.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.4.7.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.4.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.4.8.1 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.5.0.10": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.5.0.10 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "25.0.5.0.9": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 25 的最新是 25.0.5.1.2, 你输入的 25.0.5.0.9 不可用。\n用 jvm install corretto@25 装最新版"
+    },
+    "26.0.0.34.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 26 的最新是 26.0.2.11.1, 你输入的 26.0.0.34.1 不可用。\n用 jvm install corretto@26 装最新版"
+    },
+    "26.0.0.35.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 26 的最新是 26.0.2.11.1, 你输入的 26.0.0.35.1 不可用。\n用 jvm install corretto@26 装最新版"
+    },
+    "26.0.0.35.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 26 的最新是 26.0.2.11.1, 你输入的 26.0.0.35.2 不可用。\n用 jvm install corretto@26 装最新版"
+    },
+    "26.0.1.8.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 26 的最新是 26.0.2.11.1, 你输入的 26.0.1.8.1 不可用。\n用 jvm install corretto@26 装最新版"
+    },
+    "26.0.2.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 26 的最新是 26.0.2.11.1, 你输入的 26.0.2.10.1 不可用。\n用 jvm install corretto@26 装最新版"
+    },
+    "27.0.0.33.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 27 的最新是 27.0.1.1.4, 你输入的 27.0.0.33.1 不可用。\n用 jvm install corretto@27 装最新版"
+    },
+    "27.0.0.34.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 27 的最新是 27.0.1.1.4, 你输入的 27.0.0.34.1 不可用。\n用 jvm install corretto@27 装最新版"
+    },
+    "27.0.0.35.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 27 的最新是 27.0.1.1.4, 你输入的 27.0.0.35.1 不可用。\n用 jvm install corretto@27 装最新版"
+    },
+    "27.0.1.0.10": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 27 的最新是 27.0.1.1.4, 你输入的 27.0.1.0.10 不可用。\n用 jvm install corretto@27 装最新版"
+    },
+    "27.0.1.0.11": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 27 的最新是 27.0.1.1.4, 你输入的 27.0.1.0.11 不可用。\n用 jvm install corretto@27 装最新版"
+    },
+    "8.222.10.3": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.222.10.3 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.232.09.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.232.09.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.242.07.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.242.07.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.242.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.242.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.252.09.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.252.09.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.252.09.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.252.09.2 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.262.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.262.10.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.265.01.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.265.01.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.272.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.272.10.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.272.10.3": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.272.10.3 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.275.01.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.275.01.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.282.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.282.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.292.10.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.292.10.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.302.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.302.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.312.07.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.312.07.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.322.06.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.322.06.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.332.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.332.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.342.07.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.342.07.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.342.07.3": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.342.07.3 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.352.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.352.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.362.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.362.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.372.07.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.372.07.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.382.05.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.382.05.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.392.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.392.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.402.06.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.402.06.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.402.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.402.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.412.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.412.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.422.05.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.422.05.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.432.06.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.432.06.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.442.06.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.442.06.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.452.09.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.452.09.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.462.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.462.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.472.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.472.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.482.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.482.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.492.09.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.492.09.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.492.09.2": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.492.09.2 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.502.07.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.502.07.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.504.01.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.504.01.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.504.04.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.504.04.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.512.08.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.512.08.1 不可用。\n用 jvm install corretto@8 装最新版"
+    },
+    "8.512.09.1": {
+      "asset": null,
+      "err": "Corretto 仅提供每个大版本的最新版。当前 8 的最新是 8.514.01.1, 你输入的 8.512.09.1 不可用。\n用 jvm install corretto@8 装最新版"
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:47:02+08:00"
+}

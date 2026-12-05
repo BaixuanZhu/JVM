@@ -1,0 +1,11 @@
+{
+  "arch": "aarch64",
+  "distro": "graalvm",
+  "captured_at": "2026-12-05T10:09:01+08:00",
+  "stable": true,
+  "releases": [],
+  "releases_err": "Oracle GraalVM 官方未提供 Windows ARM64 (aarch64) 构建 (仅 Linux/macOS 有 AArch64)。\n   可改用 temurin 或 microsoft: jvm install 21  /  jvm install microsoft@21",
+  "majors": {},
+  "roundtrip": {},
+  "roundtrip_captured_at": "2026-12-05T10:57:48+08:00"
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "file": "corretto-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=corretto&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:30+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "corretto-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=corretto&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:26+08:00",
+    "status": 200,
+    "bytes": 174811,
+    "sha256": "50a8c01fb9d71ad04e64f19ee3aa14f366a6bfa6538140385147344c41e4d2bc",
+    "count": 190
+  },
+  {
+    "file": "dragonwell-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=dragonwell&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:46+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "dragonwell-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=dragonwell&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:39+08:00",
+    "status": 200,
+    "bytes": 163743,
+    "sha256": "dd8bcac85285256cd3689a264b5d84c1d9180a26c3509b6cd020d3aff86ac051",
+    "count": 193
+  },
+  {
+    "file": "graalvm-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=graalvm&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:45+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "graalvm-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=graalvm&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:38+08:00",
+    "status": 200,
+    "bytes": 43904,
+    "sha256": "522e48ffefbcfafdab303070fbfb5ace25e15163e0d3e78b5f4a368eca18ad3b",
+    "count": 53
+  },
+  {
+    "file": "ids-aarch64.jsonl.gz",
+    "url": "https://api.foojay.io/disco/v3.0/ids/{id}",
+    "captured_at": "2026-12-05T12:01:39+08:00",
+    "status": 200,
+    "bytes": 65624,
+    "sha256": "1ec27e4356e3763e64f9f23147d59b3ca1cfa059d51bfef92a883ea5489aadff",
+    "count": 119
+  },
+  {
+    "file": "ids-x64.jsonl.gz",
+    "url": "https://api.foojay.io/disco/v3.0/ids/{id}",
+    "captured_at": "2026-12-05T12:01:32+08:00",
+    "status": 200,
+    "bytes": 498057,
+    "sha256": "2caad0cf2b64113cb5ca251e89247939f0e5c562aa5ad7cb7222854df009d997",
+    "count": 864
+  },
+  {
+    "file": "kona-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=kona&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:47+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "kona-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=kona&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:40+08:00",
+    "status": 200,
+    "bytes": 74010,
+    "sha256": "691412facedd6e825d706ce08a4f94f6116c48b0202f303fa9217ec44785cddb",
+    "count": 88
+  },
+  {
+    "file": "liberica-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=liberica&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:31+08:00",
+    "status": 200,
+    "bytes": 220496,
+    "sha256": "06b530e3b5d4a0a010d9ff3f50ed6c463b315f46be0ea877e60e72efd135446e",
+    "count": 254
+  },
+  {
+    "file": "liberica-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=liberica&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:29+08:00",
+    "status": 200,
+    "bytes": 326911,
+    "sha256": "fbff9b9d4e24221245f6dae5ea7c74f7818bd7dd118e0b2a38a3e53f749cc0c9",
+    "count": 379
+  },
+  {
+    "file": "microsoft-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=microsoft&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:43+08:00",
+    "status": 200,
+    "bytes": 69567,
+    "sha256": "9f87e5eeebc6d57a350c2676ca1fbfd5847352f6a3eec9facbf3d5bf73efa436",
+    "count": 83
+  },
+  {
+    "file": "microsoft-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=microsoft&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:36+08:00",
+    "status": 200,
+    "bytes": 69737,
+    "sha256": "8239c0e8cdda59f24cd54fffd8b34cb0e7cea395ac27c1a1caa7d1aed7d157ea",
+    "count": 84
+  },
+  {
+    "file": "semeru-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=semeru&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:48+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "semeru-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=semeru&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:41+08:00",
+    "status": 200,
+    "bytes": 112156,
+    "sha256": "a44a1d35afd1657ec1ace30f1735c8e937474efac2f48ecdfb2f8a737294f092",
+    "count": 133
+  },
+  {
+    "file": "temurin-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:41+08:00",
+    "status": 200,
+    "bytes": 9364,
+    "sha256": "f720b9e1b6008d3aecfa58cace460a6e26f94eb9fc313ad312175adf94fe6afc",
+    "count": 11
+  },
+  {
+    "file": "temurin-ea-aarch64-ea-v28.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ea&version=28",
+    "captured_at": "2026-12-05T09:45:03+08:00",
+    "status": 200,
+    "bytes": 20139,
+    "sha256": "1e7c0779c4ff430f92d1ffce4be465dce4b248dede5cb6682663a21ecedf6af2",
+    "count": 24
+  },
+  {
+    "file": "temurin-ea-aarch64-ea-v29.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ea&version=29",
+    "captured_at": "2026-12-05T09:45:04+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "temurin-ea-x64-ea-v28.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ea&version=28",
+    "captured_at": "2026-12-05T09:45:02+08:00",
+    "status": 200,
+    "bytes": 20777,
+    "sha256": "2f226e8d088142c153ea1174cbbdb1fbc10fd8b33358940ddef09986c9c4c751",
+    "count": 25
+  },
+  {
+    "file": "temurin-ea-x64-ea-v29.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ea&version=29",
+    "captured_at": "2026-12-05T09:45:03+08:00",
+    "status": 200,
+    "bytes": 45,
+    "sha256": "f237becd75d648ac8728ace4b68d738a227c6435393677084eed4dae164cd76f",
+    "count": 0
+  },
+  {
+    "file": "temurin-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=temurin&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T09:42:34+08:00",
+    "status": 200,
+    "bytes": 109819,
+    "sha256": "db7a45da275ec8aa716af06196c64532523d59bd9df78445d9317f7c871c54b1",
+    "count": 131
+  },
+  {
+    "file": "zulu-aarch64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=aarch64&archive_type=zip&distro=zulu&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:30+08:00",
+    "status": 200,
+    "bytes": 63205,
+    "sha256": "e946b818b48632befeac265e9d494cba6906a41074566b62b60fb76500072f64",
+    "count": 66
+  },
+  {
+    "file": "zulu-x64-ga.json.gz",
+    "url": "https://api.foojay.io/disco/v3.0/packages?architecture=x64&archive_type=zip&distro=zulu&operating_system=windows&package_type=jdk&release_status=ga",
+    "captured_at": "2026-12-05T10:15:28+08:00",
+    "status": 200,
+    "bytes": 535381,
+    "sha256": "291c58558d0c18677dd3c68b6dba49c06060ba78b4c7d29265f0a2d032454622",
+    "count": 605
+  }
+]

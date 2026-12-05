@@ -1,0 +1,11 @@
+{
+  "arch": "aarch64",
+  "distro": "kona",
+  "captured_at": "2026-12-05T10:09:47+08:00",
+  "stable": true,
+  "releases": [],
+  "releases_err": "Tencent Kona 暂未提供 Windows ARM64 (aarch64) 构建。\n   可改用 temurin 或 microsoft: jvm install 21  /  jvm install microsoft@21",
+  "majors": {},
+  "roundtrip": {},
+  "roundtrip_captured_at": ""
+}

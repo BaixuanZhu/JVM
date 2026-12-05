@@ -1,0 +1,1673 @@
+{
+  "arch": "x64",
+  "distro": "dragonwell",
+  "captured_at": "2026-12-05T10:36:36+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 8,
+      "lts": true
+    },
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1.29+1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1.29+1",
+        "semver": "11.0.33.1.29+1",
+        "file": "Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.33.1.29%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "f6d028b6f3f66bcfa511dc8d0b1d37ce8e70b2b2f92418296389a94e38eba2f7",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1.29+1",
+          "semver": "11.0.33.1.29+1",
+          "file": "Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.33.1.29%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32.28",
+          "semver": "11.0.32.28",
+          "file": "Alibaba_Dragonwell_Standard_11.0.32.28.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.32.28_jdk-11.0.32-ga/Alibaba_Dragonwell_Standard_11.0.32.28.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.31.27",
+          "semver": "11.0.31.27",
+          "file": "Alibaba_Dragonwell_Standard_11.0.31.27.11_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.31.27_jdk-11.0.31-ga/Alibaba_Dragonwell_Standard_11.0.31.27.11_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.30.26",
+          "semver": "11.0.30.26",
+          "file": "Alibaba_Dragonwell_Standard_11.0.30.26.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.30.26_jdk-11.0.30-ga/Alibaba_Dragonwell_Standard_11.0.30.26.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.29.25",
+          "semver": "11.0.29.25",
+          "file": "Alibaba_Dragonwell_Standard_11.0.29.25.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.29.25_jdk-11.0.29-ga/Alibaba_Dragonwell_Standard_11.0.29.25.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.28.24",
+          "semver": "11.0.28.24",
+          "file": "Alibaba_Dragonwell_Standard_11.0.28.24.6_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.28.24_jdk-11.0.28-ga/Alibaba_Dragonwell_Standard_11.0.28.24.6_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.27.23",
+          "semver": "11.0.27.23",
+          "file": "Alibaba_Dragonwell_Standard_11.0.27.23.6_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.27.23_jdk-11.0.27-ga/Alibaba_Dragonwell_Standard_11.0.27.23.6_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.26.22",
+          "semver": "11.0.26.22",
+          "file": "Alibaba_Dragonwell_Standard_11.0.26.22.4_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.26.22_jdk-11.0.26-ga/Alibaba_Dragonwell_Standard_11.0.26.22.4_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.25.21",
+          "semver": "11.0.25.21",
+          "file": "Alibaba_Dragonwell_Standard_11.0.25.21.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.25.21_jdk-11.0.25-ga/Alibaba_Dragonwell_Standard_11.0.25.21.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.24.20",
+          "semver": "11.0.24.20",
+          "file": "Alibaba_Dragonwell_Standard_11.0.24.20.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.24.20_jdk-11.0.24-ga/Alibaba_Dragonwell_Standard_11.0.24.20.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.23.19",
+          "semver": "11.0.23.19",
+          "file": "Alibaba_Dragonwell_Standard_11.0.23.19.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.23.19_jdk-11.0.23-ga/Alibaba_Dragonwell_Standard_11.0.23.19.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.22.18",
+          "semver": "11.0.22.18",
+          "file": "Alibaba_Dragonwell_Standard_11.0.22.18.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.22.18_jdk-11.0.22-ga/Alibaba_Dragonwell_Standard_11.0.22.18.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.21.17",
+          "semver": "11.0.21.17",
+          "file": "Alibaba_Dragonwell_Standard_11.0.21.17.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.21.17_jdk-11.0.21-ga/Alibaba_Dragonwell_Standard_11.0.21.17.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20.16",
+          "semver": "11.0.20.16",
+          "file": "Alibaba_Dragonwell_Standard_11.0.20.16.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.20.16_jdk-11.0.20-ga/Alibaba_Dragonwell_Standard_11.0.20.16.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.19.15",
+          "semver": "11.0.19.15",
+          "file": "Alibaba_Dragonwell_Standard_11.0.19.15.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.19.15_jdk-11.0.19-ga/Alibaba_Dragonwell_Standard_11.0.19.15.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.18.14",
+          "semver": "11.0.18.14",
+          "file": "Alibaba_Dragonwell_Standard_11.0.18.14.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.18.14_jdk-11.0.18-ga/Alibaba_Dragonwell_Standard_11.0.18.14.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.17.13",
+          "semver": "11.0.17.13",
+          "file": "Alibaba_Dragonwell_Standard_11.0.17.13.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.17.13_jdk-11.0.17-ga/Alibaba_Dragonwell_Standard_11.0.17.13.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.16.12",
+          "semver": "11.0.16.12",
+          "file": "Alibaba_Dragonwell_Standard_11.0.16.12.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.16.12_jdk-11.0.16-ga/Alibaba_Dragonwell_Standard_11.0.16.12.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1.22+2",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1.22+2",
+        "semver": "17.0.21.1.22+2",
+        "file": "Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.21.1.22%2B2_jdk-17.0.21.1-ga/Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "052cb1a0d9293b4cbb564b0e2987b565176bf6cc05b4ed7fcb7b2147f840bfa4",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1.22+2",
+          "semver": "17.0.21.1.22+2",
+          "file": "Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.21.1.22%2B2_jdk-17.0.21.1-ga/Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20.0.21+8",
+          "semver": "17.0.20.0.21+8",
+          "file": "Alibaba_Dragonwell_Standard_17.0.20.0.21.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.20.0.21%2B8_jdk-17.0.20-ga/Alibaba_Dragonwell_Standard_17.0.20.0.21.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.19.0.20+10",
+          "semver": "17.0.19.0.20+10",
+          "file": "Alibaba_Dragonwell_Standard_17.0.19.0.20.10_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.19.0.20%2B10_jdk-17.0.19-ga/Alibaba_Dragonwell_Standard_17.0.19.0.20.10_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.18.0.19+8",
+          "semver": "17.0.18.0.19+8",
+          "file": "Alibaba_Dragonwell_Standard_17.0.18.0.19.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.18.0.19%2B8_jdk-17.0.18-ga/Alibaba_Dragonwell_Standard_17.0.18.0.19.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.17.0.18+9",
+          "semver": "17.0.17.0.18+9",
+          "file": "Alibaba_Dragonwell_Standard_17.0.17.0.18.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.17.0.18%2B9_jdk-17.0.17-ga/Alibaba_Dragonwell_Standard_17.0.17.0.18.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.16.0.17+8",
+          "semver": "17.0.16.0.17+8",
+          "file": "Alibaba_Dragonwell_Standard_17.0.16.0.17.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.16.0.17%2B8_jdk-17.0.16-ga/Alibaba_Dragonwell_Standard_17.0.16.0.17.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.15.0.16+6",
+          "semver": "17.0.15.0.16+6",
+          "file": "Alibaba_Dragonwell_Standard_17.0.15.0.16.6_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.15.0.16%2B6_jdk-17.0.15-ga/Alibaba_Dragonwell_Standard_17.0.15.0.16.6_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.14.0.15+7",
+          "semver": "17.0.14.0.15+7",
+          "file": "Alibaba_Dragonwell_Standard_17.0.14.0.15.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.14.0.15%2B7_jdk-17.0.14-ga/Alibaba_Dragonwell_Standard_17.0.14.0.15.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.13.0.14+9",
+          "semver": "17.0.13.0.14+9",
+          "file": "Alibaba_Dragonwell_Standard_17.0.13.0.14.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.13.0.14%2B9_jdk-17.0.13-ga/Alibaba_Dragonwell_Standard_17.0.13.0.14.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.12.0.13+7",
+          "semver": "17.0.12.0.13+7",
+          "file": "Alibaba_Dragonwell_Standard_17.0.12.0.13.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.12.0.13%2B7_jdk-17.0.12-ga/Alibaba_Dragonwell_Standard_17.0.12.0.13.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.11.0.12+9",
+          "semver": "17.0.11.0.12+9",
+          "file": "Alibaba_Dragonwell_Standard_17.0.11.0.12.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.11.0.12%2B9_jdk-17.0.11-ga/Alibaba_Dragonwell_Standard_17.0.11.0.12.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.10.0.11+7",
+          "semver": "17.0.10.0.11+7",
+          "file": "Alibaba_Dragonwell_Standard_17.0.10.0.11.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.10.0.11%2B7_jdk-17.0.10-ga/Alibaba_Dragonwell_Standard_17.0.10.0.11.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.9.0.10+9",
+          "semver": "17.0.9.0.10+9",
+          "file": "Alibaba_Dragonwell_Standard_17.0.9.0.10.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.9.0.10%2B9_jdk-17.0.9-ga/Alibaba_Dragonwell_Standard_17.0.9.0.10.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8.0.8+7",
+          "semver": "17.0.8.0.8+7",
+          "file": "Alibaba_Dragonwell_Standard_17.0.8.0.8.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.8.0.8%2B7_jdk-17.0.8-ga/Alibaba_Dragonwell_Standard_17.0.8.0.8.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.7.0.7+7",
+          "semver": "17.0.7.0.7+7",
+          "file": "Alibaba_Dragonwell_Standard_17.0.7.0.7.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.7.0.7%2B7_jdk-17.0.7-ga/Alibaba_Dragonwell_Standard_17.0.7.0.7.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.6.0.6+9",
+          "semver": "17.0.6.0.6+9",
+          "file": "Alibaba_Dragonwell_Standard_17.0.6.0.6.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.6.0.6%2B9_jdk-17.0.6-ga/Alibaba_Dragonwell_Standard_17.0.6.0.6.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.5.0.5+8",
+          "semver": "17.0.5.0.5+8",
+          "file": "Alibaba_Dragonwell_Standard_17.0.5.0.5.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.5.0.5%2B8_jdk-17.0.5-ga/Alibaba_Dragonwell_Standard_17.0.5.0.5.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.4.0.4+8",
+          "semver": "17.0.4.0.4+8",
+          "file": "Alibaba_Dragonwell_Standard_17.0.4.0.4%2B8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.4.0.4%2B8_jdk-17.0.4-ga/Alibaba_Dragonwell_Standard_17.0.4.0.4%2B8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1.14+2",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1.14+2",
+        "semver": "21.0.13.1.14+2",
+        "file": "Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.13.1.14%2B2_jdk-21.0.13.1-ga/Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b84b4dbc39ae2ca2390cf4a47c0d0a3bbe1fff9746aab78344ba6f2ccb6fdbf6",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1.14+2",
+          "semver": "21.0.13.1.14+2",
+          "file": "Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.13.1.14%2B2_jdk-21.0.13.1-ga/Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.13.0.13+9",
+          "semver": "21.0.13.0.13+9",
+          "file": "Alibaba_Dragonwell_Standard_21.0.13.0.13.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.13.0.13%2B9_jdk-21.0.13-ga/Alibaba_Dragonwell_Standard_21.0.13.0.13.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12.0.12+8",
+          "semver": "21.0.12.0.12+8",
+          "file": "Alibaba_Dragonwell_Standard_21.0.12.0.12.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.12.0.12%2B8_jdk-21.0.12-ga/Alibaba_Dragonwell_Standard_21.0.12.0.12.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.11.0.11+10",
+          "semver": "21.0.11.0.11+10",
+          "file": "Alibaba_Dragonwell_Standard_21.0.11.0.11.10_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.11.0.11%2B10_jdk-21.0.11-ga/Alibaba_Dragonwell_Standard_21.0.11.0.11.10_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10.0.10+7",
+          "semver": "21.0.10.0.10+7",
+          "file": "Alibaba_Dragonwell_Standard_21.0.10.0.10.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.10.0.10%2B7_jdk-21.0.10-ga/Alibaba_Dragonwell_Standard_21.0.10.0.10.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.9.0.9+10",
+          "semver": "21.0.9.0.9+10",
+          "file": "Alibaba_Dragonwell_Standard_21.0.9.0.9.10_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.9.0.9%2B10_jdk-21.0.9-ga/Alibaba_Dragonwell_Standard_21.0.9.0.9.10_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.8.0.8+9",
+          "semver": "21.0.8.0.8+9",
+          "file": "Alibaba_Dragonwell_Standard_21.0.8.0.8.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.8.0.8%2B9_jdk-21.0.8-ga/Alibaba_Dragonwell_Standard_21.0.8.0.8.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.7.0.7+6",
+          "semver": "21.0.7.0.7+6",
+          "file": "Alibaba_Dragonwell_Standard_21.0.7.0.7.6_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.7.0.7%2B6_jdk-21.0.7-ga/Alibaba_Dragonwell_Standard_21.0.7.0.7.6_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.6.0.6+7",
+          "semver": "21.0.6.0.6+7",
+          "file": "Alibaba_Dragonwell_Standard_21.0.6.0.6.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.6.0.6%2B7_jdk-21.0.6-ga/Alibaba_Dragonwell_Standard_21.0.6.0.6.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.5.0.5+9",
+          "semver": "21.0.5.0.5+9",
+          "file": "Alibaba_Dragonwell_Standard_21.0.5.0.5.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.5.0.5%2B9_jdk-21.0.5-ga/Alibaba_Dragonwell_Standard_21.0.5.0.5.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.4.0.4+7",
+          "semver": "21.0.4.0.4+7",
+          "file": "Alibaba_Dragonwell_Standard_21.0.4.0.4.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.4.0.4%2B7_jdk-21.0.4-ga/Alibaba_Dragonwell_Standard_21.0.4.0.4.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.3.0.3+9",
+          "semver": "21.0.3.0.3+9",
+          "file": "Alibaba_Dragonwell_Standard_21.0.3.0.3.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.3.0.3%2B9_jdk-21.0.3-ga/Alibaba_Dragonwell_Standard_21.0.3.0.3.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.2.0.2+13",
+          "semver": "21.0.2.0.2+13",
+          "file": "Alibaba_Dragonwell_Standard_21.0.2.0.2.13_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.2.0.2%2B13_jdk-21.0.2-ga/Alibaba_Dragonwell_Standard_21.0.2.0.2.13_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.1.0.1+12",
+          "semver": "21.0.1.0.1+12",
+          "file": "Alibaba_Dragonwell_Standard_21.0.1.0.1.12_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.1.0.1%2B12_jdk-21.0.1-ga/Alibaba_Dragonwell_Standard_21.0.1.0.1.12_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1.6+2",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1.6+2",
+        "semver": "25.0.5.1.6+2",
+        "file": "Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.5.1.6%2B2_jdk-25.0.5.1-ga/Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e90e2022c1004a48c82bce766e7c035e0175c43fc8973a9646cd0983db66de41",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1.6+2",
+          "semver": "25.0.5.1.6+2",
+          "file": "Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.5.1.6%2B2_jdk-25.0.5.1-ga/Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.5.0.5+8",
+          "semver": "25.0.5.0.5+8",
+          "file": "Alibaba_Dragonwell_Standard_25.0.5.0.5.8_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.5.0.5%2B8_jdk-25.0.5-ga/Alibaba_Dragonwell_Standard_25.0.5.0.5.8_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4.0.4+7",
+          "semver": "25.0.4.0.4+7",
+          "file": "Alibaba_Dragonwell_Standard_25.0.4.0.4.7_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.4.0.4%2B7_jdk-25.0.4-ga/Alibaba_Dragonwell_Standard_25.0.4.0.4.7_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.3.0.3+9",
+          "semver": "25.0.3.0.3+9",
+          "file": "Alibaba_Dragonwell_Standard_25.0.3.0.3.9_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.3.0.3%2B9_jdk-25.0.3-ga/Alibaba_Dragonwell_Standard_25.0.3.0.3.9_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.2.0.2+10",
+          "semver": "25.0.2.0.2+10",
+          "file": "Alibaba_Dragonwell_Standard_25.0.2.0.2.10_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.2.0.2%2B10_jdk-25.0.2-ga/Alibaba_Dragonwell_Standard_25.0.2.0.2.10_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.0.0.1+36",
+          "semver": "25.0.0.0.1+36",
+          "file": "Alibaba_Dragonwell_Standard_25.0.0.0.1.36_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.0.0.1%2B36_jdk-25.0.0-ga/Alibaba_Dragonwell_Standard_25.0.0.0.1.36_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "8": {
+      "patch_name": "8.31.30",
+      "patch_err": "",
+      "latest": {
+        "name": "8.31.30",
+        "semver": "8.31.30",
+        "file": "Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.31.30_jdk8u514-ga/Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "244e23f1b9242e4fc2296c743b208ace9f73bc74442f80d689f66b6784f78aeb",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "8.31.30",
+          "semver": "8.31.30",
+          "file": "Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.31.30_jdk8u514-ga/Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.30.29",
+          "semver": "8.30.29",
+          "file": "Alibaba_Dragonwell_Standard_8.30.29_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.30.29_jdk8u502-ga/Alibaba_Dragonwell_Standard_8.30.29_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.29.28",
+          "semver": "8.29.28",
+          "file": "Alibaba_Dragonwell_Standard_8.29.28_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.29.28_jdk8u492-ga/Alibaba_Dragonwell_Standard_8.29.28_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.28.27",
+          "semver": "8.28.27",
+          "file": "Alibaba_Dragonwell_Standard_8.28.27_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.28.27_jdk8u482-ga/Alibaba_Dragonwell_Standard_8.28.27_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.27.26",
+          "semver": "8.27.26",
+          "file": "Alibaba_Dragonwell_Standard_8.27.26_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.27.26_jdk8u472-ga/Alibaba_Dragonwell_Standard_8.27.26_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.26.25",
+          "semver": "8.26.25",
+          "file": "Alibaba_Dragonwell_Standard_8.26.25_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.26.25_jdk8u462-ga/Alibaba_Dragonwell_Standard_8.26.25_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.25.24",
+          "semver": "8.25.24",
+          "file": "Alibaba_Dragonwell_Standard_8.25.24_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.25.24_jdk8u452-ga/Alibaba_Dragonwell_Standard_8.25.24_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.24.23",
+          "semver": "8.24.23",
+          "file": "Alibaba_Dragonwell_Standard_8.24.23_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.24.23_jdk8u442-ga/Alibaba_Dragonwell_Standard_8.24.23_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.23.22",
+          "semver": "8.23.22",
+          "file": "Alibaba_Dragonwell_Standard_8.23.22_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.23.22_jdk8u432-ga/Alibaba_Dragonwell_Standard_8.23.22_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.20.21",
+          "semver": "8.20.21",
+          "file": "Alibaba_Dragonwell_Standard_8.20.21_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.20.21_jdk8u422-ga/Alibaba_Dragonwell_Standard_8.20.21_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.19.20",
+          "semver": "8.19.20",
+          "file": "Alibaba_Dragonwell_Standard_8.19.20_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.19.20_jdk8u412-ga/Alibaba_Dragonwell_Standard_8.19.20_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.18.19",
+          "semver": "8.18.19",
+          "file": "Alibaba_Dragonwell_Standard_8.18.19_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.18.19_jdk8u402-ga/Alibaba_Dragonwell_Standard_8.18.19_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.17.18",
+          "semver": "8.17.18",
+          "file": "Alibaba_Dragonwell_Standard_8.17.18_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.17.18_jdk8u392-ga/Alibaba_Dragonwell_Standard_8.17.18_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.16.17",
+          "semver": "8.16.17",
+          "file": "Alibaba_Dragonwell_Standard_8.16.17_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.16.17_jdk8u382-ga/Alibaba_Dragonwell_Standard_8.16.17_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.15.16",
+          "semver": "8.15.16",
+          "file": "Alibaba_Dragonwell_Standard_8.15.16_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.15.16_jdk8u372-ga/Alibaba_Dragonwell_Standard_8.15.16_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.14.15",
+          "semver": "8.14.15",
+          "file": "Alibaba_Dragonwell_Standard_8.14.15_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.14.15_jdk8u362-ga/Alibaba_Dragonwell_Standard_8.14.15_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.13.14",
+          "semver": "8.13.14",
+          "file": "Alibaba_Dragonwell_Standard_8.13.14_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.13.14_jdk8u352-ga/Alibaba_Dragonwell_Standard_8.13.14_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "8.12.13",
+          "semver": "8.12.13",
+          "file": "Alibaba_Dragonwell_Standard_8.12.13_x64_windows.zip",
+          "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.12.13_jdk8u345-ga/Alibaba_Dragonwell_Standard_8.12.13_x64_windows.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "11.0.16.12": {
+      "asset": {
+        "name": "11.0.16.12",
+        "semver": "11.0.16.12",
+        "file": "Alibaba_Dragonwell_Standard_11.0.16.12.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.16.12_jdk-11.0.16-ga/Alibaba_Dragonwell_Standard_11.0.16.12.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "977565dc6984b4dcc8a260a31cd7678638402525f07e677c37aa6ae7fe6be469",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.17.13": {
+      "asset": {
+        "name": "11.0.17.13",
+        "semver": "11.0.17.13",
+        "file": "Alibaba_Dragonwell_Standard_11.0.17.13.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.17.13_jdk-11.0.17-ga/Alibaba_Dragonwell_Standard_11.0.17.13.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "fb591b3727d2232a3fb9750e846a02b3939f0beaf50f377d2c8eac50f4d317ac",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.18.14": {
+      "asset": {
+        "name": "11.0.18.14",
+        "semver": "11.0.18.14",
+        "file": "Alibaba_Dragonwell_Standard_11.0.18.14.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.18.14_jdk-11.0.18-ga/Alibaba_Dragonwell_Standard_11.0.18.14.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "3d14217eae285ffa64f1a8d8f89cf041ff9a8e3a27ad766b45457f380aa4d763",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.19.15": {
+      "asset": {
+        "name": "11.0.19.15",
+        "semver": "11.0.19.15",
+        "file": "Alibaba_Dragonwell_Standard_11.0.19.15.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.19.15_jdk-11.0.19-ga/Alibaba_Dragonwell_Standard_11.0.19.15.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "10cf05f09732f50f1f5ca1e19579126876bcf225829418758dbe653ccf90815a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.20.16": {
+      "asset": {
+        "name": "11.0.20.16",
+        "semver": "11.0.20.16",
+        "file": "Alibaba_Dragonwell_Standard_11.0.20.16.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.20.16_jdk-11.0.20-ga/Alibaba_Dragonwell_Standard_11.0.20.16.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "a498a50f25b0696966ea99e8911ab15c7d07c70bd9bfdec55e5e5fd078ca1d8c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.21.17": {
+      "asset": {
+        "name": "11.0.21.17",
+        "semver": "11.0.21.17",
+        "file": "Alibaba_Dragonwell_Standard_11.0.21.17.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.21.17_jdk-11.0.21-ga/Alibaba_Dragonwell_Standard_11.0.21.17.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "8e7c59d45b7c04d4e5e1f9265558e09ec3ef93a1ffebda6de9b8c5eb0b8894ed",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.22.18": {
+      "asset": {
+        "name": "11.0.22.18",
+        "semver": "11.0.22.18",
+        "file": "Alibaba_Dragonwell_Standard_11.0.22.18.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.22.18_jdk-11.0.22-ga/Alibaba_Dragonwell_Standard_11.0.22.18.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "8a46195dd38d0fbcbc0bc55c6d25e09476b501f8a7e23a1a75c39a8e581c5f55",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.23.19": {
+      "asset": {
+        "name": "11.0.23.19",
+        "semver": "11.0.23.19",
+        "file": "Alibaba_Dragonwell_Standard_11.0.23.19.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.23.19_jdk-11.0.23-ga/Alibaba_Dragonwell_Standard_11.0.23.19.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "8e0e93e66bd5511cbd1ff297c11d644d773103b006457ce222b3fd33769eaaad",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.24.20": {
+      "asset": {
+        "name": "11.0.24.20",
+        "semver": "11.0.24.20",
+        "file": "Alibaba_Dragonwell_Standard_11.0.24.20.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.24.20_jdk-11.0.24-ga/Alibaba_Dragonwell_Standard_11.0.24.20.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b157c4560c51511330811070b3693a1eed7da582c99d4faf8a743cd17c34b0a1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.25.21": {
+      "asset": {
+        "name": "11.0.25.21",
+        "semver": "11.0.25.21",
+        "file": "Alibaba_Dragonwell_Standard_11.0.25.21.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.25.21_jdk-11.0.25-ga/Alibaba_Dragonwell_Standard_11.0.25.21.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "cac075b2b4b03ce784a0247b2a292650468e4561ad2ff21c41f1c7c4cb25b777",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.26.22": {
+      "asset": {
+        "name": "11.0.26.22",
+        "semver": "11.0.26.22",
+        "file": "Alibaba_Dragonwell_Standard_11.0.26.22.4_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.26.22_jdk-11.0.26-ga/Alibaba_Dragonwell_Standard_11.0.26.22.4_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e453bdab94923579baca1a5d7f969f642e5cdca29f55ec7878839a9b56399699",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.27.23": {
+      "asset": {
+        "name": "11.0.27.23",
+        "semver": "11.0.27.23",
+        "file": "Alibaba_Dragonwell_Standard_11.0.27.23.6_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.27.23_jdk-11.0.27-ga/Alibaba_Dragonwell_Standard_11.0.27.23.6_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "6f7c4b0d649d361e011ec41ab7f2de66ba5205758e74a140ac15a3ed90b35361",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.28.24": {
+      "asset": {
+        "name": "11.0.28.24",
+        "semver": "11.0.28.24",
+        "file": "Alibaba_Dragonwell_Standard_11.0.28.24.6_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.28.24_jdk-11.0.28-ga/Alibaba_Dragonwell_Standard_11.0.28.24.6_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "cf2080e8c254af2d9389308e84602a5d9655d09713990ea6493df35aa8d34a24",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.29.25": {
+      "asset": {
+        "name": "11.0.29.25",
+        "semver": "11.0.29.25",
+        "file": "Alibaba_Dragonwell_Standard_11.0.29.25.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.29.25_jdk-11.0.29-ga/Alibaba_Dragonwell_Standard_11.0.29.25.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "fda41666c41590ceb6ebc22a544d93b95b0e1f6f07d25f71a20530fec4d014b4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.30.26": {
+      "asset": {
+        "name": "11.0.30.26",
+        "semver": "11.0.30.26",
+        "file": "Alibaba_Dragonwell_Standard_11.0.30.26.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.30.26_jdk-11.0.30-ga/Alibaba_Dragonwell_Standard_11.0.30.26.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "38a7cc7265981a945658a654178048ca739c0837310826c818a9ae74774efc0a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.31.27": {
+      "asset": {
+        "name": "11.0.31.27",
+        "semver": "11.0.31.27",
+        "file": "Alibaba_Dragonwell_Standard_11.0.31.27.11_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.31.27_jdk-11.0.31-ga/Alibaba_Dragonwell_Standard_11.0.31.27.11_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "d8e4befe8c7da3c0c13f25af50989e4066446abe77576b3a6dc0424b6d8b23d3",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.32.28": {
+      "asset": {
+        "name": "11.0.32.28",
+        "semver": "11.0.32.28",
+        "file": "Alibaba_Dragonwell_Standard_11.0.32.28.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.32.28_jdk-11.0.32-ga/Alibaba_Dragonwell_Standard_11.0.32.28.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "bae09be5fa2ed00cddb91ceaddbd037bee66892f865da82a50944b5f95234455",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.33.1.29+1": {
+      "asset": {
+        "name": "11.0.33.1.29+1",
+        "semver": "11.0.33.1.29+1",
+        "file": "Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.33.1.29%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "f6d028b6f3f66bcfa511dc8d0b1d37ce8e70b2b2f92418296389a94e38eba2f7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.10.0.11+7": {
+      "asset": {
+        "name": "17.0.10.0.11+7",
+        "semver": "17.0.10.0.11+7",
+        "file": "Alibaba_Dragonwell_Standard_17.0.10.0.11.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.10.0.11%2B7_jdk-17.0.10-ga/Alibaba_Dragonwell_Standard_17.0.10.0.11.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "292d944be97c0944fc7bc5f15906e09f8f337dd4b3ffb3ad5bd2aa5d46a346c1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.11.0.12+9": {
+      "asset": {
+        "name": "17.0.11.0.12+9",
+        "semver": "17.0.11.0.12+9",
+        "file": "Alibaba_Dragonwell_Standard_17.0.11.0.12.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.11.0.12%2B9_jdk-17.0.11-ga/Alibaba_Dragonwell_Standard_17.0.11.0.12.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "d96ff35e621a2fff61f847a4494a859b49929d2019642656a3a1c149747ec690",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.12.0.13+7": {
+      "asset": {
+        "name": "17.0.12.0.13+7",
+        "semver": "17.0.12.0.13+7",
+        "file": "Alibaba_Dragonwell_Standard_17.0.12.0.13.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.12.0.13%2B7_jdk-17.0.12-ga/Alibaba_Dragonwell_Standard_17.0.12.0.13.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "bb3df4354040ecac7783e839cb69636f1e6f4433f8aa248e63abe6f76f71c7bf",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.13.0.14+9": {
+      "asset": {
+        "name": "17.0.13.0.14+9",
+        "semver": "17.0.13.0.14+9",
+        "file": "Alibaba_Dragonwell_Standard_17.0.13.0.14.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.13.0.14%2B9_jdk-17.0.13-ga/Alibaba_Dragonwell_Standard_17.0.13.0.14.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "435a4aef4e790a8df038f19863c19d3d699e3ca325fb93a3ca9745d50c5e0b21",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.14.0.15+7": {
+      "asset": {
+        "name": "17.0.14.0.15+7",
+        "semver": "17.0.14.0.15+7",
+        "file": "Alibaba_Dragonwell_Standard_17.0.14.0.15.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.14.0.15%2B7_jdk-17.0.14-ga/Alibaba_Dragonwell_Standard_17.0.14.0.15.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "a14adb603bac32c2c72fb99e83e154f4498325ea9374c243a50e86c110f130b6",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.15.0.16+6": {
+      "asset": {
+        "name": "17.0.15.0.16+6",
+        "semver": "17.0.15.0.16+6",
+        "file": "Alibaba_Dragonwell_Standard_17.0.15.0.16.6_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.15.0.16%2B6_jdk-17.0.15-ga/Alibaba_Dragonwell_Standard_17.0.15.0.16.6_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "1891959109547b8d3f6c8adb66e0672c715f1b17e84b80a9579c42462d4c20fa",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.16.0.17+8": {
+      "asset": {
+        "name": "17.0.16.0.17+8",
+        "semver": "17.0.16.0.17+8",
+        "file": "Alibaba_Dragonwell_Standard_17.0.16.0.17.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.16.0.17%2B8_jdk-17.0.16-ga/Alibaba_Dragonwell_Standard_17.0.16.0.17.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "fc9a02030fa5fcb869d2b978ec091fb6af1d8bfb42169112c13a40da4dbc769c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.17.0.18+9": {
+      "asset": {
+        "name": "17.0.17.0.18+9",
+        "semver": "17.0.17.0.18+9",
+        "file": "Alibaba_Dragonwell_Standard_17.0.17.0.18.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.17.0.18%2B9_jdk-17.0.17-ga/Alibaba_Dragonwell_Standard_17.0.17.0.18.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "62a4def05ab1866c287ea72ac3ffd299a5f22b5865de4eda1d95b29b289be754",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.18.0.19+8": {
+      "asset": {
+        "name": "17.0.18.0.19+8",
+        "semver": "17.0.18.0.19+8",
+        "file": "Alibaba_Dragonwell_Standard_17.0.18.0.19.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.18.0.19%2B8_jdk-17.0.18-ga/Alibaba_Dragonwell_Standard_17.0.18.0.19.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "1bad5423432fda924e12d2157707dd6355889182d54c6e465fdb5907dd5cb125",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.19.0.20+10": {
+      "asset": {
+        "name": "17.0.19.0.20+10",
+        "semver": "17.0.19.0.20+10",
+        "file": "Alibaba_Dragonwell_Standard_17.0.19.0.20.10_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.19.0.20%2B10_jdk-17.0.19-ga/Alibaba_Dragonwell_Standard_17.0.19.0.20.10_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "62c39e50a99bfa293d33872e103745acdf72d4d8e029554fcaac4766c73ce107",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.20.0.21+8": {
+      "asset": {
+        "name": "17.0.20.0.21+8",
+        "semver": "17.0.20.0.21+8",
+        "file": "Alibaba_Dragonwell_Standard_17.0.20.0.21.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.20.0.21%2B8_jdk-17.0.20-ga/Alibaba_Dragonwell_Standard_17.0.20.0.21.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "19a4f457291c0f8cda71e39931a522c0c062093c8e02f65ca65d47e656ef68c2",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.21.1.22+2": {
+      "asset": {
+        "name": "17.0.21.1.22+2",
+        "semver": "17.0.21.1.22+2",
+        "file": "Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.21.1.22%2B2_jdk-17.0.21.1-ga/Alibaba_Dragonwell_Standard_17.0.21.1.22.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "052cb1a0d9293b4cbb564b0e2987b565176bf6cc05b4ed7fcb7b2147f840bfa4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.4.0.4+8": {
+      "asset": {
+        "name": "17.0.4.0.4+8",
+        "semver": "17.0.4.0.4+8",
+        "file": "Alibaba_Dragonwell_Standard_17.0.4.0.4%2B8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.4.0.4%2B8_jdk-17.0.4-ga/Alibaba_Dragonwell_Standard_17.0.4.0.4%2B8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "7b23e8c2d49f2c1a067180da3abdd89ed80d5e562c80341e60b547bc1f83bbea",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.5.0.5+8": {
+      "asset": {
+        "name": "17.0.5.0.5+8",
+        "semver": "17.0.5.0.5+8",
+        "file": "Alibaba_Dragonwell_Standard_17.0.5.0.5.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.5.0.5%2B8_jdk-17.0.5-ga/Alibaba_Dragonwell_Standard_17.0.5.0.5.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "95be23b7ca73eba7d4f59a73a148475d7f05c1e36bd2c8653158c7c1584c9350",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.6.0.6+9": {
+      "asset": {
+        "name": "17.0.6.0.6+9",
+        "semver": "17.0.6.0.6+9",
+        "file": "Alibaba_Dragonwell_Standard_17.0.6.0.6.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.6.0.6%2B9_jdk-17.0.6-ga/Alibaba_Dragonwell_Standard_17.0.6.0.6.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "57c384cc9fadc31601284110dbaaa880cafe8ab829ddb1a6d33a5c9e022511d6",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.7.0.7+7": {
+      "asset": {
+        "name": "17.0.7.0.7+7",
+        "semver": "17.0.7.0.7+7",
+        "file": "Alibaba_Dragonwell_Standard_17.0.7.0.7.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.7.0.7%2B7_jdk-17.0.7-ga/Alibaba_Dragonwell_Standard_17.0.7.0.7.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "c222d30bfa23115784ddbb76c00afb1476fb5d180aab37ee934d212d17e114f7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.8.0.8+7": {
+      "asset": {
+        "name": "17.0.8.0.8+7",
+        "semver": "17.0.8.0.8+7",
+        "file": "Alibaba_Dragonwell_Standard_17.0.8.0.8.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.8.0.8%2B7_jdk-17.0.8-ga/Alibaba_Dragonwell_Standard_17.0.8.0.8.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b2ac7e30ae4f2ce8c0a272ee37f886ffc5a5b6e3e50e8653a1adacf79c0769d8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.9.0.10+9": {
+      "asset": {
+        "name": "17.0.9.0.10+9",
+        "semver": "17.0.9.0.10+9",
+        "file": "Alibaba_Dragonwell_Standard_17.0.9.0.10.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell17/releases/download/dragonwell-standard-17.0.9.0.10%2B9_jdk-17.0.9-ga/Alibaba_Dragonwell_Standard_17.0.9.0.10.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "3fc57f0bf6aac0e5f85b988d42627a3c9c5dad927c8d08a1674789da5f50bb9a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.1.0.1+12": {
+      "asset": {
+        "name": "21.0.1.0.1+12",
+        "semver": "21.0.1.0.1+12",
+        "file": "Alibaba_Dragonwell_Standard_21.0.1.0.1.12_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.1.0.1%2B12_jdk-21.0.1-ga/Alibaba_Dragonwell_Standard_21.0.1.0.1.12_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b8ab99ed9060341f75edb8cc238830fbfd608e51536e43f34bd45c3e968ebab5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.10.0.10+7": {
+      "asset": {
+        "name": "21.0.10.0.10+7",
+        "semver": "21.0.10.0.10+7",
+        "file": "Alibaba_Dragonwell_Standard_21.0.10.0.10.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.10.0.10%2B7_jdk-21.0.10-ga/Alibaba_Dragonwell_Standard_21.0.10.0.10.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "a62dbe536b5ba9d873915f39cae71e89fdd11f09f35ad5f9277bd6b4b0e4c45b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.11.0.11+10": {
+      "asset": {
+        "name": "21.0.11.0.11+10",
+        "semver": "21.0.11.0.11+10",
+        "file": "Alibaba_Dragonwell_Standard_21.0.11.0.11.10_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.11.0.11%2B10_jdk-21.0.11-ga/Alibaba_Dragonwell_Standard_21.0.11.0.11.10_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "906b1a189569fa413159908a2f9b5ecf4b816bbc16304e5e92e94178a4df308b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.12.0.12+8": {
+      "asset": {
+        "name": "21.0.12.0.12+8",
+        "semver": "21.0.12.0.12+8",
+        "file": "Alibaba_Dragonwell_Standard_21.0.12.0.12.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.12.0.12%2B8_jdk-21.0.12-ga/Alibaba_Dragonwell_Standard_21.0.12.0.12.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "9b6e4aa9a58d41d0e8b0ab699b0cfe11f5f1b264bb9042ea525cf4a35204925c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.13.0.13+9": {
+      "asset": {
+        "name": "21.0.13.0.13+9",
+        "semver": "21.0.13.0.13+9",
+        "file": "Alibaba_Dragonwell_Standard_21.0.13.0.13.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.13.0.13%2B9_jdk-21.0.13-ga/Alibaba_Dragonwell_Standard_21.0.13.0.13.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "cb603b2d8436dafdf08a1b863d32eba78d527c9c4cd6765eff4fc3b4a0b67211",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.13.1.14+2": {
+      "asset": {
+        "name": "21.0.13.1.14+2",
+        "semver": "21.0.13.1.14+2",
+        "file": "Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.13.1.14%2B2_jdk-21.0.13.1-ga/Alibaba_Dragonwell_Standard_21.0.13.1.14.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b84b4dbc39ae2ca2390cf4a47c0d0a3bbe1fff9746aab78344ba6f2ccb6fdbf6",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.2.0.2+13": {
+      "asset": {
+        "name": "21.0.2.0.2+13",
+        "semver": "21.0.2.0.2+13",
+        "file": "Alibaba_Dragonwell_Standard_21.0.2.0.2.13_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.2.0.2%2B13_jdk-21.0.2-ga/Alibaba_Dragonwell_Standard_21.0.2.0.2.13_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b77de54be5ef1595fc568f6f18fbd4b61d64d99a0c9c5ef78a84018b4f82032b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.3.0.3+9": {
+      "asset": {
+        "name": "21.0.3.0.3+9",
+        "semver": "21.0.3.0.3+9",
+        "file": "Alibaba_Dragonwell_Standard_21.0.3.0.3.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.3.0.3%2B9_jdk-21.0.3-ga/Alibaba_Dragonwell_Standard_21.0.3.0.3.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "0b75fc888cb2a9c7e050132fd020c30cbe65f3179feb36812a7c6be3c76ad277",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.4.0.4+7": {
+      "asset": {
+        "name": "21.0.4.0.4+7",
+        "semver": "21.0.4.0.4+7",
+        "file": "Alibaba_Dragonwell_Standard_21.0.4.0.4.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.4.0.4%2B7_jdk-21.0.4-ga/Alibaba_Dragonwell_Standard_21.0.4.0.4.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "86540931517c6ec18eb453122fa83c47409e64a8d6c17ac812e2bc0ea4740065",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.5.0.5+9": {
+      "asset": {
+        "name": "21.0.5.0.5+9",
+        "semver": "21.0.5.0.5+9",
+        "file": "Alibaba_Dragonwell_Standard_21.0.5.0.5.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.5.0.5%2B9_jdk-21.0.5-ga/Alibaba_Dragonwell_Standard_21.0.5.0.5.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "c9aa5d938999429ae746d66dbd3afebe738f4d55c5ca04196ce64ed38b560b87",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.6.0.6+7": {
+      "asset": {
+        "name": "21.0.6.0.6+7",
+        "semver": "21.0.6.0.6+7",
+        "file": "Alibaba_Dragonwell_Standard_21.0.6.0.6.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.6.0.6%2B7_jdk-21.0.6-ga/Alibaba_Dragonwell_Standard_21.0.6.0.6.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "9cc96d1000854947b3efe1b6d075836e3191c9009462aea13200e26ba45403e8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.7.0.7+6": {
+      "asset": {
+        "name": "21.0.7.0.7+6",
+        "semver": "21.0.7.0.7+6",
+        "file": "Alibaba_Dragonwell_Standard_21.0.7.0.7.6_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.7.0.7%2B6_jdk-21.0.7-ga/Alibaba_Dragonwell_Standard_21.0.7.0.7.6_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "bee7c62da406088ff71098b1b4e1d73ed703a9452e5a72decf63a7db80839450",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.8.0.8+9": {
+      "asset": {
+        "name": "21.0.8.0.8+9",
+        "semver": "21.0.8.0.8+9",
+        "file": "Alibaba_Dragonwell_Standard_21.0.8.0.8.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.8.0.8%2B9_jdk-21.0.8-ga/Alibaba_Dragonwell_Standard_21.0.8.0.8.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "b703e4e9a372adbb72e66cf711b7554dc7454e55fca9f43862e72659f34556b5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.9.0.9+10": {
+      "asset": {
+        "name": "21.0.9.0.9+10",
+        "semver": "21.0.9.0.9+10",
+        "file": "Alibaba_Dragonwell_Standard_21.0.9.0.9.10_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell21/releases/download/dragonwell-standard-21.0.9.0.9%2B10_jdk-21.0.9-ga/Alibaba_Dragonwell_Standard_21.0.9.0.9.10_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "fd57ea641d1abb252cd8b00e0f6625dd81f06cd4a10cbf178e51a9b713c3d4da",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.0.0.1+36": {
+      "asset": {
+        "name": "25.0.0.0.1+36",
+        "semver": "25.0.0.0.1+36",
+        "file": "Alibaba_Dragonwell_Standard_25.0.0.0.1.36_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.0.0.1%2B36_jdk-25.0.0-ga/Alibaba_Dragonwell_Standard_25.0.0.0.1.36_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "ce218fe1c381c33b9b6281cbb46df1e3df900b04edce6a08988e83171b941919",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.2.0.2+10": {
+      "asset": {
+        "name": "25.0.2.0.2+10",
+        "semver": "25.0.2.0.2+10",
+        "file": "Alibaba_Dragonwell_Standard_25.0.2.0.2.10_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.2.0.2%2B10_jdk-25.0.2-ga/Alibaba_Dragonwell_Standard_25.0.2.0.2.10_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "0c158e848dbe57ee0181ee9061e375dedaffc56f5770ce955a34e345d08f71fe",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.3.0.3+9": {
+      "asset": {
+        "name": "25.0.3.0.3+9",
+        "semver": "25.0.3.0.3+9",
+        "file": "Alibaba_Dragonwell_Standard_25.0.3.0.3.9_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.3.0.3%2B9_jdk-25.0.3-ga/Alibaba_Dragonwell_Standard_25.0.3.0.3.9_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "878bb2210ce79d157f2dd771fd2343ef5ec886b5c50f3f995bb9d67b2570e2be",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.4.0.4+7": {
+      "asset": {
+        "name": "25.0.4.0.4+7",
+        "semver": "25.0.4.0.4+7",
+        "file": "Alibaba_Dragonwell_Standard_25.0.4.0.4.7_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.4.0.4%2B7_jdk-25.0.4-ga/Alibaba_Dragonwell_Standard_25.0.4.0.4.7_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "3459e317ab3c9b92c773f70e35f6114f8310015907c976593ccbb2a1111d66fc",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.5.0.5+8": {
+      "asset": {
+        "name": "25.0.5.0.5+8",
+        "semver": "25.0.5.0.5+8",
+        "file": "Alibaba_Dragonwell_Standard_25.0.5.0.5.8_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.5.0.5%2B8_jdk-25.0.5-ga/Alibaba_Dragonwell_Standard_25.0.5.0.5.8_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "dea7b5796ae18faf769f651efa7a7eef9dc07df42ab0c1542a03f5d29a61582d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.5.1.6+2": {
+      "asset": {
+        "name": "25.0.5.1.6+2",
+        "semver": "25.0.5.1.6+2",
+        "file": "Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell25/releases/download/dragonwell-standard-25.0.5.1.6%2B2_jdk-25.0.5.1-ga/Alibaba_Dragonwell_Standard_25.0.5.1.6.2_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e90e2022c1004a48c82bce766e7c035e0175c43fc8973a9646cd0983db66de41",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.12.13": {
+      "asset": {
+        "name": "8.12.13",
+        "semver": "8.12.13",
+        "file": "Alibaba_Dragonwell_Standard_8.12.13_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.12.13_jdk8u345-ga/Alibaba_Dragonwell_Standard_8.12.13_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "22e523e1be2dafc6e1dc47835800a629991beed45805c1b82fb37524fc6069d1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.13.14": {
+      "asset": {
+        "name": "8.13.14",
+        "semver": "8.13.14",
+        "file": "Alibaba_Dragonwell_Standard_8.13.14_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.13.14_jdk8u352-ga/Alibaba_Dragonwell_Standard_8.13.14_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "41207bb05da8fa447e7b0d669b0918f3b9d702a8ef84f01cca256e58cef8a44c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.14.15": {
+      "asset": {
+        "name": "8.14.15",
+        "semver": "8.14.15",
+        "file": "Alibaba_Dragonwell_Standard_8.14.15_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.14.15_jdk8u362-ga/Alibaba_Dragonwell_Standard_8.14.15_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e1214756e74c64fa3fbb80fa389c3b88a6c77a9d217c6d9c915dd3127aa50f42",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.15.16": {
+      "asset": {
+        "name": "8.15.16",
+        "semver": "8.15.16",
+        "file": "Alibaba_Dragonwell_Standard_8.15.16_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.15.16_jdk8u372-ga/Alibaba_Dragonwell_Standard_8.15.16_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "1f42872d32b5447c9ed8db7cc2b4140d192838aef0e038d7a6d979c293d246e8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.16.17": {
+      "asset": {
+        "name": "8.16.17",
+        "semver": "8.16.17",
+        "file": "Alibaba_Dragonwell_Standard_8.16.17_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.16.17_jdk8u382-ga/Alibaba_Dragonwell_Standard_8.16.17_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "481e1cdc4bee07c032b4f540c2c9e0da32ce2ee8a6ede5cdc70c02ede08b6d30",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.17.18": {
+      "asset": {
+        "name": "8.17.18",
+        "semver": "8.17.18",
+        "file": "Alibaba_Dragonwell_Standard_8.17.18_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.17.18_jdk8u392-ga/Alibaba_Dragonwell_Standard_8.17.18_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "7df2e184c45a52a7109391172c2ab06318eec5a779ab58e09db9829f631eb1bb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.18.19": {
+      "asset": {
+        "name": "8.18.19",
+        "semver": "8.18.19",
+        "file": "Alibaba_Dragonwell_Standard_8.18.19_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.18.19_jdk8u402-ga/Alibaba_Dragonwell_Standard_8.18.19_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "c52fff27609f7165a03b4f34c26e41b591b7fbfc3b061b5073a0e6c0df592661",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.19.20": {
+      "asset": {
+        "name": "8.19.20",
+        "semver": "8.19.20",
+        "file": "Alibaba_Dragonwell_Standard_8.19.20_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.19.20_jdk8u412-ga/Alibaba_Dragonwell_Standard_8.19.20_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "aa96d531316b89585e161d900c4c6a5c326ad6ae0313caa0c90206333420d243",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.20.21": {
+      "asset": {
+        "name": "8.20.21",
+        "semver": "8.20.21",
+        "file": "Alibaba_Dragonwell_Standard_8.20.21_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.20.21_jdk8u422-ga/Alibaba_Dragonwell_Standard_8.20.21_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "023bcc6e1141360c3464495385d3c2c434e4c76c284570d18a22b0d16e7f4a2d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.23.22": {
+      "asset": {
+        "name": "8.23.22",
+        "semver": "8.23.22",
+        "file": "Alibaba_Dragonwell_Standard_8.23.22_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.23.22_jdk8u432-ga/Alibaba_Dragonwell_Standard_8.23.22_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e7236e529e82798366fa5330e50e523063643f3ae174cdc5554a5432a2f4075f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.24.23": {
+      "asset": {
+        "name": "8.24.23",
+        "semver": "8.24.23",
+        "file": "Alibaba_Dragonwell_Standard_8.24.23_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.24.23_jdk8u442-ga/Alibaba_Dragonwell_Standard_8.24.23_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "eb07a413291008e772b624db9d09b4fa53469000e154bc2feaa423a0251caff4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.25.24": {
+      "asset": {
+        "name": "8.25.24",
+        "semver": "8.25.24",
+        "file": "Alibaba_Dragonwell_Standard_8.25.24_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.25.24_jdk8u452-ga/Alibaba_Dragonwell_Standard_8.25.24_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "84b19bbeaaafa69b37a6d079d0397d9071911ffa79b2fe342870e46e2fcbfd90",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.26.25": {
+      "asset": {
+        "name": "8.26.25",
+        "semver": "8.26.25",
+        "file": "Alibaba_Dragonwell_Standard_8.26.25_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.26.25_jdk8u462-ga/Alibaba_Dragonwell_Standard_8.26.25_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "f0c78c4bd96fb666cd5b0b9ea594eb4e921c76ab9615f4d98d171299444619b0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.27.26": {
+      "asset": {
+        "name": "8.27.26",
+        "semver": "8.27.26",
+        "file": "Alibaba_Dragonwell_Standard_8.27.26_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.27.26_jdk8u472-ga/Alibaba_Dragonwell_Standard_8.27.26_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "e2a9110895cc8a3317ebf7e4ec98696e0a96213ac49ba9a8a560324a21484a60",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.28.27": {
+      "asset": {
+        "name": "8.28.27",
+        "semver": "8.28.27",
+        "file": "Alibaba_Dragonwell_Standard_8.28.27_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.28.27_jdk8u482-ga/Alibaba_Dragonwell_Standard_8.28.27_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "893e325deba8d3e2e0c0e71006eb01c56b9b9887cd17a3fce6f912dcf5322abd",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.29.28": {
+      "asset": {
+        "name": "8.29.28",
+        "semver": "8.29.28",
+        "file": "Alibaba_Dragonwell_Standard_8.29.28_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.29.28_jdk8u492-ga/Alibaba_Dragonwell_Standard_8.29.28_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "89bb8bd6ec5f4fdb77d303ad1d8ea530b85b384a646fe214c11547a51adb5bdb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.30.29": {
+      "asset": {
+        "name": "8.30.29",
+        "semver": "8.30.29",
+        "file": "Alibaba_Dragonwell_Standard_8.30.29_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.30.29_jdk8u502-ga/Alibaba_Dragonwell_Standard_8.30.29_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "348540728165930f0a02f553c5a730a02c8b67739689968a183fe09de15c4101",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.31.30": {
+      "asset": {
+        "name": "8.31.30",
+        "semver": "8.31.30",
+        "file": "Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+        "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.31.30_jdk8u514-ga/Alibaba_Dragonwell_Standard_8.31.30_x64_windows.zip",
+        "mirror_url": "",
+        "checksum": "244e23f1b9242e4fc2296c743b208ace9f73bc74442f80d689f66b6784f78aeb",
+        "algo": ""
+      },
+      "err": ""
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:47:02+08:00"
+}

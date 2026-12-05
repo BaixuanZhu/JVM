@@ -1,0 +1,2652 @@
+{
+  "arch": "x64",
+  "distro": "zulu",
+  "captured_at": "2026-12-05T10:07:56+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1+1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1+1",
+        "semver": "11.0.33.1+1",
+        "file": "zulu11.92.201-ca-jdk11.0.33.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu11.92.201-ca-jdk11.0.33.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "0d31b8bee79e662ba51093a1adf1fe8f5ffe80cfb47e7a81cb4b938653dda302",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33+10",
+          "semver": "11.0.33+10",
+          "file": "zulu11.92.113-ca-jdk11.0.33-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.92.113-ca-jdk11.0.33-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32.1+1",
+          "semver": "11.0.32.1+1",
+          "file": "zulu11.90.205-ca-jdk11.0.32.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.90.205-ca-jdk11.0.32.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32+9",
+          "semver": "11.0.32+9",
+          "file": "zulu11.90.19-ca-jdk11.0.32-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.90.19-ca-jdk11.0.32-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.30+7",
+          "semver": "11.0.30+7",
+          "file": "zulu11.86.21-ca-jdk11.0.30-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.86.21-ca-jdk11.0.30-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.30+7",
+          "semver": "11.0.30+7",
+          "file": "zulu11.86.19-ca-jdk11.0.30-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.86.19-ca-jdk11.0.30-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.29+7",
+          "semver": "11.0.29+7",
+          "file": "zulu11.84.17-ca-jdk11.0.29-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.84.17-ca-jdk11.0.29-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.28+6",
+          "semver": "11.0.28+6",
+          "file": "zulu11.82.19-ca-jdk11.0.28-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.82.19-ca-jdk11.0.28-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.27+6",
+          "semver": "11.0.27+6",
+          "file": "zulu11.80.21-ca-jdk11.0.27-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.80.21-ca-jdk11.0.27-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.26+4",
+          "semver": "11.0.26+4",
+          "file": "zulu11.78.15-ca-jdk11.0.26-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.78.15-ca-jdk11.0.26-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.25+9",
+          "semver": "11.0.25+9",
+          "file": "zulu11.76.21-ca-jdk11.0.25-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.76.21-ca-jdk11.0.25-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.24+8",
+          "semver": "11.0.24+8",
+          "file": "zulu11.74.15-ca-jdk11.0.24-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.74.15-ca-jdk11.0.24-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.23+9",
+          "semver": "11.0.23+9",
+          "file": "zulu11.72.19-ca-jdk11.0.23-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.72.19-ca-jdk11.0.23-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.22+7",
+          "semver": "11.0.22+7",
+          "file": "zulu11.70.15-ca-jdk11.0.22-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.70.15-ca-jdk11.0.22-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.21+9",
+          "semver": "11.0.21+9",
+          "file": "zulu11.68.17-ca-jdk11.0.21-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.68.17-ca-jdk11.0.21-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20.1+1",
+          "semver": "11.0.20.1+1",
+          "file": "zulu11.66.19-ca-jdk11.0.20.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.66.19-ca-jdk11.0.20.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20+8",
+          "semver": "11.0.20+8",
+          "file": "zulu11.66.15-ca-jdk11.0.20-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.66.15-ca-jdk11.0.20-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.19+7",
+          "semver": "11.0.19+7",
+          "file": "zulu11.64.19-ca-jdk11.0.19-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.64.19-ca-jdk11.0.19-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.18+10",
+          "semver": "11.0.18+10",
+          "file": "zulu11.62.17-ca-jdk11.0.18-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.62.17-ca-jdk11.0.18-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.17+8",
+          "semver": "11.0.17+8",
+          "file": "zulu11.60.19-ca-jdk11.0.17-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.60.19-ca-jdk11.0.17-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.16.1+1",
+          "semver": "11.0.16.1+1",
+          "file": "zulu11.58.23-ca-jdk11.0.16.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.58.23-ca-jdk11.0.16.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.16+8",
+          "semver": "11.0.16+8",
+          "file": "zulu11.58.15-ca-jdk11.0.16-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.58.15-ca-jdk11.0.16-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.15+10",
+          "semver": "11.0.15+10",
+          "file": "zulu11.56.19-ca-jdk11.0.15-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.56.19-ca-jdk11.0.15-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.14.1+1",
+          "semver": "11.0.14.1+1",
+          "file": "zulu11.54.25-ca-jdk11.0.14.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.54.25-ca-jdk11.0.14.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.14+9",
+          "semver": "11.0.14+9",
+          "file": "zulu11.54.23-ca-jdk11.0.14-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.54.23-ca-jdk11.0.14-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.13+8",
+          "semver": "11.0.13+8",
+          "file": "zulu11.52.13-ca-jdk11.0.13-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.52.13-ca-jdk11.0.13-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.12+7",
+          "semver": "11.0.12+7",
+          "file": "zulu11.50.19-ca-jdk11.0.12-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.50.19-ca-jdk11.0.12-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.11+9",
+          "semver": "11.0.11+9",
+          "file": "zulu11.48.21-ca-jdk11.0.11-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.48.21-ca-jdk11.0.11-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.10+9",
+          "semver": "11.0.10+9",
+          "file": "zulu11.45.27-ca-jdk11.0.10-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.45.27-ca-jdk11.0.10-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.9.1+1",
+          "semver": "11.0.9.1+1",
+          "file": "zulu11.43.55-ca-jdk11.0.9.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.43.55-ca-jdk11.0.9.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.9+11",
+          "semver": "11.0.9+11",
+          "file": "zulu11.43.21-ca-jdk11.0.9-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.43.21-ca-jdk11.0.9-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.8+10",
+          "semver": "11.0.8+10",
+          "file": "zulu11.41.23-ca-jdk11.0.8-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.41.23-ca-jdk11.0.8-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.7+10",
+          "semver": "11.0.7+10",
+          "file": "zulu11.39.15-ca-jdk11.0.7-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.39.15-ca-jdk11.0.7-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.6+10",
+          "semver": "11.0.6+10",
+          "file": "zulu11.37.17-ca-jdk11.0.6-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.37.17-ca-jdk11.0.6-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.5+10",
+          "semver": "11.0.5+10",
+          "file": "zulu11.35.15-ca-jdk11.0.5-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.35.15-ca-jdk11.0.5-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.5+10",
+          "semver": "11.0.5+10",
+          "file": "zulu11.35.13-ca-jdk11.0.5-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.35.13-ca-jdk11.0.5-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.4+11",
+          "semver": "11.0.4+11",
+          "file": "zulu11.33.15-ca-jdk11.0.4-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.33.15-ca-jdk11.0.4-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.3+7",
+          "semver": "11.0.3+7",
+          "file": "zulu11.31.11-ca-jdk11.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.31.11-ca-jdk11.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.2+9",
+          "semver": "11.0.2+9",
+          "file": "zulu11.29.11-ca-jdk11.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.29.11-ca-jdk11.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "11.0.2+7",
+          "semver": "11.0.2+7",
+          "file": "zulu11.29.3-ca-jdk11.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu11.29.3-ca-jdk11.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1+2",
+        "semver": "17.0.21.1+2",
+        "file": "zulu17.70.201-ca-jdk17.0.21.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "78865bdbc82b1164e475c36d471f53880250a768385bc8e4132598d75b58bc36",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.0.3+1",
+          "semver": "17.0.21.0.3+1",
+          "file": "zulu17.70.113-ca-jdk17.0.21.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.70.113-ca-jdk17.0.21.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20.1+1",
+          "semver": "17.0.20.1+1",
+          "file": "zulu17.68.203-ca-jdk17.0.20.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.68.203-ca-jdk17.0.20.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20+8",
+          "semver": "17.0.20+8",
+          "file": "zulu17.68.17-ca-jdk17.0.20-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.68.17-ca-jdk17.0.20-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.18+8",
+          "semver": "17.0.18+8",
+          "file": "zulu17.64.17-ca-jdk17.0.18-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.64.17-ca-jdk17.0.18-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.18+8",
+          "semver": "17.0.18+8",
+          "file": "zulu17.64.15-ca-jdk17.0.18-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.64.15-ca-jdk17.0.18-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.17+10",
+          "semver": "17.0.17+10",
+          "file": "zulu17.62.17-ca-jdk17.0.17-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.62.17-ca-jdk17.0.17-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.16+8",
+          "semver": "17.0.16+8",
+          "file": "zulu17.60.17-ca-jdk17.0.16-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.60.17-ca-jdk17.0.16-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.15+6",
+          "semver": "17.0.15+6",
+          "file": "zulu17.58.21-ca-jdk17.0.15-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.58.21-ca-jdk17.0.15-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.14+7",
+          "semver": "17.0.14+7",
+          "file": "zulu17.56.15-ca-jdk17.0.14-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.56.15-ca-jdk17.0.14-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.13+11",
+          "semver": "17.0.13+11",
+          "file": "zulu17.54.21-ca-jdk17.0.13-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.54.21-ca-jdk17.0.13-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.12+7",
+          "semver": "17.0.12+7",
+          "file": "zulu17.52.17-ca-jdk17.0.12-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.52.17-ca-jdk17.0.12-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.11+9",
+          "semver": "17.0.11+9",
+          "file": "zulu17.50.19-ca-jdk17.0.11-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.50.19-ca-jdk17.0.11-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.10+7",
+          "semver": "17.0.10+7",
+          "file": "zulu17.48.15-ca-jdk17.0.10-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.48.15-ca-jdk17.0.10-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.9+8",
+          "semver": "17.0.9+8",
+          "file": "zulu17.46.19-ca-jdk17.0.9-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.46.19-ca-jdk17.0.9-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8.1+1",
+          "semver": "17.0.8.1+1",
+          "file": "zulu17.44.53-ca-jdk17.0.8.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.44.53-ca-jdk17.0.8.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8+7",
+          "semver": "17.0.8+7",
+          "file": "zulu17.44.15-ca-jdk17.0.8-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.44.15-ca-jdk17.0.8-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.7+7",
+          "semver": "17.0.7+7",
+          "file": "zulu17.42.19-ca-jdk17.0.7-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.42.19-ca-jdk17.0.7-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.6+10",
+          "semver": "17.0.6+10",
+          "file": "zulu17.40.19-ca-jdk17.0.6-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.40.19-ca-jdk17.0.6-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.5+8",
+          "semver": "17.0.5+8",
+          "file": "zulu17.38.21-ca-jdk17.0.5-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.38.21-ca-jdk17.0.5-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.4.1+1",
+          "semver": "17.0.4.1+1",
+          "file": "zulu17.36.17-ca-jdk17.0.4.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.36.17-ca-jdk17.0.4.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.4+8",
+          "semver": "17.0.4+8",
+          "file": "zulu17.36.13-ca-jdk17.0.4-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.36.13-ca-jdk17.0.4-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.3+7",
+          "semver": "17.0.3+7",
+          "file": "zulu17.34.19-ca-jdk17.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.34.19-ca-jdk17.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.2+8",
+          "semver": "17.0.2+8",
+          "file": "zulu17.32.13-ca-jdk17.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.32.13-ca-jdk17.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.1+12",
+          "semver": "17.0.1+12",
+          "file": "zulu17.30.15-ca-jdk17.0.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.30.15-ca-jdk17.0.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "17.0.0+35",
+          "semver": "17.0.0+35",
+          "file": "zulu17.28.13-ca-jdk17.0.0-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu17.28.13-ca-jdk17.0.0-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1+2",
+        "semver": "21.0.13.1+2",
+        "file": "zulu21.54.201-ca-jdk21.0.13.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jdk21.0.13.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "14e7a0395df4f09b508d50aa65a858650d59eb8d2221df57b4742d0830f3a3a0",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.0.3+1",
+          "semver": "21.0.13.0.3+1",
+          "file": "zulu21.54.109-ca-jdk21.0.13.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.54.109-ca-jdk21.0.13.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12.1+1",
+          "semver": "21.0.12.1+1",
+          "file": "zulu21.52.203-ca-jdk21.0.12.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.52.203-ca-jdk21.0.12.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12+8",
+          "semver": "21.0.12+8",
+          "file": "zulu21.52.15-ca-jdk21.0.12-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.52.15-ca-jdk21.0.12-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10+7",
+          "semver": "21.0.10+7",
+          "file": "zulu21.48.17-ca-jdk21.0.10-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.48.17-ca-jdk21.0.10-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10+7",
+          "semver": "21.0.10+7",
+          "file": "zulu21.48.15-ca-jdk21.0.10-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.48.15-ca-jdk21.0.10-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.9+10",
+          "semver": "21.0.9+10",
+          "file": "zulu21.46.19-ca-jdk21.0.9-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.46.19-ca-jdk21.0.9-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.8+9",
+          "semver": "21.0.8+9",
+          "file": "zulu21.44.17-ca-jdk21.0.8-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.44.17-ca-jdk21.0.8-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.7+6",
+          "semver": "21.0.7+6",
+          "file": "zulu21.42.19-ca-jdk21.0.7-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.42.19-ca-jdk21.0.7-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.6+7",
+          "semver": "21.0.6+7",
+          "file": "zulu21.40.17-ca-jdk21.0.6-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.40.17-ca-jdk21.0.6-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.5+11",
+          "semver": "21.0.5+11",
+          "file": "zulu21.38.21-ca-jdk21.0.5-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.38.21-ca-jdk21.0.5-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.4+7",
+          "semver": "21.0.4+7",
+          "file": "zulu21.36.17-ca-jdk21.0.4-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.36.17-ca-jdk21.0.4-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.3+9",
+          "semver": "21.0.3+9",
+          "file": "zulu21.34.19-ca-jdk21.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.34.19-ca-jdk21.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.2+13",
+          "semver": "21.0.2+13",
+          "file": "zulu21.32.17-ca-jdk21.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.32.17-ca-jdk21.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.1+12",
+          "semver": "21.0.1+12",
+          "file": "zulu21.30.15-ca-jdk21.0.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.30.15-ca-jdk21.0.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "21.0.0+35",
+          "semver": "21.0.0+35",
+          "file": "zulu21.28.85-ca-jdk21.0.0-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu21.28.85-ca-jdk21.0.0-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1+2",
+        "semver": "25.0.5.1+2",
+        "file": "zulu25.38.201-ca-jdk25.0.5.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "01c1c4cfe8c0e04a22a46d3cd1ddd18b9db9fb2a1b0a88ffd90e0aa57420845e",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.0.3+1",
+          "semver": "25.0.5.0.3+1",
+          "file": "zulu25.38.109-ca-jdk25.0.5.0.3-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.38.109-ca-jdk25.0.5.0.3-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4.1+1",
+          "semver": "25.0.4.1+1",
+          "file": "zulu25.36.205-ca-jdk25.0.4.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.36.205-ca-jdk25.0.4.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4+7",
+          "semver": "25.0.4+7",
+          "file": "zulu25.36.15-ca-jdk25.0.4-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.36.15-ca-jdk25.0.4-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.2+10",
+          "semver": "25.0.2+10",
+          "file": "zulu25.32.21-ca-jdk25.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.32.21-ca-jdk25.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.2+10",
+          "semver": "25.0.2+10",
+          "file": "zulu25.32.17-ca-jdk25.0.2-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.32.17-ca-jdk25.0.2-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.1+8",
+          "semver": "25.0.1+8",
+          "file": "zulu25.30.17-ca-jdk25.0.1-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.30.17-ca-jdk25.0.1-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        },
+        {
+          "name": "25.0.0+36",
+          "semver": "25.0.0+36",
+          "file": "zulu25.28.85-ca-jdk25.0.0-win_x64.zip",
+          "url": "https://cdn.azul.com/zulu/bin/zulu25.28.85-ca-jdk25.0.0-win_x64.zip",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "10": {
+      "asset": {
+        "name": "10.0.2+13",
+        "semver": "10.0.2+13",
+        "file": "zulu10.3.5-ca-jdk10.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu10.3.5-ca-jdk10.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "622cf9db19fd505442541baacb1c59a08e6868007387eccfeabeb8a0b21d8621",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "10.0.0+46": {
+      "asset": {
+        "name": "10.0.0+46",
+        "semver": "10.0.0+46",
+        "file": "zulu10.1.11-ca-jdk10.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu10.1.11-ca-jdk10.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "4ab5684fc1cb63c1b3e17886e39c8e3814280fba2583374f26e2116462dc3543",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "10.0.1+9": {
+      "asset": {
+        "name": "10.0.1+9",
+        "semver": "10.0.1+9",
+        "file": "zulu10.2.3-ca-jdk10.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu10.2.3-ca-jdk10.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "fd9456b53dab8b9f504ed0f0e2f6305bd0815978d0e02a41643d111290bf940c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "10.0.2+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 10.0.2+13 版本"
+    },
+    "11.0.1+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 11.0.1+13 版本"
+    },
+    "11.0.30+7": {
+      "asset": {
+        "name": "11.0.30+7",
+        "semver": "11.0.30+7",
+        "file": "zulu11.86.21-ca-jdk11.0.30-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu11.86.21-ca-jdk11.0.30-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "e41690273ea37a6faaf54bcc0224362e36cd9c9483d988a856c1e8491ba19a4d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.31+11": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 11.0.31+11 版本"
+    },
+    "11.0.33+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 11.0.33+9 版本"
+    },
+    "11.0.5+10": {
+      "asset": {
+        "name": "11.0.5+10",
+        "semver": "11.0.5+10",
+        "file": "zulu11.35.15-ca-jdk11.0.5-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu11.35.15-ca-jdk11.0.5-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "4404cc26463cdaa2211dce13895e74cc234aae0d5047adcbf15b970f0f3054b7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "12": {
+      "asset": {
+        "name": "12.0.2+3",
+        "semver": "12.0.2+3",
+        "file": "zulu12.3.11-ca-jdk12.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu12.3.11-ca-jdk12.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "7b5c7d74e6abc38dfcd4b157f37c9faf9ec359008770c48e6e2f76eae435ac4e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "12.0.0+33": {
+      "asset": {
+        "name": "12.0.0+33",
+        "semver": "12.0.0+33",
+        "file": "zulu12.1.3-ca-jdk12.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu12.1.3-ca-jdk12.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c31b535cd67efe9dd882d1fb96944bc0c207ef55c1a09f395f3377205a3535f5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "12.0.1+12": {
+      "asset": {
+        "name": "12.0.1+12",
+        "semver": "12.0.1+12",
+        "file": "zulu12.2.3-ca-jdk12.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu12.2.3-ca-jdk12.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "cf28404c23c3aa1115363ba6e796c30580a768e1d7d6681a7d053e516008e00d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "12.0.2+3": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 12.0.2+3 版本"
+    },
+    "13": {
+      "asset": {
+        "name": "13.0.14+5",
+        "semver": "13.0.14+5",
+        "file": "zulu13.54.17-ca-jdk13.0.14-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.54.17-ca-jdk13.0.14-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "dfc6a54c66edfa54500b4bcdec4e9c43374f8fc05819dcfda291ad70803ebf34",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.0+33": {
+      "asset": {
+        "name": "13.0.0+33",
+        "semver": "13.0.0+33",
+        "file": "zulu13.27.9-ca-jdk13.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.27.9-ca-jdk13.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "b73a14b5136dc0239e3e11a6a15768d51ba89422560f046a40653a95e9c208e8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.1+10": {
+      "asset": {
+        "name": "13.0.1+10",
+        "semver": "13.0.1+10",
+        "file": "zulu13.28.11-ca-jdk13.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.28.11-ca-jdk13.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ff088cc86b47986325f70c40fd2f8591686dca1909df7cae26e9a1fc029401db",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.10+5": {
+      "asset": {
+        "name": "13.0.10+5",
+        "semver": "13.0.10+5",
+        "file": "zulu13.46.15-ca-jdk13.0.10-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.46.15-ca-jdk13.0.10-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "869e84be7c0448af8cb4b3af20fb1e8288a97c139db268539a71083303b0f1b2",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.11+4": {
+      "asset": {
+        "name": "13.0.11+4",
+        "semver": "13.0.11+4",
+        "file": "zulu13.48.19-ca-jdk13.0.11-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.48.19-ca-jdk13.0.11-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "e6e7d82bec451eae858a3ae6ee82eeb0e91e5abad33a5df49733163042d57beb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.12+4": {
+      "asset": {
+        "name": "13.0.12+4",
+        "semver": "13.0.12+4",
+        "file": "zulu13.50.15-ca-jdk13.0.12-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.50.15-ca-jdk13.0.12-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "9fb9332af1e52e1ce3e6283b89c74b68716e7e6c525e7ebef4887821f3d765e0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.13+5": {
+      "asset": {
+        "name": "13.0.13+5",
+        "semver": "13.0.13+5",
+        "file": "zulu13.52.15-ca-jdk13.0.13-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.52.15-ca-jdk13.0.13-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "f1e6d04ecf149c3b74c241b4572d54a8b41adb105d2d045448f14dc315e4c64b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.14+5": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 13.0.14+5 版本"
+    },
+    "13.0.2+6": {
+      "asset": {
+        "name": "13.0.2+6",
+        "semver": "13.0.2+6",
+        "file": "zulu13.29.9-ca-jdk13.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.29.9-ca-jdk13.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1fd91cf7720adfa428191b35adb359d24937fc42a09b46421434f73fcb2d9cd5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.3+3": {
+      "asset": {
+        "name": "13.0.3+3",
+        "semver": "13.0.3+3",
+        "file": "zulu13.31.11-ca-jdk13.0.3-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.31.11-ca-jdk13.0.3-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "164dfd5f7294ca1ff9898c2bc5a33129fc8a9a0f30244559830f91b0895d00a9",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.4+8": {
+      "asset": {
+        "name": "13.0.4+8",
+        "semver": "13.0.4+8",
+        "file": "zulu13.33.25-ca-jdk13.0.4-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.33.25-ca-jdk13.0.4-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "8c3c7b16986777d896fb797fa32e24cc4054fefbf5c56f4958d3d374eb7dae03",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.5+3": {
+      "asset": {
+        "name": "13.0.5+3",
+        "semver": "13.0.5+3",
+        "file": "zulu13.35.17-ca-jdk13.0.5-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.35.17-ca-jdk13.0.5-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6171d6b3381d24d99f51ce851819fca62d80bb0d55c851dcb7df53954d2f1cab",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.5.1+1": {
+      "asset": {
+        "name": "13.0.5.1+1",
+        "semver": "13.0.5.1+1",
+        "file": "zulu13.35.51-ca-jdk13.0.5.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.35.51-ca-jdk13.0.5.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6a8d4bbe3e708a7597a7e7e0af1a9578ac68908d0179232e2707f91d97f3a0f0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.6+5": {
+      "asset": {
+        "name": "13.0.6+5",
+        "semver": "13.0.6+5",
+        "file": "zulu13.37.21-ca-jdk13.0.6-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.37.21-ca-jdk13.0.6-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c323a60edf7a6559f1513e7b59b4918eb14c64b599153e7b61854faba5b3dc59",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.7+5": {
+      "asset": {
+        "name": "13.0.7+5",
+        "semver": "13.0.7+5",
+        "file": "zulu13.40.15-ca-jdk13.0.7-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.40.15-ca-jdk13.0.7-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "de8535ea4d943d5dceb8ca8e3562480843ead23fb6b331187b5fcd0ceaeebe99",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.8+5": {
+      "asset": {
+        "name": "13.0.8+5",
+        "semver": "13.0.8+5",
+        "file": "zulu13.42.17-ca-jdk13.0.8-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.42.17-ca-jdk13.0.8-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "252c4383339bedd6e6ddac7a87c474844c4d35aab7436b70773f7189ddf6d398",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "13.0.9+3": {
+      "asset": {
+        "name": "13.0.9+3",
+        "semver": "13.0.9+3",
+        "file": "zulu13.44.13-ca-jdk13.0.9-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu13.44.13-ca-jdk13.0.9-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "229df46615bc421d77bae07db453f615d9cd32f750d9dcc5fc3a4c9eae889e5e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "14": {
+      "asset": {
+        "name": "14.0.2+12",
+        "semver": "14.0.2+12",
+        "file": "zulu14.29.23-ca-jdk14.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu14.29.23-ca-jdk14.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "281114bf5fb884f17f04ea2390e3e686535091a4922c59d2eb2b83fb0eec2e45",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "14.0.0+36": {
+      "asset": {
+        "name": "14.0.0+36",
+        "semver": "14.0.0+36",
+        "file": "zulu14.27.1-ca-jdk14.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu14.27.1-ca-jdk14.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "b83aab88d62d2e98c1abb00c0a0d598547851782b9b2ee6b6cf8bc98caa37502",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "14.0.1+8": {
+      "asset": {
+        "name": "14.0.1+8",
+        "semver": "14.0.1+8",
+        "file": "zulu14.28.21-ca-jdk14.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "9cb078b5026a900d61239c866161f0d9558ec759aa15c5b4c7e905370e868284",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "14.0.2+12": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 14.0.2+12 版本"
+    },
+    "15.0.0+36": {
+      "asset": {
+        "name": "15.0.0+36",
+        "semver": "15.0.0+36",
+        "file": "zulu15.27.17-ca-jdk15.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.27.17-ca-jdk15.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "f535a530151e6c20de8a3078057e332b08887cb3ba1a4735717357e72765cad6",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.1+8": {
+      "asset": {
+        "name": "15.0.1+8",
+        "semver": "15.0.1+8",
+        "file": "zulu15.28.13-ca-jdk15.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.28.13-ca-jdk15.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "8fcba12a3587cbece5c5926a468df982b10cf515e2d2c6d89c9d6cf99088e3d6",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.1+9": {
+      "asset": {
+        "name": "15.0.1+9",
+        "semver": "15.0.1+9",
+        "file": "zulu15.28.51-ca-jdk15.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.28.51-ca-jdk15.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "506e1fa9eb7dc07474a43d2e140ea204824f519e1c64b712bb03deae6f062798",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.10+5": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 15.0.10+5 版本"
+    },
+    "15.0.2+7": {
+      "asset": {
+        "name": "15.0.2+7",
+        "semver": "15.0.2+7",
+        "file": "zulu15.29.15-ca-jdk15.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.29.15-ca-jdk15.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "248ac29af98216610582652a628c16025da427f069a920abd1cef705e90f8781",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.3+3": {
+      "asset": {
+        "name": "15.0.3+3",
+        "semver": "15.0.3+3",
+        "file": "zulu15.32.15-ca-jdk15.0.3-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.32.15-ca-jdk15.0.3-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "e1c3997642c15bab98509a875807bfd55a7a5630335460b32c19572146227bf5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.4+5": {
+      "asset": {
+        "name": "15.0.4+5",
+        "semver": "15.0.4+5",
+        "file": "zulu15.34.17-ca-jdk15.0.4-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.34.17-ca-jdk15.0.4-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "3fb15ad35e04d5f48e04e0e6885a247d8e0d553275c8d1f2231c291a74a55234",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.5+3": {
+      "asset": {
+        "name": "15.0.5+3",
+        "semver": "15.0.5+3",
+        "file": "zulu15.36.13-ca-jdk15.0.5-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.36.13-ca-jdk15.0.5-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "9c607ccd3817dd63d514adf8e66ceedba951a1b7154c62ba3f18e02fe7b8993b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.6+5": {
+      "asset": {
+        "name": "15.0.6+5",
+        "semver": "15.0.6+5",
+        "file": "zulu15.38.17-ca-jdk15.0.6-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.38.17-ca-jdk15.0.6-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "84abe2b936bf6d7234a8854ad6ded81d6d7848430a562684ca0c52590b10ab9f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.7+4": {
+      "asset": {
+        "name": "15.0.7+4",
+        "semver": "15.0.7+4",
+        "file": "zulu15.40.19-ca-jdk15.0.7-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.40.19-ca-jdk15.0.7-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "7f9f805316ed1ec7bfd298e248cd6ed90689f09493f86274039032845b92ff36",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.8+4": {
+      "asset": {
+        "name": "15.0.8+4",
+        "semver": "15.0.8+4",
+        "file": "zulu15.42.15-ca-jdk15.0.8-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.42.15-ca-jdk15.0.8-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "815eba573939d6f0bd874f19509d9c0cbaca7f4884e9e686cfdea16c55f96f03",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "15.0.9+5": {
+      "asset": {
+        "name": "15.0.9+5",
+        "semver": "15.0.9+5",
+        "file": "zulu15.44.13-ca-jdk15.0.9-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu15.44.13-ca-jdk15.0.9-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "97d205a5e55c995184cb38a4f41809b05bc2b32edb3887d15b84067667d17ccb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "16.0.0+36": {
+      "asset": {
+        "name": "16.0.0+36",
+        "semver": "16.0.0+36",
+        "file": "zulu16.28.11-ca-jdk16.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu16.28.11-ca-jdk16.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6cbf98ada27476526a5f6dff79fd5f2c15e2f671818e503bdf741eb6c8fed3d4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "16.0.1+9": {
+      "asset": {
+        "name": "16.0.1+9",
+        "semver": "16.0.1+9",
+        "file": "zulu16.30.15-ca-jdk16.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu16.30.15-ca-jdk16.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "42930e79a69736d2f2639f92cbb266c5c9b5f80f96a6f2f1422cd03e8e33b619",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "16.0.2+7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 16.0.2+7 版本"
+    },
+    "17.0.18+8": {
+      "asset": {
+        "name": "17.0.18+8",
+        "semver": "17.0.18+8",
+        "file": "zulu17.64.17-ca-jdk17.0.18-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu17.64.17-ca-jdk17.0.18-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "aa2f7455b3944dd37b0ca333b4d6dd41708c41cfea1889e97f09c8a851984bdd",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.19+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 17.0.19+10 版本"
+    },
+    "17.0.21+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 17.0.21+9 版本"
+    },
+    "18.0.0+37": {
+      "asset": {
+        "name": "18.0.0+37",
+        "semver": "18.0.0+37",
+        "file": "zulu18.28.13-ca-jdk18.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu18.28.13-ca-jdk18.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6c75498163b047595386fdb909cb6d4e04282c3a81799743c5e1f9316391fe16",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "18.0.1+10": {
+      "asset": {
+        "name": "18.0.1+10",
+        "semver": "18.0.1+10",
+        "file": "zulu18.30.11-ca-jdk18.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu18.30.11-ca-jdk18.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1e3423c78c6d31798f403b507ab3c7e0504e0ddc8613463de2d3c1a828371147",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "18.0.2+9": {
+      "asset": {
+        "name": "18.0.2+9",
+        "semver": "18.0.2+9",
+        "file": "zulu18.32.11-ca-jdk18.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu18.32.11-ca-jdk18.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "664b32c9365874870fc40d4b6e89bde2bd2dc896b8e2cf440824e61118ea6d6e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "18.0.2.1+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 18.0.2.1+1 版本"
+    },
+    "19.0.0+36": {
+      "asset": {
+        "name": "19.0.0+36",
+        "semver": "19.0.0+36",
+        "file": "zulu19.28.81-ca-jdk19.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu19.28.81-ca-jdk19.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "cfc766761813fcf895ec8bdd3ac91c414375f3323ac575ad419af7a5e9ca9a7d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "19.0.1+10": {
+      "asset": {
+        "name": "19.0.1+10",
+        "semver": "19.0.1+10",
+        "file": "zulu19.30.11-ca-jdk19.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu19.30.11-ca-jdk19.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1ef231d4a27d31d5b8d8fa7f98eedb779c79d55b142ea7e7ac2c48287e7b1802",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "19.0.2+7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 19.0.2+7 版本"
+    },
+    "20.0.0+36": {
+      "asset": {
+        "name": "20.0.0+36",
+        "semver": "20.0.0+36",
+        "file": "zulu20.28.85-ca-jdk20.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu20.28.85-ca-jdk20.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ac5f6a7d84dbbb0bb4d376feb331cc4c49a9920562f2a5e85b7a6b4863b10e1e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "20.0.1+9": {
+      "asset": {
+        "name": "20.0.1+9",
+        "semver": "20.0.1+9",
+        "file": "zulu20.30.11-ca-jdk20.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu20.30.11-ca-jdk20.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "8a97ee11da578292f7c9e772f3edd3f083fa4f34f47a98e3abefb625ab2225ba",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "20.0.2+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 20.0.2+9 版本"
+    },
+    "21.0.10+7": {
+      "asset": {
+        "name": "21.0.10+7",
+        "semver": "21.0.10+7",
+        "file": "zulu21.48.17-ca-jdk21.0.10-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu21.48.17-ca-jdk21.0.10-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1bb5e1a3e22115b935dda4a847deff62918d1de8d6f602d51b4c5726dfe45b61",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.11+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 21.0.11+10 版本"
+    },
+    "21.0.13+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 21.0.13+9 版本"
+    },
+    "22.0.0+36": {
+      "asset": {
+        "name": "22.0.0+36",
+        "semver": "22.0.0+36",
+        "file": "zulu22.28.91-ca-jdk22.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu22.28.91-ca-jdk22.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "411baf50cfe8298ab40c8c4cfa6f44ecafa8e05b631fded11b601a61a76f342a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "22.0.1+8": {
+      "asset": {
+        "name": "22.0.1+8",
+        "semver": "22.0.1+8",
+        "file": "zulu22.30.13-ca-jdk22.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu22.30.13-ca-jdk22.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "cf112b96b665eb34107590c83af83e56735caa677e2a96d1991419aa26b5d511",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "22.0.2+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 22.0.2+9 版本"
+    },
+    "23.0.0+37": {
+      "asset": {
+        "name": "23.0.0+37",
+        "semver": "23.0.0+37",
+        "file": "zulu23.28.85-ca-jdk23.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu23.28.85-ca-jdk23.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "5778a1f0da870188a3385c3e3ca13ceaa9c1132fb7ba51898708c84a0bb80891",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "23.0.1+11": {
+      "asset": {
+        "name": "23.0.1+11",
+        "semver": "23.0.1+11",
+        "file": "zulu23.30.13-ca-jdk23.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu23.30.13-ca-jdk23.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c27a8b2d4adc2fbefcbf193cef80842491ecd69725414d30e59e514769f358cc",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "23.0.2+7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 23.0.2+7 版本"
+    },
+    "24.0.0+36": {
+      "asset": {
+        "name": "24.0.0+36",
+        "semver": "24.0.0+36",
+        "file": "zulu24.28.83-ca-jdk24.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu24.28.83-ca-jdk24.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "35f9a76f68009a829681e7e5f34d565634cdc7169a4fe4e66f04b327cb9c71ff",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "24.0.1+9": {
+      "asset": {
+        "name": "24.0.1+9",
+        "semver": "24.0.1+9",
+        "file": "zulu24.30.11-ca-jdk24.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu24.30.11-ca-jdk24.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "5bc4ee65329d533dea2d28b3773097f0f1b506f8e55c04c14fe64a8032929f7f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "24.0.2+12": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 24.0.2+12 版本"
+    },
+    "25.0.2+10": {
+      "asset": {
+        "name": "25.0.2+10",
+        "semver": "25.0.2+10",
+        "file": "zulu25.32.21-ca-jdk25.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu25.32.21-ca-jdk25.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "801804c63e0f8334c144471ad5d980592105e459b943430507199dbe88beb679",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.3+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 25.0.3+9 版本"
+    },
+    "25.0.5+8": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 25.0.5+8 版本"
+    },
+    "26.0.0+35": {
+      "asset": {
+        "name": "26.0.0+35",
+        "semver": "26.0.0+35",
+        "file": "zulu26.28.59-ca-jdk26.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu26.28.59-ca-jdk26.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c112d51af20e00090aff3af2b11cb39e94362922c40c90623098064a5d1cd8ed",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "26.0.1+8": {
+      "asset": {
+        "name": "26.0.1+8",
+        "semver": "26.0.1+8",
+        "file": "zulu26.30.11-ca-jdk26.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu26.30.11-ca-jdk26.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "8f76f408b0e228974b0c9578a92759189bb5dcfa7f7a521582777e404a3244a0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "26.0.2+10": {
+      "asset": {
+        "name": "26.0.2+10",
+        "semver": "26.0.2+10",
+        "file": "zulu26.32.13-ca-jdk26.0.2-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu26.32.13-ca-jdk26.0.2-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "00ca9afe6ae2038e05d0ee5ad77dd5795e0930c8ddbc97fc4843400e831798fc",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "26.0.2.1+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 26.0.2.1+1 版本"
+    },
+    "27.0.0+35": {
+      "asset": {
+        "name": "27.0.0+35",
+        "semver": "27.0.0+35",
+        "file": "zulu27.28.101-ca-jdk27.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu27.28.101-ca-jdk27.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "99395b64049c2754005746c4f4b66fdb80c98c3cabaa14d4b25a7f8815c997b8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "27.0.1+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 27.0.1+9 版本"
+    },
+    "27.0.1.0.3+1": {
+      "asset": {
+        "name": "27.0.1.0.3+1",
+        "semver": "27.0.1.0.3+1",
+        "file": "zulu27.30.109-ca-jdk27.0.1.0.3-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu27.30.109-ca-jdk27.0.1.0.3-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "70e0aff2bfc1a9468ef464f97c96b295188c15f5a6f7fec3429a4b924b8b338d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "27.0.1.1+4": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 27.0.1.1+4 版本"
+    },
+    "6.0.103+103": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.103+103 版本"
+    },
+    "6.0.107+107": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.107+107 版本"
+    },
+    "6.0.113+113": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.113+113 版本"
+    },
+    "6.0.119+119": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.119+119 版本"
+    },
+    "6.0.47+47": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.47+47 版本"
+    },
+    "6.0.49": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.49 版本"
+    },
+    "6.0.53": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.53 版本"
+    },
+    "6.0.56+56": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.56+56 版本"
+    },
+    "6.0.59+59": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.59+59 版本"
+    },
+    "6.0.63+63": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.63+63 版本"
+    },
+    "6.0.69+69": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.69+69 版本"
+    },
+    "6.0.73+73": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.73+73 版本"
+    },
+    "6.0.77+77": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.77+77 版本"
+    },
+    "6.0.79+79": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.79+79 版本"
+    },
+    "6.0.83+83": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.83+83 版本"
+    },
+    "6.0.87+87": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.87+87 版本"
+    },
+    "6.0.89+89": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.89+89 版本"
+    },
+    "6.0.93+93": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.93+93 版本"
+    },
+    "6.0.97+97": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.97+97 版本"
+    },
+    "6.0.99+99": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 6.0.99+99 版本"
+    },
+    "7.0.101+14": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.101+14 版本"
+    },
+    "7.0.111+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.111+13 版本"
+    },
+    "7.0.121+16": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.121+16 版本"
+    },
+    "7.0.131+16": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.131+16 版本"
+    },
+    "7.0.141+11": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.141+11 版本"
+    },
+    "7.0.154+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.154+1 版本"
+    },
+    "7.0.161+14": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.161+14 版本"
+    },
+    "7.0.171+12": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.171+12 版本"
+    },
+    "7.0.181+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.181+1 版本"
+    },
+    "7.0.191+8": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.191+8 版本"
+    },
+    "7.0.201+2": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.201+2 版本"
+    },
+    "7.0.211+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.211+10 版本"
+    },
+    "7.0.222+8": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.222+8 版本"
+    },
+    "7.0.232+6": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.232+6 版本"
+    },
+    "7.0.242+7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.242+7 版本"
+    },
+    "7.0.252+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.252+10 版本"
+    },
+    "7.0.262+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.262+10 版本"
+    },
+    "7.0.272+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.272+10 版本"
+    },
+    "7.0.282+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.282+10 版本"
+    },
+    "7.0.285+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.285+1 版本"
+    },
+    "7.0.292+7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.292+7 版本"
+    },
+    "7.0.302+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.302+1 版本"
+    },
+    "7.0.312+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.312+1 版本"
+    },
+    "7.0.322+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.322+1 版本"
+    },
+    "7.0.332+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.332+1 版本"
+    },
+    "7.0.342+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.342+1 版本"
+    },
+    "7.0.352+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.352+1 版本"
+    },
+    "7.0.45+31": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.45+31 版本"
+    },
+    "7.0.51": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.51 版本"
+    },
+    "7.0.55+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.55+13 版本"
+    },
+    "7.0.60+19": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.60+19 版本"
+    },
+    "7.0.65": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.65 版本"
+    },
+    "7.0.72+14": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.72+14 版本"
+    },
+    "7.0.76": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.76 版本"
+    },
+    "7.0.79+15": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.79+15 版本"
+    },
+    "7.0.80": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.80 版本"
+    },
+    "7.0.85": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.85 版本"
+    },
+    "7.0.95+15": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 7.0.95+15 版本"
+    },
+    "8.0.0+132": {
+      "asset": {
+        "name": "8.0.0+132",
+        "semver": "8.0.0+132",
+        "file": "zulu8.0.0.3-ca-jdk8.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.0.0.3-ca-jdk8.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ab5c9a3b0220eaff67e1a2b7d356d68ef5cdf6f4114fd31304004c2fea93dc4d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.101+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.101+13 版本"
+    },
+    "8.0.102+14": {
+      "asset": {
+        "name": "8.0.102+14",
+        "semver": "8.0.102+14",
+        "file": "zulu8.17.0.3-ca-jdk8.0.102-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.17.0.3-ca-jdk8.0.102-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "d6d6d9d07e06e2c608aa9fb73433f0a6e7aa8a0f32c518695c3837dd4ad3c816",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.11+12": {
+      "asset": {
+        "name": "8.0.11+12",
+        "semver": "8.0.11+12",
+        "file": "zulu8.2.0.1-ca-jdk8.0.11-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.2.0.1-ca-jdk8.0.11-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "122e509a06610f2dc36403a0fa5207dfcdfceb7bf15ed9a6c446cfb0fb621180",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.112+16": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.112+16 版本"
+    },
+    "8.0.121+15": {
+      "asset": {
+        "name": "8.0.121+15",
+        "semver": "8.0.121+15",
+        "file": "zulu8.20.0.5-ca-jdk8.0.121-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.20.0.5-ca-jdk8.0.121-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "35414df28f17704546b9559b5e62b4d00cdc8fdfd349116be4f987abaeaaff68",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.131+11": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.131+11 版本"
+    },
+    "8.0.144+1": {
+      "asset": {
+        "name": "8.0.144+1",
+        "semver": "8.0.144+1",
+        "file": "zulu8.23.0.3-ca-jdk8.0.144-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.23.0.3-ca-jdk8.0.144-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "f1d9d3341ef7c8c9baff3597953e99a6a7c64f8608ee62c03fdd7574b7655c02",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.152+16": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.152+16 版本"
+    },
+    "8.0.162+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.162+1 版本"
+    },
+    "8.0.163+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.163+1 版本"
+    },
+    "8.0.172+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.172+1 版本"
+    },
+    "8.0.181+2": {
+      "asset": {
+        "name": "8.0.181+2",
+        "semver": "8.0.181+2",
+        "file": "zulu8.31.0.1-ca-jdk8.0.181-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.31.0.1-ca-jdk8.0.181-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "0ba0aed0fd8f2af55d76319d14ae1e13bc8e2c968e5141d17952df0b05849b02",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.192+1": {
+      "asset": {
+        "name": "8.0.192+1",
+        "semver": "8.0.192+1",
+        "file": "zulu8.33.0.1-ca-jdk8.0.192-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.33.0.1-ca-jdk8.0.192-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "047330e7d9a4442583efecc786503b2624903d7a10da5ab6e94beca6cc2ef622",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.20+26": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.20+26 版本"
+    },
+    "8.0.201+10": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.201+10 版本"
+    },
+    "8.0.202+5": {
+      "asset": {
+        "name": "8.0.202+5",
+        "semver": "8.0.202+5",
+        "file": "zulu8.36.0.1-ca-jdk8.0.202-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.36.0.1-ca-jdk8.0.202-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1326f6654e343d19669c1494e60141c8f94ccd99ebec4bb17e5261511eb17e7a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.212+4": {
+      "asset": {
+        "name": "8.0.212+4",
+        "semver": "8.0.212+4",
+        "file": "zulu8.38.0.13-ca-jdk8.0.212-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.38.0.13-ca-jdk8.0.212-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "f5367fc29485252e91d3d1d28b069277b7133dfa2e104fc181af4373267d3a82",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.222+10": {
+      "asset": {
+        "name": "8.0.222+10",
+        "semver": "8.0.222+10",
+        "file": "zulu8.40.0.25-ca-jdk8.0.222-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.40.0.25-ca-jdk8.0.222-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "3c162d73f76c57a19552ee634138710c9855b5762f4529455355831455d068e3",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.232+18": {
+      "asset": {
+        "name": "8.0.232+18",
+        "semver": "8.0.232+18",
+        "file": "zulu8.42.0.23-ca-jdk8.0.232-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.42.0.23-ca-jdk8.0.232-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "b30fdb828f0990bf9245447205e9f2ac0ebca6ca6feffb353414c74e6f14207f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.242+20": {
+      "asset": {
+        "name": "8.0.242+20",
+        "semver": "8.0.242+20",
+        "file": "zulu8.44.0.11-ca-jdk8.0.242-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.44.0.11-ca-jdk8.0.242-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "5a03afae3bedda54d1e89f776721fd4cfef70c01b0a8adaff28e28af7a8de514",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.25+17": {
+      "asset": {
+        "name": "8.0.25+17",
+        "semver": "8.0.25+17",
+        "file": "zulu8.4.0.1-ca-jdk8.0.25-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.4.0.1-ca-jdk8.0.25-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "30a6216d6633013545f953c42a9be8e2726de5bc97b6194e9eee87e25815bd6e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.252+14": {
+      "asset": {
+        "name": "8.0.252+14",
+        "semver": "8.0.252+14",
+        "file": "zulu8.46.0.19-ca-jdk8.0.252-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.46.0.19-ca-jdk8.0.252-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "993ef31276d18446ef8b0c249b40aa2dfcea221a5725d9466cbea1ba22686f6b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.262+17": {
+      "asset": {
+        "name": "8.0.262+17",
+        "semver": "8.0.262+17",
+        "file": "zulu8.48.0.47-ca-jdk8.0.262-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.48.0.47-ca-jdk8.0.262-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "68e67cc2236e15da22cf9df99cecc8f3482c25589f507e6770effd387feaf3be",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.262+18": {
+      "asset": {
+        "name": "8.0.262+18",
+        "semver": "8.0.262+18",
+        "file": "zulu8.48.0.49-ca-jdk8.0.262-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.48.0.49-ca-jdk8.0.262-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "070dbb173ecec95e3072816b5fd073fd4a5190117d751583863ca838734c1766",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.262+19": {
+      "asset": {
+        "name": "8.0.262+19",
+        "semver": "8.0.262+19",
+        "file": "zulu8.48.0.51-ca-jdk8.0.262-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.48.0.51-ca-jdk8.0.262-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "d5b31aade9d7a00251307cd7905a7f4fae797514f7602f4c4c6104d9f2b37bea",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.265+11": {
+      "asset": {
+        "name": "8.0.265+11",
+        "semver": "8.0.265+11",
+        "file": "zulu8.48.0.53-ca-jdk8.0.265-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.48.0.53-ca-jdk8.0.265-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ba8036b8080549f1e575d9f3f68708e6612404b4a55d474918cef7a14778595a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.272+17": {
+      "asset": {
+        "name": "8.0.272+17",
+        "semver": "8.0.272+17",
+        "file": "zulu8.50.0.21-ca-jdk8.0.272-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.50.0.21-ca-jdk8.0.272-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "552e0e895b741c421a99611a0774c739ae19982b6cd4d7411fef02031d706b90",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.275+1": {
+      "asset": {
+        "name": "8.0.275+1",
+        "semver": "8.0.275+1",
+        "file": "zulu8.50.0.51-ca-jdk8.0.275-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.50.0.51-ca-jdk8.0.275-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "49759b2bd2ab28231a21ff3a3bb45824ddef55d89b5b1a05a62e26a365da0774",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.282+8": {
+      "asset": {
+        "name": "8.0.282+8",
+        "semver": "8.0.282+8",
+        "file": "zulu8.52.0.23-ca-jdk8.0.282-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.52.0.23-ca-jdk8.0.282-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "af76e1a483ec7a119716e4b9c2f4c050ce413b5b15afe66563f25048a1b00220",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.292+10": {
+      "asset": {
+        "name": "8.0.292+10",
+        "semver": "8.0.292+10",
+        "file": "zulu8.54.0.21-ca-jdk8.0.292-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.54.0.21-ca-jdk8.0.292-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "35fc03994a65f62afa9510ff0044f52228208fddc7bbfa0cfd8e332b6e52c384",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.302+8": {
+      "asset": {
+        "name": "8.0.302+8",
+        "semver": "8.0.302+8",
+        "file": "zulu8.56.0.21-ca-jdk8.0.302-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.56.0.21-ca-jdk8.0.302-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "1581efae7fd465aed7ad1e3f776df1b588ebb6fdd7fbc7d2281af448118654eb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.31+13": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.31+13 版本"
+    },
+    "8.0.312+7": {
+      "asset": {
+        "name": "8.0.312+7",
+        "semver": "8.0.312+7",
+        "file": "zulu8.58.0.13-ca-jdk8.0.312-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.58.0.13-ca-jdk8.0.312-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "96343df9e254db233d91a325abbeecf89a71f2cdd3f3d676dcab6f657f880e4e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.322+6": {
+      "asset": {
+        "name": "8.0.322+6",
+        "semver": "8.0.322+6",
+        "file": "zulu8.60.0.21-ca-jdk8.0.322-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.60.0.21-ca-jdk8.0.322-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c986e0ffe888089e75422d7c2972557ba06d9f9893f89df16da4b85d02f25219",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.332+9": {
+      "asset": {
+        "name": "8.0.332+9",
+        "semver": "8.0.332+9",
+        "file": "zulu8.62.0.19-ca-jdk8.0.332-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.62.0.19-ca-jdk8.0.332-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6b24680b7c241a239ab070e4f5aea0fc94b3c6e17303c0fc40dcd8524815bfc2",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.342+7": {
+      "asset": {
+        "name": "8.0.342+7",
+        "semver": "8.0.342+7",
+        "file": "zulu8.64.0.15-ca-jdk8.0.342-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.64.0.15-ca-jdk8.0.342-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "20df9d4db73240fa7988ce175842aac2cce7eb334ee6b65309f835d254c8c5a3",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.345+1": {
+      "asset": {
+        "name": "8.0.345+1",
+        "semver": "8.0.345+1",
+        "file": "zulu8.64.0.19-ca-jdk8.0.345-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.64.0.19-ca-jdk8.0.345-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "0015214d5793f5ef8b86988df55ee38d67ded65f6d10e73a2610b78b0e9f9a23",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.352+8": {
+      "asset": {
+        "name": "8.0.352+8",
+        "semver": "8.0.352+8",
+        "file": "zulu8.66.0.15-ca-jdk8.0.352-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.66.0.15-ca-jdk8.0.352-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "8315bc27b5b258ba78b88ce9f2ef0c45149e784a304164c21c8c653a7053bd58",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.362+8": {
+      "asset": {
+        "name": "8.0.362+8",
+        "semver": "8.0.362+8",
+        "file": "zulu8.68.0.19-ca-jdk8.0.362-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.68.0.19-ca-jdk8.0.362-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "19f6c45571fa6df26511a966bb1ae18c959c942b84eb1e63b36ccca70090d288",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.362+9": {
+      "asset": {
+        "name": "8.0.362+9",
+        "semver": "8.0.362+9",
+        "file": "zulu8.68.0.21-ca-jdk8.0.362-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.68.0.21-ca-jdk8.0.362-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "961d7727befd8cf3e8176832431b1bf9c08f01d247fc136bfa5eac17e171943f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.372+7": {
+      "asset": {
+        "name": "8.0.372+7",
+        "semver": "8.0.372+7",
+        "file": "zulu8.70.0.23-ca-jdk8.0.372-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.70.0.23-ca-jdk8.0.372-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "d783b5fe4ef5d798f5b54bbffcb056fa183768d8a4f7e8b138a690b5a875ed3e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.382+5": {
+      "asset": {
+        "name": "8.0.382+5",
+        "semver": "8.0.382+5",
+        "file": "zulu8.72.0.17-ca-jdk8.0.382-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.72.0.17-ca-jdk8.0.382-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "a0831e1e658554cce310b12566a7afacddce3d4d8708a2d97181d8151106f088",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.392+8": {
+      "asset": {
+        "name": "8.0.392+8",
+        "semver": "8.0.392+8",
+        "file": "zulu8.74.0.17-ca-jdk8.0.392-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.74.0.17-ca-jdk8.0.392-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "3ba91c758ca93c527983ed3f409ee504c6fc33e0a697672db9c959abba10e38d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.40": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.40 版本"
+    },
+    "8.0.402+6": {
+      "asset": {
+        "name": "8.0.402+6",
+        "semver": "8.0.402+6",
+        "file": "zulu8.76.0.17-ca-jdk8.0.402-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.76.0.17-ca-jdk8.0.402-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ab1ace4201d766db7467e6af88c691806758790851d19c5e23dd9d04177373af",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.412+8": {
+      "asset": {
+        "name": "8.0.412+8",
+        "semver": "8.0.412+8",
+        "file": "zulu8.78.0.19-ca-jdk8.0.412-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.78.0.19-ca-jdk8.0.412-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ca5499c301d5b42604d8535b8c40a7f928a796247b8c66a600333dd799798ff7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.422+5": {
+      "asset": {
+        "name": "8.0.422+5",
+        "semver": "8.0.422+5",
+        "file": "zulu8.80.0.17-ca-jdk8.0.422-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.80.0.17-ca-jdk8.0.422-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "f8976ecb98f64378b1aeea20d8014531ce956b50276d5c297438743f0065d7e8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.432+6": {
+      "asset": {
+        "name": "8.0.432+6",
+        "semver": "8.0.432+6",
+        "file": "zulu8.82.0.21-ca-jdk8.0.432-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.82.0.21-ca-jdk8.0.432-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "d29f4b69d52405b808ffebdfa15dc4d511fbdd1f37d284846ce40820277b974c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.442+6": {
+      "asset": {
+        "name": "8.0.442+6",
+        "semver": "8.0.442+6",
+        "file": "zulu8.84.0.15-ca-jdk8.0.442-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.84.0.15-ca-jdk8.0.442-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "551c0df372a4b01754e214c52d2bdc2e22e1582274a3ea0e4a27d77db6a9cbea",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.45+14": {
+      "asset": {
+        "name": "8.0.45+14",
+        "semver": "8.0.45+14",
+        "file": "zulu8.7.0.5-ca-jdk8.0.45-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.7.0.5-ca-jdk8.0.45-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "261ff5574be4e118c982ca4b88c58eb105f6936fabb78320032b9e06bf574022",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.452+9": {
+      "asset": {
+        "name": "8.0.452+9",
+        "semver": "8.0.452+9",
+        "file": "zulu8.86.0.25-ca-jdk8.0.452-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.86.0.25-ca-jdk8.0.452-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "c775a280c493f1e03eb91f29acaa4bc128f73919fe8ef3a03d0d23f1ce367a7c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.462+8": {
+      "asset": {
+        "name": "8.0.462+8",
+        "semver": "8.0.462+8",
+        "file": "zulu8.88.0.19-ca-jdk8.0.462-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.88.0.19-ca-jdk8.0.462-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "4811dd4bb476f7484d132cb6393ca58344c45d43b9547f4251b15c5b8d1fd580",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.472+8": {
+      "asset": {
+        "name": "8.0.472+8",
+        "semver": "8.0.472+8",
+        "file": "zulu8.90.0.19-ca-jdk8.0.472-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.90.0.19-ca-jdk8.0.472-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ff90484103d3fdb9808f737af027586c8dbfa1aa8a310ce99b0b5e0517567aee",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.482+8": {
+      "asset": {
+        "name": "8.0.482+8",
+        "semver": "8.0.482+8",
+        "file": "zulu8.92.0.21-ca-jdk8.0.482-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.92.0.21-ca-jdk8.0.482-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "deeeab2b8d64a04b81e26e39705549f43ed095b98f6b8dd49769a689fc391bec",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.492+9": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.492+9 版本"
+    },
+    "8.0.5+13": {
+      "asset": {
+        "name": "8.0.5+13",
+        "semver": "8.0.5+13",
+        "file": "zulu8.1.0.6-ca-jdk8.0.5-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.1.0.6-ca-jdk8.0.5-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "6667339be7ff7f665c864e8dfd852d23eda9c7409027e91324f2d657a9d85a85",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.502+7": {
+      "asset": {
+        "name": "8.0.502+7",
+        "semver": "8.0.502+7",
+        "file": "zulu8.96.0.19-ca-jdk8.0.502-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.96.0.19-ca-jdk8.0.502-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "0d64e817ba56962d447339040f9e7bd1119f98b813d0a968e3485aab0c530a47",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.504+1": {
+      "asset": {
+        "name": "8.0.504+1",
+        "semver": "8.0.504+1",
+        "file": "zulu8.96.0.205-ca-jdk8.0.504-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.96.0.205-ca-jdk8.0.504-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "510d00a6814ee576205cdfec7efd0c9f93b066b34bf3f841b8854594dc97476b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.51+16": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.51+16 版本"
+    },
+    "8.0.512+8": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.512+8 版本"
+    },
+    "8.0.512+9": {
+      "asset": {
+        "name": "8.0.512+9",
+        "semver": "8.0.512+9",
+        "file": "zulu8.98.0.111-ca-jdk8.0.512-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.111-ca-jdk8.0.512-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "68549cc971a00e4407de1cef569c0851c8dee00c71eab461fe9ca62684bb161b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.514+1": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.514+1 版本"
+    },
+    "8.0.60": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.60 版本"
+    },
+    "8.0.65+17": {
+      "asset": {
+        "name": "8.0.65+17",
+        "semver": "8.0.65+17",
+        "file": "zulu8.10.0.1-ca-jdk8.0.65-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.10.0.1-ca-jdk8.0.65-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "ba292d5a5039477897fe088c144ee1f53e81a2ea0d1311e01bc15a89319235d2",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.66+17": {
+      "asset": {
+        "name": "8.0.66+17",
+        "semver": "8.0.66+17",
+        "file": "zulu8.11.0.1-ca-jdk8.0.66-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu8.11.0.1-ca-jdk8.0.66-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "597b96fa5a55d9433bce36f9eb77ef72ca452ecfd09469704598397888142cc0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "8.0.71+15": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.71+15 版本"
+    },
+    "8.0.72+15": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.72+15 版本"
+    },
+    "8.0.91+14": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.91+14 版本"
+    },
+    "8.0.92+15": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 8.0.92+15 版本"
+    },
+    "9.0.0": {
+      "asset": {
+        "name": "9.0.0",
+        "semver": "9.0.0",
+        "file": "zulu9.0.0.15-ca-jdk9.0.0-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu9.0.0.15-ca-jdk9.0.0-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "7cb3a37e3c93b56bb40b9d165f0490b47019feae898eb6896c3705002369a813",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "9.0.1": {
+      "asset": {
+        "name": "9.0.1",
+        "semver": "9.0.1",
+        "file": "zulu9.0.1.3-ca-jdk9.0.1-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu9.0.1.3-ca-jdk9.0.1-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "04753151b333c4019cda84d5ac2c9d9e452b7d0acb5728246e7d630cd7e4b45e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "9.0.4": {
+      "asset": {
+        "name": "9.0.4",
+        "semver": "9.0.4",
+        "file": "zulu9.0.4.1-ca-jdk9.0.4-win_x64.zip",
+        "url": "https://cdn.azul.com/zulu/bin/zulu9.0.4.1-ca-jdk9.0.4-win_x64.zip",
+        "mirror_url": "",
+        "checksum": "b6f8fe6d8bc3c395f8074aff28a8501b7e86a5a9d2cc2f47d5f35ad352db553c",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "9.0.7": {
+      "asset": null,
+      "err": "Zulu 没有 windows/x64 的 9.0.7 版本"
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T11:54:32+08:00"
+}

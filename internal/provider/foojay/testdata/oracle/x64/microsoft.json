@@ -1,0 +1,1078 @@
+{
+  "arch": "x64",
+  "distro": "microsoft",
+  "captured_at": "2026-12-05T10:07:42+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1-1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1-1",
+        "semver": "11.0.33.1-1",
+        "file": "microsoft-jdk-11.0.33.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/a809f95d-c8f3-491d-950b-cf017329dddf/ba67c671843299f841d03bd7e8d52b25/microsoft-jdk-11.0.33.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "6311c3ddaddb458c72b2bdfdb4c1e8f457b0f5b9d21d0121c34551bb740f4a11",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1-1",
+          "semver": "11.0.33.1-1",
+          "file": "microsoft-jdk-11.0.33.1-windows-x64.zip",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/a809f95d-c8f3-491d-950b-cf017329dddf/ba67c671843299f841d03bd7e8d52b25/microsoft-jdk-11.0.33.1-windows-x64.zip",
+          "mirror_url": "",
+          "checksum": "6311c3ddaddb458c72b2bdfdb4c1e8f457b0f5b9d21d0121c34551bb740f4a11",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1-1",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1-1",
+        "semver": "17.0.21.1-1",
+        "file": "microsoft-jdk-17.0.21.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/0c51dbc9-60e3-4f86-8bb5-c028c9b7fc63/b628e110a3ef603aa695752b657879ae/microsoft-jdk-17.0.21.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "364901796b376c427b4a0ff1caebc7ed37c0b055d6a1846b2e2258fc3b166683",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1-1",
+          "semver": "17.0.21.1-1",
+          "file": "microsoft-jdk-17.0.21.1-windows-x64.zip",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/0c51dbc9-60e3-4f86-8bb5-c028c9b7fc63/b628e110a3ef603aa695752b657879ae/microsoft-jdk-17.0.21.1-windows-x64.zip",
+          "mirror_url": "",
+          "checksum": "364901796b376c427b4a0ff1caebc7ed37c0b055d6a1846b2e2258fc3b166683",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1-1",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1-1",
+        "semver": "21.0.13.1-1",
+        "file": "microsoft-jdk-21.0.13.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8655481c-e073-4a0f-9299-24a100f77097/b06c72832c1cb5c16bd85a1fba2c309d/microsoft-jdk-21.0.13.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "206e1fff36e6651cf3317901f185b66e755b4a4cbac916260b3595444deb5452",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1-1",
+          "semver": "21.0.13.1-1",
+          "file": "microsoft-jdk-21.0.13.1-windows-x64.zip",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/8655481c-e073-4a0f-9299-24a100f77097/b06c72832c1cb5c16bd85a1fba2c309d/microsoft-jdk-21.0.13.1-windows-x64.zip",
+          "mirror_url": "",
+          "checksum": "206e1fff36e6651cf3317901f185b66e755b4a4cbac916260b3595444deb5452",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1-1",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1-1",
+        "semver": "25.0.5.1-1",
+        "file": "microsoft-jdk-25.0.5.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/b06e42d9-c16f-439b-b399-bd37144ef051/cea72822a5cf5535da447377d52f9da7/microsoft-jdk-25.0.5.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "0c5f4cbd780990d48727d7b65a7be042936548938b286587748f1c71415cf8ee",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1-1",
+          "semver": "25.0.5.1-1",
+          "file": "microsoft-jdk-25.0.5.1-windows-x64.zip",
+          "url": "https://download.visualstudio.microsoft.com/download/pr/b06e42d9-c16f-439b-b399-bd37144ef051/cea72822a5cf5535da447377d52f9da7/microsoft-jdk-25.0.5.1-windows-x64.zip",
+          "mirror_url": "",
+          "checksum": "0c5f4cbd780990d48727d7b65a7be042936548938b286587748f1c71415cf8ee",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "11.0.11.9.1": {
+      "asset": {
+        "name": "11.0.11.9.1",
+        "semver": "11.0.11.9.1",
+        "file": "microsoft-jdk-11.0.11.9.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/a80cea37-dc44-4757-8eb7-d9f2607c4c2d/0719b0607e28666d00611318799ec059/microsoft-jdk-11.0.11.9.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "84a582be2dc3b847e07dc3b10197f74774d71537bd1ddc6b9451e487de1f5cb7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.12.7.1": {
+      "asset": {
+        "name": "11.0.12.7.1",
+        "semver": "11.0.12.7.1",
+        "file": "microsoft-jdk-11.0.12.7.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/0df4ef07-5a9a-4fc2-8ae6-0b6731685d25/9729ec7ed06f59d18abfac85fe81fbb3/microsoft-jdk-11.0.12.7.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "c520c316353c6b0f8a4f8be3763664e44473b57f1e078922d5d2a8d3a8e84041",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.13.8.1": {
+      "asset": {
+        "name": "11.0.13.8.1",
+        "semver": "11.0.13.8.1",
+        "file": "microsoft-jdk-11.0.13.8.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/6c20711c-b0c5-4f3c-a334-9d24a6923926/3abf4bc1d5692db9f4ec8cce8d99ef00/microsoft-jdk-11.0.13.8.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "bec37c34e388a43fd8f86244cb0a631d4c1345dc187a839e1616b9e851a6f127",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.14.1_1-31205": {
+      "asset": {
+        "name": "11.0.14.1_1-31205",
+        "semver": "11.0.14.1_1-31205",
+        "file": "microsoft-jdk-11.0.14.1_1-31205-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/33de7e3a-8bca-4ddd-ab57-74f68064f3f1/146b7f9f3ca29fc9850acd963206cee0/microsoft-jdk-11.0.14.1_1-31205-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "c6f181102e0931703c1763d74c473b973f3aac6c8753cb69e1e0cadecdbac5b5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.14.9.1": {
+      "asset": {
+        "name": "11.0.14.9.1",
+        "semver": "11.0.14.9.1",
+        "file": "microsoft-jdk-11.0.14.9.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/70109184-0b6e-430d-8e8e-35e8e65fe8af/b732e641263f712fee4acd5d4f3423ee/microsoft-jdk-11.0.14.9.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "41f59d4820255c01bedf495ccbba04918f1de895b028b460f9232b539d7fbe75",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.15": {
+      "asset": {
+        "name": "11.0.15",
+        "semver": "11.0.15",
+        "file": "microsoft-jdk-11.0.15-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8309c7e7-a5f7-4f39-9684-7a1dd4994dc6/2681211073d4697580fbafaa04c0c353/microsoft-jdk-11.0.15-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3a646a24977249272abccbea2e540495fd1f37b54940b0dc49c7734bf1e3b6b8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.16": {
+      "asset": {
+        "name": "11.0.16",
+        "semver": "11.0.16",
+        "file": "microsoft-jdk-11.0.16-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ade9bff6-e869-4693-8649-4e6bbe3e625e/2b8412a25b8ce8a7f6c812c20b028068/microsoft-jdk-11.0.16-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "511920c6ae93f3d197722c1c3b2a72ba2c0e2342fc5f9645773900aa6b0d591d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.16.1": {
+      "asset": {
+        "name": "11.0.16.1",
+        "semver": "11.0.16.1",
+        "file": "microsoft-jdk-11.0.16.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/0fae5223-ab16-4897-893c-eb4b82fc0aa3/e1f3b78bf61187aa03fa55d56cdf2829/microsoft-jdk-11.0.16.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "5a35e6fe72af7dca716850f18e833d80e3127ec9c78e41aa3296f0ebcc160afa",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.17": {
+      "asset": {
+        "name": "11.0.17",
+        "semver": "11.0.17",
+        "file": "microsoft-jdk-11.0.17-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/1ab6798e-ea37-4527-a717-cd07be936bfe/6f3af5f47e8aa315d3fbf9f342dec441/microsoft-jdk-11.0.17-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "1c7518e6de8e345071742e694f7a69b7e91a1a9983653de71a169f194a7b32b8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.18": {
+      "asset": {
+        "name": "11.0.18",
+        "semver": "11.0.18",
+        "file": "microsoft-jdk-11.0.18-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/3f442e96-8ac3-4b83-bece-8c4bde995cff/dc66c60a907771b93c81dc4a8885ddda/microsoft-jdk-11.0.18-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "dc3526e9631457a88cd204da987f10048aaf5c033e501ed574326e8ca41eb791",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.19": {
+      "asset": {
+        "name": "11.0.19",
+        "semver": "11.0.19",
+        "file": "microsoft-jdk-11.0.19-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/2d6c8e2c-46e7-4629-a270-d34de3581c59/9cc7d2a17215e940fb493c77022bc787/microsoft-jdk-11.0.19-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "99b4ce49f4d9d3d2efdc1d87d2b95ff1a966ec59f1b85a67ca299615ced977b4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.20": {
+      "asset": {
+        "name": "11.0.20",
+        "semver": "11.0.20",
+        "file": "microsoft-jdk-11.0.20-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/85023975-9b00-4e35-9e1a-9acba3544141/61b61399bb199c2f76590124fce5590d/microsoft-jdk-11.0.20-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3fb39de21c2960a91b4523eed051d5a8e8cf0d7f6d04cef7e4567c1acfac52a5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.20.1": {
+      "asset": {
+        "name": "11.0.20.1",
+        "semver": "11.0.20.1",
+        "file": "microsoft-jdk-11.0.20.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/9abd8681-5aac-4552-9864-b0601f3e7c4b/10004f3659a8c5ef205cd25551f871b2/microsoft-jdk-11.0.20.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "de3305eddc2c7a69baa781df1639f0f3d58b20ad7fc317f7a053242fe4bc45f5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.21": {
+      "asset": {
+        "name": "11.0.21",
+        "semver": "11.0.21",
+        "file": "microsoft-jdk-11.0.21-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/b84fb0a4-aeb3-459d-929f-32355124f965/976aef8c008b7c1b6fcad8aaabdf5a24/microsoft-jdk-11.0.21-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "ee5062c60581873e740278e483beff33cbb49112d5c1402e0b5f2c8b8ac6648e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.22": {
+      "asset": {
+        "name": "11.0.22",
+        "semver": "11.0.22",
+        "file": "microsoft-jdk-11.0.22-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/b7d3a390-a348-4cfd-bc67-18d61581da06/872ddda16162224e6411ebdc223b8e37/microsoft-jdk-11.0.22-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a770d2566e20fe3d97b63f462eb9fded57a7be44de4fd17304a7f8af5af28695",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.23": {
+      "asset": {
+        "name": "11.0.23",
+        "semver": "11.0.23",
+        "file": "microsoft-jdk-11.0.23-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/36e84f7f-e4ab-4788-b32b-64dc0a04b7c8/bfcec69d6a817cf926e94bfd567bcd11/microsoft-jdk-11.0.23-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "de4a24119198b6204ddb1cf3b88a37726f23322974e1cfa37bcaa999a8252c6b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.24": {
+      "asset": {
+        "name": "11.0.24",
+        "semver": "11.0.24",
+        "file": "microsoft-jdk-11.0.24-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/1ac1c478-1004-43e4-88db-0a9ef6d4848d/df4178fe0f13376808c9ceda88e5ada1/microsoft-jdk-11.0.24-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a0b8e07b9ee3664642a9d954951e3af9e003da56bb57f408560c111d6e9e478e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.25": {
+      "asset": {
+        "name": "11.0.25",
+        "semver": "11.0.25",
+        "file": "microsoft-jdk-11.0.25-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/71f38f1a-cb85-4e06-8f91-41b849392379/04c1be4a0e34f2d0e3fca8bf3351ed05/microsoft-jdk-11.0.25-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "52f6331b59f63e46cf86c5e06e34cb422eaa48f48a917c3c27c7adf4fa57e7d9",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.26": {
+      "asset": {
+        "name": "11.0.26",
+        "semver": "11.0.26",
+        "file": "microsoft-jdk-11.0.26-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/dbcd9dc8-c73b-438c-b0f8-4f28f321d80e/a949535213954004b3a6d45d89399e65/microsoft-jdk-11.0.26-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "e727fe174e025033d4ca2d51dcf2b0b484dd5db22ea635cd43e8801e15a5a794",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.27": {
+      "asset": {
+        "name": "11.0.27",
+        "semver": "11.0.27",
+        "file": "microsoft-jdk-11.0.27-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/4b1ce6c5-4b63-4e93-8244-30656475dd49/4504e0acc5d6c68b3336206ce7ea2951/microsoft-jdk-11.0.27-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "8c0eb879202867b1ea00b0010070b6c60fc5f780afc929de52627966e65a1a02",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.28": {
+      "asset": {
+        "name": "11.0.28",
+        "semver": "11.0.28",
+        "file": "microsoft-jdk-11.0.28-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/f1713612-5bc7-4ad0-bd0e-80e76017d18e/01a1de68c29482c5fed437f1711c92a9/microsoft-jdk-11.0.28-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "dd8522b9888504f1c7bee8289384ec194c72f5a631c74ee7c9cd5e17f10203b1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.29": {
+      "asset": {
+        "name": "11.0.29",
+        "semver": "11.0.29",
+        "file": "microsoft-jdk-11.0.29-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/c112074a-2379-4292-9ad3-fdaf24f6cf5e/2f1299df2e959750f8de484e3238ba44/microsoft-jdk-11.0.29-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "f08e75753d3b61fea575d74eb13aa93f58a1ee87043b6ba931489956d8ba2a0d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.30": {
+      "asset": {
+        "name": "11.0.30",
+        "semver": "11.0.30",
+        "file": "microsoft-jdk-11.0.30-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/d3ffc82a-d9cf-489f-a92f-a19fca164f5c/b51f4b7653846cff329e6bc643341cfe/microsoft-jdk-11.0.30-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "e569ae41ae35c097e9f75cc267fa1a5f97395e32ddd508b95bed208df6a5722f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.31": {
+      "asset": {
+        "name": "11.0.31",
+        "semver": "11.0.31",
+        "file": "microsoft-jdk-11.0.31-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/43e57b11-6d38-4944-9f59-11f4b389455b/d2e232a0b2fe288416e72eb3d52ee743/microsoft-jdk-11.0.31-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a63b83ba4c601e0e2907050e88e939c484c4ae520931f52eb356d0516f2ff4f5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.32": {
+      "asset": {
+        "name": "11.0.32",
+        "semver": "11.0.32",
+        "file": "microsoft-jdk-11.0.32-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8c64e580-ba73-47a7-a89b-f39f9788b8c7/e78a0f6acf3f598b08e345908ee618ff/microsoft-jdk-11.0.32-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "1c24ef1cabefcb0477b5b2b82b3a479dea26ee5c5bb07f9ba31e54c0cfd3e63d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.32.1": {
+      "asset": {
+        "name": "11.0.32.1",
+        "semver": "11.0.32.1",
+        "file": "microsoft-jdk-11.0.32.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ec014a7c-c89f-4678-8d0a-5006ec1bc394/49f3c011a0d1b0e32a1971a567391bb7/microsoft-jdk-11.0.32.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "bb6c64d8d1057752a698edc071220bc5332cd7f090f178f2d0e05333ecd23f20",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.33": {
+      "asset": {
+        "name": "11.0.33",
+        "semver": "11.0.33",
+        "file": "microsoft-jdk-11.0.33-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/493850b7-a66f-4547-aa37-5a116bdd391e/307e9686f534c6eb29d4afdc03971883/microsoft-jdk-11.0.33-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "632ffd60faedb4047eadecb02b2f281e99e4c35e1e7711e5dcdc4c73e2185995",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.33.1": {
+      "asset": {
+        "name": "11.0.33.1",
+        "semver": "11.0.33.1",
+        "file": "microsoft-jdk-11.0.33.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/0357ab16-6f52-453a-9dbd-b012a4d09e5c/d0f5f48651de7880c6bb2a982896704e/microsoft-jdk-11.0.33.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a1a1f6bebdd0cd4e15115e3c26b8f6769ac4b0d52056d6fb4a9df0b8499be1e5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "16.0.1.9.1": {
+      "asset": null,
+      "err": "Microsoft Build of OpenJDK 仅支持 LTS 版本 [11 17 21 25], 不支持大版本 16"
+    },
+    "16.0.2.7.1": {
+      "asset": null,
+      "err": "Microsoft Build of OpenJDK 仅支持 LTS 版本 [11 17 21 25], 不支持大版本 16"
+    },
+    "17.0.1.12.1": {
+      "asset": {
+        "name": "17.0.1.12.1",
+        "semver": "17.0.1.12.1",
+        "file": "microsoft-jdk-17.0.1.12.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8593866b-3e08-4ba6-9db6-de50162ae976/76ff532605f8da8be0a5668aafa62257/microsoft-jdk-17.0.1.12.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "68194c25be4b0de5c1cb4dc941ee3e6261346ddcc3fa1d9630c6faa2792fe714",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.10": {
+      "asset": {
+        "name": "17.0.10",
+        "semver": "17.0.10",
+        "file": "microsoft-jdk-17.0.10-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/e923d809-9553-4b01-87d4-b201c682b08d/c60353c18a0659148df842ecbf1710f1/microsoft-jdk-17.0.10-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "29b8290b7cecaf40de5048b424a44a224063294aebfa60bc42e82501e491c0b5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.11": {
+      "asset": {
+        "name": "17.0.11",
+        "semver": "17.0.11",
+        "file": "microsoft-jdk-17.0.11-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/d049fa44-4077-433e-be41-c5532bc38925/f45cac10da60a814accf1961d673906b/microsoft-jdk-17.0.11-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3cfaeab47586d1a9b31822f035bbf01d09d7fd07923d8d6646ac5079c56f8d6f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.12": {
+      "asset": {
+        "name": "17.0.12",
+        "semver": "17.0.12",
+        "file": "microsoft-jdk-17.0.12-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/58dca6c6-c3c9-4daa-8e17-b7d0df501afc/667a0e2c93e1aab8df0707a31c42d190/microsoft-jdk-17.0.12-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "9461104ea16be22b42c90740bbb8d1a42660ca4e4299694b098b63274c2027be",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.13": {
+      "asset": {
+        "name": "17.0.13",
+        "semver": "17.0.13",
+        "file": "microsoft-jdk-17.0.13-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/26480204-af7a-4cfe-b22e-d123159ca2c7/8e14867d6280442d69ab9adc7fdc23ef/microsoft-jdk-17.0.13-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a18debcf24c66bfb370467aa853696bba45be09f2b808e46931e91b2b5b072f0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.14": {
+      "asset": {
+        "name": "17.0.14",
+        "semver": "17.0.14",
+        "file": "microsoft-jdk-17.0.14-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/3f0cb080-ae0d-4fe6-b051-d7f558364e48/ac9ee2ebc1036b02d7915fa8601c7b05/microsoft-jdk-17.0.14-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3619082f4a667f52c97cce983364a517993f798ae248c411765becfd9705767f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.15": {
+      "asset": {
+        "name": "17.0.15",
+        "semver": "17.0.15",
+        "file": "microsoft-jdk-17.0.15-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/2402ca63-36ec-4864-9de9-f71cde78c7e1/f85cf2932eb7477857e1c3a2676700bb/microsoft-jdk-17.0.15-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "4731e8b69287b26ff0f87cbd47c4aa6dec7581664f57047bad00e47d99bb4abd",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.16": {
+      "asset": {
+        "name": "17.0.16",
+        "semver": "17.0.16",
+        "file": "microsoft-jdk-17.0.16-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/73ca8d57-4705-435a-8d56-ed9624332745/f2eee2dc972b278e355547d50e0e1d8d/microsoft-jdk-17.0.16-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "53f0c9ec64811a9ab968747076653e5500115db7230d244e4ec53577ca5ec8fc",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.17": {
+      "asset": {
+        "name": "17.0.17",
+        "semver": "17.0.17",
+        "file": "microsoft-jdk-17.0.17-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ceae9a7c-27a9-4db4-b028-e1b07418dceb/e6629dce353dc0f86133c25cd99e503f/microsoft-jdk-17.0.17-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "7bf59e0bab043c1869303aff89ce9c76982561ec9a0d74ae868ac65468822466",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.18": {
+      "asset": {
+        "name": "17.0.18",
+        "semver": "17.0.18",
+        "file": "microsoft-jdk-17.0.18-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/db8032ab-e94f-4817-9983-6af15c635374/5ec9f381b639825361840bfac8eb985b/microsoft-jdk-17.0.18-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "757815b4a0af282188d3141b9d84b91e68f8a10d9a599301ea1380590703070a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.19": {
+      "asset": {
+        "name": "17.0.19",
+        "semver": "17.0.19",
+        "file": "microsoft-jdk-17.0.19-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8fdc33a5-2cf8-4e3a-82a8-abe718da0aea/f09364512aaaabfd27bcd1014f3f66a6/microsoft-jdk-17.0.19-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "394d1d8253d58b462300f15f9c81369478cf8813f82dca914c3b5dfdef080f9f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.2.8.1": {
+      "asset": {
+        "name": "17.0.2.8.1",
+        "semver": "17.0.2.8.1",
+        "file": "microsoft-jdk-17.0.2.8.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/9b41bfa3-0cc3-4830-aef4-5b861199d54d/e9566d5c8d2fb9028a3e36ae8ddbb0d0/microsoft-jdk-17.0.2.8.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "6d8c754e39cc4016f6c18491a67a4d64563f82f89179f2c75e9b47e536ca217d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.20": {
+      "asset": {
+        "name": "17.0.20",
+        "semver": "17.0.20",
+        "file": "microsoft-jdk-17.0.20-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/0f58ae64-1e29-47f5-b1ce-ef382709d781/66a348e218e226c0370b071d25bd7879/microsoft-jdk-17.0.20-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "e46fd292317c6bb0a8fe9dc63115021329f3a63caeba791c185f89f3666a68e5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.20.1": {
+      "asset": {
+        "name": "17.0.20.1",
+        "semver": "17.0.20.1",
+        "file": "microsoft-jdk-17.0.20.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/a9672056-0a4d-425d-8488-f481ee56319c/ac8d1216f7d03a27c018bc960f947721/microsoft-jdk-17.0.20.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3d9006956fc8af5601cd24ffc4f468bef48279c7ebd8171b9bdf90d0aabfbf1f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.21.0.2": {
+      "asset": {
+        "name": "17.0.21.0.2",
+        "semver": "17.0.21.0.2",
+        "file": "microsoft-jdk-17.0.21.0.2-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/1f2b3c02-2145-4a46-a595-f6d249a7c3fe/e00c46bbf94ca5c5e1da9f363f4d5edc/microsoft-jdk-17.0.21.0.2-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "49154292866386b2f4f09a3ecf3be07ab80a419149c84ec1d4419b9eec9e4b64",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.21.1": {
+      "asset": {
+        "name": "17.0.21.1",
+        "semver": "17.0.21.1",
+        "file": "microsoft-jdk-17.0.21.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/3f577d5e-7346-4d32-bbf1-c745b117773b/f8fcd04719b27c325190e99ea4049633/microsoft-jdk-17.0.21.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a07e270f86aec056d9c2acf981eb64a38e30814dacfadbc5f80f31c55d5a4427",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.3": {
+      "asset": {
+        "name": "17.0.3",
+        "semver": "17.0.3",
+        "file": "microsoft-jdk-17.0.3-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/2b0e8f85-f37f-4467-9076-770dacd8b0cb/c8d8a2cbf8e1bbf181998cf251b3559a/microsoft-jdk-17.0.3-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "af944bdb63be85d6f505dbcb4e6fa07066efadc9be94c43497e440c230dc7349",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.4": {
+      "asset": {
+        "name": "17.0.4",
+        "semver": "17.0.4",
+        "file": "microsoft-jdk-17.0.4-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/03aba0eb-7c50-48d3-9d0b-724e0880f776/cead94bbe2d7742d279679ff62222e78/microsoft-jdk-17.0.4-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "be25ab2863f46e48f40a81d5471f63c558991eefd154a0a24c34818aaeade6c0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.4.1": {
+      "asset": {
+        "name": "17.0.4.1",
+        "semver": "17.0.4.1",
+        "file": "microsoft-jdk-17.0.4.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/2b5319cd-948a-4079-8b97-eede6f970d68/75744681d92827e033f364b4902329bc/microsoft-jdk-17.0.4.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "b9e08501875e61c2c9a1f0375fa61327b476d4bcc3c1f4389531d2c9cbe23011",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.5": {
+      "asset": {
+        "name": "17.0.5",
+        "semver": "17.0.5",
+        "file": "microsoft-jdk-17.0.5-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/4a065dc3-c165-47af-8a1e-a1c30bf17528/6690de16418fa450712ccc8725882f4c/microsoft-jdk-17.0.5-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "1e0fbe327673c5c60b46339898a13b1d990a3ef3561d6625a3dd7e55dbbad912",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.6": {
+      "asset": {
+        "name": "17.0.6",
+        "semver": "17.0.6",
+        "file": "microsoft-jdk-17.0.6-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/efb8e849-5c74-41e4-9481-c1be6e77f5b4/abd20dbecda1041935c79340c2a44d5d/microsoft-jdk-17.0.6-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "15e8f5dbb57288d316993e793f8965d624ff5e58dfb5c5a7db1ef8ebff68bc49",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.7": {
+      "asset": {
+        "name": "17.0.7",
+        "semver": "17.0.7",
+        "file": "microsoft-jdk-17.0.7-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/d6ef5c3d-5895-4f22-84ac-1f13568b5389/25f38322a6bf3b8116b75e0a303cf492/microsoft-jdk-17.0.7-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "74daf195e6a762fda6712f49baf1580d6410ba60ccf92a5806ec0c81a32fc3c7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.8": {
+      "asset": {
+        "name": "17.0.8",
+        "semver": "17.0.8",
+        "file": "microsoft-jdk-17.0.8-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/225a058c-3652-4efb-9ac2-c581837b16b6/e5e512c21b1a552d9f4855a2d141d291/microsoft-jdk-17.0.8-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "db6e7e7506296b8a2338f6047fdc94bf4bbc147b7a3574d9a035c3271ae1a92b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.8.1": {
+      "asset": {
+        "name": "17.0.8.1",
+        "semver": "17.0.8.1",
+        "file": "microsoft-jdk-17.0.8.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/9bcbce5b-63dc-4ab9-b7a2-c8b0eb15231d/e7eee0f9ed1645be40878a0a8b8fc96a/microsoft-jdk-17.0.8.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "6029cdae0ac8f8d3128af50487cfe9309402b7a5505e141c0d49539a62d945b7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.9": {
+      "asset": {
+        "name": "17.0.9",
+        "semver": "17.0.9",
+        "file": "microsoft-jdk-17.0.9-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ed46a5aa-ad3a-48a4-901e-0e8a18812977/291a7b471f251a839f629980c94666d2/microsoft-jdk-17.0.9-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "91401241e99c59f4c90f46523d896dcf9b4192a78834953042da392dae22828f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.35.1": {
+      "asset": {
+        "name": "17.35.1",
+        "semver": "17.35.1",
+        "file": "microsoft-jdk-17.35.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/28fd0731-8d10-49eb-852b-aedf85ba0fec/175292b5309b7968f31dda0bc979a293/microsoft-jdk-17.35.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "9dd44c04f7910f473f48df3432043b4e125a70fe70cf1095afd5b2480a90582d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.0": {
+      "asset": {
+        "name": "21.0.0",
+        "semver": "21.0.0",
+        "file": "microsoft-jdk-21.0.0-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/a45290f4-d906-494c-a9d7-9a22fedac3c3/1b7999a41b8b83e8e15a3f529529b862/microsoft-jdk-21.0.0-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "0b511c92fc81e061ffbd01c2e89a268cfde586be408021c2cc107eb959b09e4b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.1": {
+      "asset": {
+        "name": "21.0.1",
+        "semver": "21.0.1",
+        "file": "microsoft-jdk-21.0.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/47a973b7-eea0-4315-812d-c7508194af37/ffa1c5db6f162fdf834bf36dee80365d/microsoft-jdk-21.0.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "48f197aad14f0e79f0ed39d315b525255ee4a9309047fc18dbaf7deaa80242f0",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.10": {
+      "asset": {
+        "name": "21.0.10",
+        "semver": "21.0.10",
+        "file": "microsoft-jdk-21.0.10-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/b1c476b4-1777-4496-a49f-2323a2465262/1a1547b639df13f5a4c19af794a976a5/microsoft-jdk-21.0.10-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "45a44af1f832e720ea6ad90dd7b2c94a48b2e5bf2fab92b2403e975f78d7d5e1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.11": {
+      "asset": {
+        "name": "21.0.11",
+        "semver": "21.0.11",
+        "file": "microsoft-jdk-21.0.11-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/92812754-af54-4d6a-81cb-ee5fa1a4a397/6b36906545b3462445ae021e76cc661a/microsoft-jdk-21.0.11-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "a58466dc0c0edd9740b5c5db10d95a70b682cb04f1a5101479d75e844f7160ff",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.12": {
+      "asset": {
+        "name": "21.0.12",
+        "semver": "21.0.12",
+        "file": "microsoft-jdk-21.0.12-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/c7d3e465-726d-4ec3-9e1f-718ae2804011/fdc5aa7c002a1217f76b45cb50b6bc1c/microsoft-jdk-21.0.12-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "bf27a5d6298c736af8daf5b8c883098e83291446e5766118d8a5ea6a2617195d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.12.1": {
+      "asset": {
+        "name": "21.0.12.1",
+        "semver": "21.0.12.1",
+        "file": "microsoft-jdk-21.0.12.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/f1e5f23f-9d50-4b9f-8ed3-80522ae82bb5/71e8e5f0f13419cc726e470d25e0a0d0/microsoft-jdk-21.0.12.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "192441a9d27da813bada974bb88b4cf64d37a9589ed37f204374d411ca5ce07f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.13.0.2": {
+      "asset": {
+        "name": "21.0.13.0.2",
+        "semver": "21.0.13.0.2",
+        "file": "microsoft-jdk-21.0.13.0.2-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/c334da97-1c11-44ba-93ac-b056c6ca5ec4/3d94837dbd8905c1e3c3cddf8f7d3531/microsoft-jdk-21.0.13.0.2-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "c5706a9cf482ef1a0622a86eea5b13d557b07f04554572af061e2d02b58c0f99",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.13.1": {
+      "asset": {
+        "name": "21.0.13.1",
+        "semver": "21.0.13.1",
+        "file": "microsoft-jdk-21.0.13.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/c7db485c-2083-4fc8-a5a9-2cf98504c914/b3fb2b4e521c24f2c4073cc642a9524d/microsoft-jdk-21.0.13.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "071c10e8e7fa62cfef83137b152f5f40e37012dd48e4d5586c5125667cf0b8de",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.2": {
+      "asset": {
+        "name": "21.0.2",
+        "semver": "21.0.2",
+        "file": "microsoft-jdk-21.0.2-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/d601fb18-a930-4042-82f7-a8fb9965f3ec/a6e37915e2d5dabe44077c69fd7150a9/microsoft-jdk-21.0.2-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "c910723abc9e2d9ee98c537278076e2b89489449839be2d16715b7dacd378663",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.3": {
+      "asset": {
+        "name": "21.0.3",
+        "semver": "21.0.3",
+        "file": "microsoft-jdk-21.0.3-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/8590ebbb-aac1-4913-ab25-cff1e29b5956/c15af78a37997a387d2dbf5ce8b9ad28/microsoft-jdk-21.0.3-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "d1c5a1c674bf472838c4d63c46c2e23a8efd399362e40abebd4eee4988bc2130",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.4": {
+      "asset": {
+        "name": "21.0.4",
+        "semver": "21.0.4",
+        "file": "microsoft-jdk-21.0.4-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/f8002523-4463-4fa3-9bfb-6d7096f3582c/97799c18758801d6140c23cf2f6d3ccb/microsoft-jdk-21.0.4-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "cf09479ad327e9b908dd9297808d9316fb0946122fcbd7298f4189552ea5ff54",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.5": {
+      "asset": {
+        "name": "21.0.5",
+        "semver": "21.0.5",
+        "file": "microsoft-jdk-21.0.5-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/3ba1c632-ab22-49a0-affd-9a054f566ab1/237347724f7e502ef071da0a4705209f/microsoft-jdk-21.0.5-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "12e42c2c572a111f38e2a9e044afc50dbdac850349a4d4bb26808ed33119a9cd",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.6": {
+      "asset": {
+        "name": "21.0.6",
+        "semver": "21.0.6",
+        "file": "microsoft-jdk-21.0.6-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/e2393a1d-1011-45c9-a507-46b696f6f2a4/a1aedc61f794eb66fbcdad6aaf8a8be3/microsoft-jdk-21.0.6-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "fa8f1eb53e9062895dcf7547abb22d7a96db40e1be1565bc3a61c2e399dbda03",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.7": {
+      "asset": {
+        "name": "21.0.7",
+        "semver": "21.0.7",
+        "file": "microsoft-jdk-21.0.7-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/7d031e4a-81d5-4243-82af-22edc000e95b/f061033d62a0ee5715fa14d24e3b8aec/microsoft-jdk-21.0.7-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3666844f620635cf07315c9c8fa423655b91f2bde4aa079b3a33d09f6b05f285",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.8": {
+      "asset": {
+        "name": "21.0.8",
+        "semver": "21.0.8",
+        "file": "microsoft-jdk-21.0.8-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/afa7840a-6a51-4fb4-a321-77dd039ba481/5bcb72b529c3a5fb9ff7a84e8270bd60/microsoft-jdk-21.0.8-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "6ecfa864b95a45cde05d92351edf06d33b778669499b485bb8414145704fae0a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.9": {
+      "asset": {
+        "name": "21.0.9",
+        "semver": "21.0.9",
+        "file": "microsoft-jdk-21.0.9-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/3df3ed5a-aaa3-4400-bff5-6644f29a36f7/6338a33a11cfc0612e7e4058b4a4f651/microsoft-jdk-21.0.9-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "96cda27c4d2171b94125e2c7dedad3d22c8e02f99babfe3369ac52af06b4397a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.0": {
+      "asset": {
+        "name": "25.0.0",
+        "semver": "25.0.0",
+        "file": "microsoft-jdk-25.0.0-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/4a132d97-18b2-4f9a-93a0-477cd5a26580/582b9a78865a8c17ef8050b555c2d8c6/microsoft-jdk-25.0.0-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "f9a3b28ed2788b16892e11e159669bd70f100fea71bd36a15ac59bbcde344b80",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.1": {
+      "asset": {
+        "name": "25.0.1",
+        "semver": "25.0.1",
+        "file": "microsoft-jdk-25.0.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/c9071611-f864-4e4f-b9e8-fac9e60378d6/1eee467d4f3195b7174d3bf1b0ef3e70/microsoft-jdk-25.0.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "d56bed274adb2b16deea2dce3f21718d1b0dcdbe2253bc5cc332b525cbcd1fd1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.2": {
+      "asset": {
+        "name": "25.0.2",
+        "semver": "25.0.2",
+        "file": "microsoft-jdk-25.0.2-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/cc04eebf-9582-40aa-aaf7-3c60932ab808/12e1d0aa302c4d1e6d74dd0b3d9506d7/microsoft-jdk-25.0.2-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "38d1a42d189c50b24152014ef131931f25f4cc80400ce618f0477f5e4e5aa252",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.3": {
+      "asset": {
+        "name": "25.0.3",
+        "semver": "25.0.3",
+        "file": "microsoft-jdk-25.0.3-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/73dfd817-946c-4f2d-97da-f50374dcb8b8/76def85165f37eed26799cdd928de6be/microsoft-jdk-25.0.3-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "ba3ce9fa6ebb921eccda29b08c2bad26b5f8839080931096c73f306e0dd9856f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.4": {
+      "asset": {
+        "name": "25.0.4",
+        "semver": "25.0.4",
+        "file": "microsoft-jdk-25.0.4-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/f0946540-b19e-4bab-8e58-a9d7735a713c/72cfc4fd3fd284c65e8fbce831fd0200/microsoft-jdk-25.0.4-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "54ba13f3ef80887fa74708b2a32daaae6262517ba68433d850bb4b426343172b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.4.1": {
+      "asset": {
+        "name": "25.0.4.1",
+        "semver": "25.0.4.1",
+        "file": "microsoft-jdk-25.0.4.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/63897bbf-44cd-4f8f-b320-bc1df6b5c0f5/00bb2f92c077d2293e732f64f9609ed4/microsoft-jdk-25.0.4.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "3c9099e60a82e17f5847052f50f3b107bfc1d32b366e1a20adbd1d0f303760e7",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.5.0.2": {
+      "asset": {
+        "name": "25.0.5.0.2",
+        "semver": "25.0.5.0.2",
+        "file": "microsoft-jdk-25.0.5.0.2-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/d3500af4-89c2-41c0-9a46-fae21d52f60b/dbca35c699765b2a740ca73973a92715/microsoft-jdk-25.0.5.0.2-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "5da7525c8268a10a66bd76a39f4e9af24d4ebc974d42800a609852c498a68460",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.5.1": {
+      "asset": {
+        "name": "25.0.5.1",
+        "semver": "25.0.5.1",
+        "file": "microsoft-jdk-25.0.5.1-windows-x64.zip",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/47062a1c-1608-4760-b589-d8168e65c7b1/364792afb0a151622cf678f051d0521d/microsoft-jdk-25.0.5.1-windows-x64.zip",
+        "mirror_url": "",
+        "checksum": "82ce06e0d21a65f9ea3e76f3a5adb07078505bdb364e38e184c15e0e3100609b",
+        "algo": ""
+      },
+      "err": ""
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:50:07+08:00"
+}

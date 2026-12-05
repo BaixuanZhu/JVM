@@ -1,0 +1,231 @@
+{
+  "arch": "aarch64",
+  "distro": "temurin-ea",
+  "captured_at": "2026-12-05T10:08:39+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 28,
+      "lts": false
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "28": {
+      "patch_name": "28+26-ea-beta",
+      "patch_err": "",
+      "latest": {
+        "name": "28+26-ea-beta",
+        "semver": "28.0.0-beta+26.0.ea",
+        "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_26-ea.zip",
+        "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B26-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_26-ea.zip",
+        "mirror_url": "",
+        "checksum": "4dc4d58287a85c4d5374ce95c1fcb1123ce4be6946d96e71f4e0c89a8083a15d",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "28+26-ea-beta",
+          "semver": "28.0.0-beta+26.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_26-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B26-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_26-ea.zip",
+          "mirror_url": "",
+          "checksum": "4dc4d58287a85c4d5374ce95c1fcb1123ce4be6946d96e71f4e0c89a8083a15d",
+          "algo": ""
+        },
+        {
+          "name": "28+25-ea-beta",
+          "semver": "28.0.0-beta+25.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_25-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B25-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_25-ea.zip",
+          "mirror_url": "",
+          "checksum": "5f7a50d8378048e31613ddfbe6a3fad37187e20e21d51046fc9bad4d60d25577",
+          "algo": ""
+        },
+        {
+          "name": "28+24-ea-beta",
+          "semver": "28.0.0-beta+24.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_24-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B24-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_24-ea.zip",
+          "mirror_url": "",
+          "checksum": "b290761f845f2361bfd14e320a30b5d1525ddacbcb2b2663838c85f4513be951",
+          "algo": ""
+        },
+        {
+          "name": "28+23-ea-beta",
+          "semver": "28.0.0-beta+23.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_23-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B23-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_23-ea.zip",
+          "mirror_url": "",
+          "checksum": "cd396fa365a8b8add01233a1be7aba7210df550b934335a34dc4495426ece7dc",
+          "algo": ""
+        },
+        {
+          "name": "28+22-ea-beta",
+          "semver": "28.0.0-beta+22.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_22-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B22-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_22-ea.zip",
+          "mirror_url": "",
+          "checksum": "66e646ad32d37fe08d0ae93d7b32c9064aee5c25ac8202f4cbdee9b1549fd142",
+          "algo": ""
+        },
+        {
+          "name": "28+21-ea-beta",
+          "semver": "28.0.0-beta+21.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_21-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B21-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_21-ea.zip",
+          "mirror_url": "",
+          "checksum": "54b1a818efb4b250039885ad64029c50420da20c0819daadcfa9e415e7bd71e6",
+          "algo": ""
+        },
+        {
+          "name": "28+19-ea-beta",
+          "semver": "28.0.0-beta+19.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_19-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B19-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_19-ea.zip",
+          "mirror_url": "",
+          "checksum": "450f1712388a94b024a3e9c6d75478a77fdc48d048bfbce0b526664099f9d9ee",
+          "algo": ""
+        },
+        {
+          "name": "28+18-ea-beta",
+          "semver": "28.0.0-beta+18.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_18-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B18-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_18-ea.zip",
+          "mirror_url": "",
+          "checksum": "e112611f15936eb075be15b82b4e726c76015794bf8cbe3bb61cd9825ab51cab",
+          "algo": ""
+        },
+        {
+          "name": "28+17-ea-beta",
+          "semver": "28.0.0-beta+17.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_17-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B17-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_17-ea.zip",
+          "mirror_url": "",
+          "checksum": "f49e8033322a725971ee3de5dc52353252e023334923c5c7f1fbd606fd84635c",
+          "algo": ""
+        },
+        {
+          "name": "28+16-ea-beta",
+          "semver": "28.0.0-beta+16.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_16-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B16-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_16-ea.zip",
+          "mirror_url": "",
+          "checksum": "7da80ee07c983c28b66c85efdbb3d0c68dfe6138c453b899d84f666a6b011c1b",
+          "algo": ""
+        },
+        {
+          "name": "28+15-ea-beta",
+          "semver": "28.0.0-beta+15.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_15-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B15-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_15-ea.zip",
+          "mirror_url": "",
+          "checksum": "d3b744ceb0fefcb9b2471b57a598a50a800a8c8920be04eb23c43b3a6ebbf62a",
+          "algo": ""
+        },
+        {
+          "name": "28+14-ea-beta",
+          "semver": "28.0.0-beta+14.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_14-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B14-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_14-ea.zip",
+          "mirror_url": "",
+          "checksum": "a54b93131c8b764b9ffef9d0eb2b932ee643a20bdbfd8d943e3001388ca4f13d",
+          "algo": ""
+        },
+        {
+          "name": "28+13-ea-beta",
+          "semver": "28.0.0-beta+13.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_13-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B13-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_13-ea.zip",
+          "mirror_url": "",
+          "checksum": "a62d8dd8304bc51d4988702afe3b8f1b8c021b4e35035f899aebeb93bc5b9746",
+          "algo": ""
+        },
+        {
+          "name": "28+12-ea-beta",
+          "semver": "28.0.0-beta+12.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_12-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B12-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_12-ea.zip",
+          "mirror_url": "",
+          "checksum": "7d06cc3c651845bdb209b2387d240ec51826a9da2148f9b5ff3bff6e0d74d1c2",
+          "algo": ""
+        },
+        {
+          "name": "28+11-ea-beta",
+          "semver": "28.0.0-beta+11.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_11-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B11-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_11-ea.zip",
+          "mirror_url": "",
+          "checksum": "96e0804964e167332e10822103218ebedc7068c8b2792fc39d0be64a3ea19994",
+          "algo": ""
+        },
+        {
+          "name": "28+10-ea-beta",
+          "semver": "28.0.0-beta+10.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_10-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B10-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_10-ea.zip",
+          "mirror_url": "",
+          "checksum": "8d36e21e0dec6feec85536ac09cea8845b4baffb80d181d3cd431e5bbc2207d6",
+          "algo": ""
+        },
+        {
+          "name": "28+9-ea-beta",
+          "semver": "28.0.0-beta+9.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_9-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B9-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_9-ea.zip",
+          "mirror_url": "",
+          "checksum": "6a9fc317cc53d0f724a5bb6565ebf408d363ab3436f53520c7849cae0c9f038e",
+          "algo": ""
+        },
+        {
+          "name": "28+8-ea-beta",
+          "semver": "28.0.0-beta+8.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_8-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B8-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_8-ea.zip",
+          "mirror_url": "",
+          "checksum": "176bb1109aeaf998f0f7418a551b5468ba0670fae23265f05f93505916f3f64b",
+          "algo": ""
+        },
+        {
+          "name": "28+7-ea-beta",
+          "semver": "28.0.0-beta+7.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_7-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B7-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_7-ea.zip",
+          "mirror_url": "",
+          "checksum": "5f0eed113d9bb9560344896b290fcbe6480b428e819dc33060f708d12a939e8f",
+          "algo": ""
+        },
+        {
+          "name": "28+6-ea-beta",
+          "semver": "28.0.0-beta+6.0.ea",
+          "file": "OpenJDK-jdk_aarch64_windows_hotspot_28_6-ea.zip",
+          "url": "https://github.com/adoptium/temurin28-binaries/releases/download/jdk-28%2B6-ea-beta/OpenJDK-jdk_aarch64_windows_hotspot_28_6-ea.zip",
+          "mirror_url": "",
+          "checksum": "e7695fefd0d9814ff3053d7112148774671d6a4e14c6799b456f2081df3dcae8",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "28+2-ea-beta": {
+      "asset": null,
+      "err": "没有找到 temurin-ea 的 EA 版本 \"28+2-ea-beta\" (windows/aarch64)"
+    },
+    "28+3-ea-beta": {
+      "asset": null,
+      "err": "没有找到 temurin-ea 的 EA 版本 \"28+3-ea-beta\" (windows/aarch64)"
+    },
+    "28+4-ea-beta": {
+      "asset": null,
+      "err": "没有找到 temurin-ea 的 EA 版本 \"28+4-ea-beta\" (windows/aarch64)"
+    },
+    "28+5-ea-beta": {
+      "asset": null,
+      "err": "没有找到 temurin-ea 的 EA 版本 \"28+5-ea-beta\" (windows/aarch64)"
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:53:18+08:00"
+}

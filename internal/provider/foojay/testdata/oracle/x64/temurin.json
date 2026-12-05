@@ -1,0 +1,1527 @@
+{
+  "arch": "x64",
+  "distro": "temurin",
+  "captured_at": "2026-12-05T10:07:09+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 8,
+      "lts": true
+    },
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 16,
+      "lts": false
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 18,
+      "lts": false
+    },
+    {
+      "major": 19,
+      "lts": false
+    },
+    {
+      "major": 20,
+      "lts": false
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 22,
+      "lts": false
+    },
+    {
+      "major": 23,
+      "lts": false
+    },
+    {
+      "major": 24,
+      "lts": false
+    },
+    {
+      "major": 25,
+      "lts": true
+    },
+    {
+      "major": 26,
+      "lts": false
+    },
+    {
+      "major": 27,
+      "lts": false
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.1+1",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.1+1",
+        "semver": "11.0.33+100000001",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+        "checksum": "e4018284a707cbf7b76ac0daaaa8cfad256fb3282a4b0c1d8b2da2e8f3d14fcb",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1+1",
+          "semver": "11.0.33+100000001",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33.1_1.zip",
+          "checksum": "e4018284a707cbf7b76ac0daaaa8cfad256fb3282a4b0c1d8b2da2e8f3d14fcb",
+          "algo": ""
+        },
+        {
+          "name": "11.0.33+10",
+          "semver": "11.0.33+10",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.33_10.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33%2B10/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.33_10.zip",
+          "checksum": "cff2e75657c96a718974732b4a7b2c81a245a0b2ea44e6d8ea08cd0248d8fa9d",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32.1+1",
+          "semver": "11.0.32+101",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.32.1_1.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.32.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.32.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.32.1_1.zip",
+          "checksum": "d5008f02174c1ad21c10407cbf104815cb390ec4c263d53946e8d0507d7a77f9",
+          "algo": ""
+        },
+        {
+          "name": "11.0.32+9",
+          "semver": "11.0.32+9",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.32_9.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.32%2B9/OpenJDK11U-jdk_x64_windows_hotspot_11.0.32_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.32_9.zip",
+          "checksum": "c1a7c406b72fbbd30417d4b0fcf5cccd9318f15fd269f84fcece38d70b21e181",
+          "algo": ""
+        },
+        {
+          "name": "11.0.31+11",
+          "semver": "11.0.31+11",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.31_11.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.31%2B11/OpenJDK11U-jdk_x64_windows_hotspot_11.0.31_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.31_11.zip",
+          "checksum": "5695bd8fed700acb74e0c13945fc6d7564441a31d345c100b82ee1aac553a6b7",
+          "algo": ""
+        },
+        {
+          "name": "11.0.30+7",
+          "semver": "11.0.30+7",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.30_7.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.30%2B7/OpenJDK11U-jdk_x64_windows_hotspot_11.0.30_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.30_7.zip",
+          "checksum": "925a63cb019fd605579e639980e99abefb3186e79f36979183dc45b294d6bf0f",
+          "algo": ""
+        },
+        {
+          "name": "11.0.29+7",
+          "semver": "11.0.29+7",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.29_7.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.29%2B7/OpenJDK11U-jdk_x64_windows_hotspot_11.0.29_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.29_7.zip",
+          "checksum": "c21b63f6391b9d8f8aa969fb99250de797539cfb54232f5d4d371993f0c235b5",
+          "algo": ""
+        },
+        {
+          "name": "11.0.28+6",
+          "semver": "11.0.28+6",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.28_6.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.28%2B6/OpenJDK11U-jdk_x64_windows_hotspot_11.0.28_6.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.28_6.zip",
+          "checksum": "1422b070f94c93d3fdba7e0bcaa269389c92a928de54e47d988a1002d3a35dc2",
+          "algo": ""
+        },
+        {
+          "name": "11.0.27+6",
+          "semver": "11.0.27+6",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.27_6.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.27%2B6/OpenJDK11U-jdk_x64_windows_hotspot_11.0.27_6.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.27_6.zip",
+          "checksum": "8503478995c81926db7154e3fbf3fce3ea214b1062c0a3391db52b0798640f5c",
+          "algo": ""
+        },
+        {
+          "name": "11.0.26+4",
+          "semver": "11.0.26+4",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.26_4.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.26%2B4/OpenJDK11U-jdk_x64_windows_hotspot_11.0.26_4.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.26_4.zip",
+          "checksum": "a221ae370f609f00e5869c385f4853fecb622a99f8637b95c22ec66c04e15051",
+          "algo": ""
+        },
+        {
+          "name": "11.0.25+9",
+          "semver": "11.0.25+9",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.25_9.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.25%2B9/OpenJDK11U-jdk_x64_windows_hotspot_11.0.25_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.25_9.zip",
+          "checksum": "472d59e54f81e86c79192b7d9291d94f6e29d6d56ef7ed1d8aa74fcc7df548dc",
+          "algo": ""
+        },
+        {
+          "name": "11.0.24+8",
+          "semver": "11.0.24+8",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.24_8.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.24%2B8/OpenJDK11U-jdk_x64_windows_hotspot_11.0.24_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.24_8.zip",
+          "checksum": "e0181952006f9779551511d1f449ca33269a58b7b8802f001fd4ceeff2fd01f3",
+          "algo": ""
+        },
+        {
+          "name": "11.0.23+9",
+          "semver": "11.0.23+9",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.23_9.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.23%2B9/OpenJDK11U-jdk_x64_windows_hotspot_11.0.23_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.23_9.zip",
+          "checksum": "d7a9f8ceee9a5785dcbbcbec20a07b1366efec59ba652ef7e03f6f7d10f52b85",
+          "algo": ""
+        },
+        {
+          "name": "11.0.22+7",
+          "semver": "11.0.22+7",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.22_7.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.22%2B7/OpenJDK11U-jdk_x64_windows_hotspot_11.0.22_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.22_7.zip",
+          "checksum": "e94c4fd8d408814d8cef879699e7c3d250df197f7b39fad11451a64684312fcc",
+          "algo": ""
+        },
+        {
+          "name": "11.0.21+9",
+          "semver": "11.0.21+9",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.21_9.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.21%2B9/OpenJDK11U-jdk_x64_windows_hotspot_11.0.21_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.21_9.zip",
+          "checksum": "8b2599a689df5c11cffddcad53ed6caeb203d0403f39efd36a0ebee76cee8e74",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20.1+1",
+          "semver": "11.0.20+101",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.20.1_1.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.20.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.20.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.20.1_1.zip",
+          "checksum": "5042f5ed28f84faf545eba6bb9ce59288fb9c85c0de8d30803e9fc1a88d533c4",
+          "algo": ""
+        },
+        {
+          "name": "11.0.20+8",
+          "semver": "11.0.20+8",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.20_8.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.20%2B8/OpenJDK11U-jdk_x64_windows_hotspot_11.0.20_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.20_8.zip",
+          "checksum": "3125b30276f4edfd6271d870d41061300adc33d7558b4151a35a11c84dd89d75",
+          "algo": ""
+        },
+        {
+          "name": "11.0.19+7",
+          "semver": "11.0.19+7",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.19%2B7/OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.19_7.zip",
+          "checksum": "4cf9a6eab52c405f470c887a2f9277a93f9d0ae681abb3dea8e26fff2051c4b4",
+          "algo": ""
+        },
+        {
+          "name": "11.0.18+10",
+          "semver": "11.0.18+10",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.18_10.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.18%2B10/OpenJDK11U-jdk_x64_windows_hotspot_11.0.18_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.18_10.zip",
+          "checksum": "0cfa5991a8e372b3f8eacacbb2a336663ead0cc6ec9c9ab6cd53206602fb0062",
+          "algo": ""
+        },
+        {
+          "name": "11.0.17+8",
+          "semver": "11.0.17+8",
+          "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.17_8.zip",
+          "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.17%2B8/OpenJDK11U-jdk_x64_windows_hotspot_11.0.17_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.17_8.zip",
+          "checksum": "f051bc3ff84074fd1e7b672c1edfe61327381851e96cd8b6f50dc8dd6f435e8e",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "16": {
+      "patch_name": "16.0.2+7",
+      "patch_err": "",
+      "latest": {
+        "name": "16.0.2+7",
+        "semver": "16.0.2+7",
+        "file": "OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+        "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/16/jdk/x64/windows/OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+        "checksum": "40191ffbafd8a6f9559352d8de31e8d22a56822fb41bbcf45f34e3fd3afa5f9e",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "16.0.2+7",
+          "semver": "16.0.2+7",
+          "file": "OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+          "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/16/jdk/x64/windows/OpenJDK16U-jdk_x64_windows_hotspot_16.0.2_7.zip",
+          "checksum": "40191ffbafd8a6f9559352d8de31e8d22a56822fb41bbcf45f34e3fd3afa5f9e",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.1+2",
+        "semver": "17.0.21+100000002",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+        "checksum": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1+2",
+          "semver": "17.0.21+100000002",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+          "checksum": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+          "algo": ""
+        },
+        {
+          "name": "17.0.21+9",
+          "semver": "17.0.21+9",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21_9.zip",
+          "checksum": "98518ecf554465057ee5509462631deeee374bc368c12a411d225cd29381f84b",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20.1+1",
+          "semver": "17.0.20+101",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip",
+          "checksum": "e53a79c3c3d86865bd7e787903884331068e71321714ffd44f145785affc7cb0",
+          "algo": ""
+        },
+        {
+          "name": "17.0.20+8",
+          "semver": "17.0.20+8",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.20_8.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20_8.zip",
+          "checksum": "418497be5cf585bdd2203d6486a565d66d3f5e992d5630d45104cb873fab8122",
+          "algo": ""
+        },
+        {
+          "name": "17.0.19+10",
+          "semver": "17.0.19+10",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.19_10.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_x64_windows_hotspot_17.0.19_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.19_10.zip",
+          "checksum": "b5b235c48adf6a081874b812c630b9f4b5f637b7a5ed18b9174d08a41ec4c235",
+          "algo": ""
+        },
+        {
+          "name": "17.0.18+8",
+          "semver": "17.0.18+8",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.18_8.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.18%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.18_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.18_8.zip",
+          "checksum": "c24e6215fa75f861d2a900ceec67c620cd2eb6dfb81541087d5981293b16f0e5",
+          "algo": ""
+        },
+        {
+          "name": "17.0.17+10",
+          "semver": "17.0.17+10",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.17_10.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.17%2B10/OpenJDK17U-jdk_x64_windows_hotspot_17.0.17_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.17_10.zip",
+          "checksum": "dcf0064efec7e515a5e3b56e7532f1a1c125510303c6c9e60af8878e3f7347fe",
+          "algo": ""
+        },
+        {
+          "name": "17.0.16+8",
+          "semver": "17.0.16+8",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.16%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip",
+          "checksum": "8c7cfff78a55c56ebaf470ed6a89c6466b47d8274bdabdda997d7507c20325c5",
+          "algo": ""
+        },
+        {
+          "name": "17.0.15+6",
+          "semver": "17.0.15+6",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.15_6.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.15%2B6/OpenJDK17U-jdk_x64_windows_hotspot_17.0.15_6.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.15_6.zip",
+          "checksum": "118cf8d586ee3200e2d2e6e49717db4fb1a22005700fbf85f06166046ec74863",
+          "algo": ""
+        },
+        {
+          "name": "17.0.14+7",
+          "semver": "17.0.14+7",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.14_7.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.14%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.14_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.14_7.zip",
+          "checksum": "dddb108e0bf8c3e3a9c5c782fee5874a6a86d5323189969f17094260cf3a1125",
+          "algo": ""
+        },
+        {
+          "name": "17.0.13+11",
+          "semver": "17.0.13+11",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.13_11.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_windows_hotspot_17.0.13_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.13_11.zip",
+          "checksum": "6b64255e1bd690b09a135d44ac6b0d6bd4490728a8bad81904941d2789d394c0",
+          "algo": ""
+        },
+        {
+          "name": "17.0.12+7",
+          "semver": "17.0.12+7",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.12_7.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.12%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.12_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.12_7.zip",
+          "checksum": "052049d687ebfda6a4032d54afcd0da6549a23bc2ed04cfaa509746eeacbae71",
+          "algo": ""
+        },
+        {
+          "name": "17.0.11+9",
+          "semver": "17.0.11+9",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.11_9.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.11%2B9/OpenJDK17U-jdk_x64_windows_hotspot_17.0.11_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.11_9.zip",
+          "checksum": "fdd6664d4131370398fbc8bfbb7b46dbfec4a22a090a511fe5c379dae188c390",
+          "algo": ""
+        },
+        {
+          "name": "17.0.10+7",
+          "semver": "17.0.10+7",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.10_7.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.10%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.10_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.10_7.zip",
+          "checksum": "fa963bc6fa54c3537c663d444c7bb4aa8ae9939cba8fadaf672311f352835060",
+          "algo": ""
+        },
+        {
+          "name": "17.0.9+9.1",
+          "semver": "17.0.9+9.1",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.9_9.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9.1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.9_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.9_9.zip",
+          "checksum": "d1b2bb5a074ba33a0cf4e84aa558f7a563b827f999a71c8e47bdb0dd02af6b9c",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8.1+1",
+          "semver": "17.0.8+101",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.8.1_1.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.8.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.8.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.8.1_1.zip",
+          "checksum": "651a795155dc918c06cc9fd4b37253b9cbbca5ec8e76d4a8fa7cdaeb1f52761c",
+          "algo": ""
+        },
+        {
+          "name": "17.0.8+7",
+          "semver": "17.0.8+7",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.8_7.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.8%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.8_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.8_7.zip",
+          "checksum": "341a7243778802019a100ba7ae32a05a3f4ae5fd64dbf2a970d02f07c7d1c804",
+          "algo": ""
+        },
+        {
+          "name": "17.0.7+7",
+          "semver": "17.0.7+7",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.7_7.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.7%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.7_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.7_7.zip",
+          "checksum": "daab0bac6681e8dbf7bce071c2d6b1b6feaf7479897871a705d10f5f0873d299",
+          "algo": ""
+        },
+        {
+          "name": "17.0.6+10",
+          "semver": "17.0.6+10",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.6_10.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.6%2B10/OpenJDK17U-jdk_x64_windows_hotspot_17.0.6_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.6_10.zip",
+          "checksum": "d544c4f00d414a1484c0a5c1758544f30f308c4df33f9a28bd4a404215d0d444",
+          "algo": ""
+        },
+        {
+          "name": "17.0.5+8",
+          "semver": "17.0.5+8",
+          "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.5_8.zip",
+          "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.5%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.5_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.5_8.zip",
+          "checksum": "3cdcd859c8421a0681e260dc4fbf46b37fb1211f47beb2326a00398ecc52fde0",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "18": {
+      "patch_name": "18.0.2.1+1",
+      "patch_err": "",
+      "latest": {
+        "name": "18.0.2.1+1",
+        "semver": "18.0.2+101",
+        "file": "OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+        "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2.1%2B1/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/18/jdk/x64/windows/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+        "checksum": "0846e98eaecc62aeba57bc1a522048fe3517177e36654f5d727abf8ce174c9b7",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "18.0.2.1+1",
+          "semver": "18.0.2+101",
+          "file": "OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+          "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2.1%2B1/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/18/jdk/x64/windows/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2.1_1.zip",
+          "checksum": "0846e98eaecc62aeba57bc1a522048fe3517177e36654f5d727abf8ce174c9b7",
+          "algo": ""
+        },
+        {
+          "name": "18.0.2+9",
+          "semver": "18.0.2+9",
+          "file": "OpenJDK18U-jdk_x64_windows_hotspot_18.0.2_9.zip",
+          "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2%2B9/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/18/jdk/x64/windows/OpenJDK18U-jdk_x64_windows_hotspot_18.0.2_9.zip",
+          "checksum": "09cfeba06d41637afaf29a92964d61e9a2c98fe70a10e5648846104c8714ff75",
+          "algo": ""
+        },
+        {
+          "name": "18.0.1+10",
+          "semver": "18.0.1+10",
+          "file": "OpenJDK18U-jdk_x64_windows_hotspot_18.0.1_10.zip",
+          "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.1%2B10/OpenJDK18U-jdk_x64_windows_hotspot_18.0.1_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/18/jdk/x64/windows/OpenJDK18U-jdk_x64_windows_hotspot_18.0.1_10.zip",
+          "checksum": "58839a0c28e5d254001993f4e5333e5bb237d082871650687891b4de773d0fb0",
+          "algo": ""
+        },
+        {
+          "name": "18+36",
+          "semver": "18.0.0+36",
+          "file": "OpenJDK18U-jdk_x64_windows_hotspot_18_36.zip",
+          "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18%2B36/OpenJDK18U-jdk_x64_windows_hotspot_18_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/18/jdk/x64/windows/OpenJDK18U-jdk_x64_windows_hotspot_18_36.zip",
+          "checksum": "7c5efffb555ee8d34a730dfe19654b971b1c82babb9d9b243b29480a8ab7351a",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "19": {
+      "patch_name": "19.0.2+7",
+      "patch_err": "",
+      "latest": {
+        "name": "19.0.2+7",
+        "semver": "19.0.2+7",
+        "file": "OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+        "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.2%2B7/OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/19/jdk/x64/windows/OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+        "checksum": "78406ce8ca86909634b5d07b511f6e4b5c3f91fa1b841411ae1b64f0f7761839",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "19.0.2+7",
+          "semver": "19.0.2+7",
+          "file": "OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+          "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.2%2B7/OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/19/jdk/x64/windows/OpenJDK19U-jdk_x64_windows_hotspot_19.0.2_7.zip",
+          "checksum": "78406ce8ca86909634b5d07b511f6e4b5c3f91fa1b841411ae1b64f0f7761839",
+          "algo": ""
+        },
+        {
+          "name": "19.0.1+10",
+          "semver": "19.0.1+10",
+          "file": "OpenJDK19U-jdk_x64_windows_hotspot_19.0.1_10.zip",
+          "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.1%2B10/OpenJDK19U-jdk_x64_windows_hotspot_19.0.1_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/19/jdk/x64/windows/OpenJDK19U-jdk_x64_windows_hotspot_19.0.1_10.zip",
+          "checksum": "03f72bd4a14d9b4f54e27d43be06510ca5d71c51329d7b5e0637bb9715f2f6c8",
+          "algo": ""
+        },
+        {
+          "name": "19+36",
+          "semver": "19.0.0+36",
+          "file": "OpenJDK19U-jdk_x64_windows_hotspot_19_36.zip",
+          "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19%2B36/OpenJDK19U-jdk_x64_windows_hotspot_19_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/19/jdk/x64/windows/OpenJDK19U-jdk_x64_windows_hotspot_19_36.zip",
+          "checksum": "4384f2dbe0e6a213172f2737475ce68728281cdeb30df2b571b1429bb56c6561",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "20": {
+      "patch_name": "20.0.2+9",
+      "patch_err": "",
+      "latest": {
+        "name": "20.0.2+9",
+        "semver": "20.0.2+9",
+        "file": "OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+        "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.2%2B9/OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/20/jdk/x64/windows/OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+        "checksum": "e392dc5033351db1164665f369dacb322804190a8bd2991efa930fae9cbf46c3",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "20.0.2+9",
+          "semver": "20.0.2+9",
+          "file": "OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+          "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.2%2B9/OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/20/jdk/x64/windows/OpenJDK20U-jdk_x64_windows_hotspot_20.0.2_9.zip",
+          "checksum": "e392dc5033351db1164665f369dacb322804190a8bd2991efa930fae9cbf46c3",
+          "algo": ""
+        },
+        {
+          "name": "20.0.1+9",
+          "semver": "20.0.1+9",
+          "file": "OpenJDK20U-jdk_x64_windows_hotspot_20.0.1_9.zip",
+          "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.1%2B9/OpenJDK20U-jdk_x64_windows_hotspot_20.0.1_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/20/jdk/x64/windows/OpenJDK20U-jdk_x64_windows_hotspot_20.0.1_9.zip",
+          "checksum": "dfc8037d76e176310942887a35af3bd7d3d982d07fac5b9eb0bfdea96b3f1d63",
+          "algo": ""
+        },
+        {
+          "name": "20+36",
+          "semver": "20.0.0+36",
+          "file": "OpenJDK20U-jdk_x64_windows_hotspot_20_36.zip",
+          "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20%2B36/OpenJDK20U-jdk_x64_windows_hotspot_20_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/20/jdk/x64/windows/OpenJDK20U-jdk_x64_windows_hotspot_20_36.zip",
+          "checksum": "93424c1fd51fe32149b2b0b687bb8d47ffd31ca3fcacbc80096edd9c167c2151",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.1+2",
+        "semver": "21.0.13+100000002.0.LTS",
+        "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+        "checksum": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1+2",
+          "semver": "21.0.13+100000002.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+          "checksum": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+          "algo": ""
+        },
+        {
+          "name": "21.0.13+9",
+          "semver": "21.0.13+9.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13_9.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13_9.zip",
+          "checksum": "a4dbaa05fca4bd89d84584e58c459bd732efebb1722af80ab13c6516832004f9",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12.1+1",
+          "semver": "21.0.12+101.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.12.1_1.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12.1_1.zip",
+          "checksum": "f9d6e191ab098c0d416e7d588a24420a8621cd2f4720dab2459b8b7b2d2d8b4e",
+          "algo": ""
+        },
+        {
+          "name": "21.0.12+8",
+          "semver": "21.0.12+8.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.12_8.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12%2B8/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.12_8.zip",
+          "checksum": "9ba963ee2371874a74185d18bc7bb2ab9407df7683300855ed7606e0662321d0",
+          "algo": ""
+        },
+        {
+          "name": "21.0.11+10",
+          "semver": "21.0.11+10.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.11_10.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11%2B10/OpenJDK21U-jdk_x64_windows_hotspot_21.0.11_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.11_10.zip",
+          "checksum": "d3625e7cadf23787ea540229544b6e2ab494b3b54da1801879e583e1dfee0a64",
+          "algo": ""
+        },
+        {
+          "name": "21.0.10+7",
+          "semver": "21.0.10+7.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip",
+          "checksum": "08cae782814f027f8b159d6b68823f0f87422eb475c1a0ea1abc7a4357aaf11f",
+          "algo": ""
+        },
+        {
+          "name": "21.0.9+10",
+          "semver": "21.0.9+10.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.9_10.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.9%2B10/OpenJDK21U-jdk_x64_windows_hotspot_21.0.9_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.9_10.zip",
+          "checksum": "1c67df516e9795c0b09f5714bfe151da2e3cc988082042f5bbb60d75e4e63fb5",
+          "algo": ""
+        },
+        {
+          "name": "21.0.8+9",
+          "semver": "21.0.8+9.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.8_9.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.8%2B9/OpenJDK21U-jdk_x64_windows_hotspot_21.0.8_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.8_9.zip",
+          "checksum": "5dbb74a4edda94c2aae97a1e30f448db0ad9023a9466fe31a8c68377d9dfbac4",
+          "algo": ""
+        },
+        {
+          "name": "21.0.7+6",
+          "semver": "21.0.7+6.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.7_6.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.7%2B6/OpenJDK21U-jdk_x64_windows_hotspot_21.0.7_6.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.7_6.zip",
+          "checksum": "38f4b9fa0b36def9812f6576fd45f6224630477db8c4e669ee78eaa35abb9195",
+          "algo": ""
+        },
+        {
+          "name": "21.0.6+7",
+          "semver": "21.0.6+7.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.6_7.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.6%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.6_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.6_7.zip",
+          "checksum": "897c8eebb0f85a99ccecbd482ebae9a45d88c19d6077054f6529ebab49b6d259",
+          "algo": ""
+        },
+        {
+          "name": "21.0.5+11",
+          "semver": "21.0.5+11.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.5_11.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.5%2B11/OpenJDK21U-jdk_x64_windows_hotspot_21.0.5_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.5_11.zip",
+          "checksum": "6f09d4a3598542313cca1540106d537c7092a54e415d569f7b928160a90d3128",
+          "algo": ""
+        },
+        {
+          "name": "21.0.4+7",
+          "semver": "21.0.4+7.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.4_7.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.4%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.4_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.4_7.zip",
+          "checksum": "c725540d911531c366b985e5919efc8a73dd4030965cd9a740c3d2cd92c72c74",
+          "algo": ""
+        },
+        {
+          "name": "21.0.3+9",
+          "semver": "21.0.3+9.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.3_9.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.3%2B9/OpenJDK21U-jdk_x64_windows_hotspot_21.0.3_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.3_9.zip",
+          "checksum": "c43a66cff7a403d56c5c5e1ff10d3d5f95961abf80f97f0e35380594909f0e4d",
+          "algo": ""
+        },
+        {
+          "name": "21.0.2+13",
+          "semver": "21.0.2+13.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.2_13.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.2%2B13/OpenJDK21U-jdk_x64_windows_hotspot_21.0.2_13.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.2_13.zip",
+          "checksum": "8780b07ae0a9836285a86a5b6d2b8a0b82acf97258622d44c619d59998a1da7b",
+          "algo": ""
+        },
+        {
+          "name": "21.0.1+12",
+          "semver": "21.0.1+12.1.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.1_12.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.1%2B12/OpenJDK21U-jdk_x64_windows_hotspot_21.0.1_12.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21.0.1_12.zip",
+          "checksum": "36555fd6a1a628abf8063b7781309895a94680c13a0e620013ff44bfdc18d8bd",
+          "algo": ""
+        },
+        {
+          "name": "21+35",
+          "semver": "21.0.0+35.0.LTS",
+          "file": "OpenJDK21U-jdk_x64_windows_hotspot_21_35.zip",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21%2B35/OpenJDK21U-jdk_x64_windows_hotspot_21_35.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/windows/OpenJDK21U-jdk_x64_windows_hotspot_21_35.zip",
+          "checksum": "653dc46f31dd0e8c5c13dfefe72754615dc0fdc123a03390e71e2cff2f1f17e1",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "22": {
+      "patch_name": "22.0.2+9",
+      "patch_err": "",
+      "latest": {
+        "name": "22.0.2+9",
+        "semver": "22.0.2+9",
+        "file": "OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+        "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/22/jdk/x64/windows/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+        "checksum": "bf61e74c3dbd2da27d6415a804813c5ade87f9c838acca1edfa08ce9155bd82b",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "22.0.2+9",
+          "semver": "22.0.2+9",
+          "file": "OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+          "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/22/jdk/x64/windows/OpenJDK22U-jdk_x64_windows_hotspot_22.0.2_9.zip",
+          "checksum": "bf61e74c3dbd2da27d6415a804813c5ade87f9c838acca1edfa08ce9155bd82b",
+          "algo": ""
+        },
+        {
+          "name": "22.0.1+8",
+          "semver": "22.0.1+8",
+          "file": "OpenJDK22U-jdk_x64_windows_hotspot_22.0.1_8.zip",
+          "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.1%2B8/OpenJDK22U-jdk_x64_windows_hotspot_22.0.1_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/22/jdk/x64/windows/OpenJDK22U-jdk_x64_windows_hotspot_22.0.1_8.zip",
+          "checksum": "4cf9d3c7ed8ec72a8adcca290d90fdd775100a38670410e674b05233a0c8288e",
+          "algo": ""
+        },
+        {
+          "name": "22+36",
+          "semver": "22.0.0+36",
+          "file": "OpenJDK22U-jdk_x64_windows_hotspot_22_36.zip",
+          "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22%2B36/OpenJDK22U-jdk_x64_windows_hotspot_22_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/22/jdk/x64/windows/OpenJDK22U-jdk_x64_windows_hotspot_22_36.zip",
+          "checksum": "0aed4b85b94ced6740f312b873f574f519a4eda4015739cbbbd7c6356a59f289",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "23": {
+      "patch_name": "23.0.2+7",
+      "patch_err": "",
+      "latest": {
+        "name": "23.0.2+7",
+        "semver": "23.0.2+7",
+        "file": "OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+        "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/x64/windows/OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+        "checksum": "2171b4660d3e1056fb4a5f4b7e515fff986b8e7e0cf06c9f3e1f79d435ec7d18",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "23.0.2+7",
+          "semver": "23.0.2+7",
+          "file": "OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+          "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/x64/windows/OpenJDK23U-jdk_x64_windows_hotspot_23.0.2_7.zip",
+          "checksum": "2171b4660d3e1056fb4a5f4b7e515fff986b8e7e0cf06c9f3e1f79d435ec7d18",
+          "algo": ""
+        },
+        {
+          "name": "23.0.1+11",
+          "semver": "23.0.1+11",
+          "file": "OpenJDK23U-jdk_x64_windows_hotspot_23.0.1_11.zip",
+          "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.1%2B11/OpenJDK23U-jdk_x64_windows_hotspot_23.0.1_11.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/x64/windows/OpenJDK23U-jdk_x64_windows_hotspot_23.0.1_11.zip",
+          "checksum": "eb1bc62060f17566b160fae8ce876ada5d639e2fd4781009a1219e971b9937dd",
+          "algo": ""
+        },
+        {
+          "name": "23+37",
+          "semver": "23.0.0+37",
+          "file": "OpenJDK23U-jdk_x64_windows_hotspot_23_37.zip",
+          "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23%2B37/OpenJDK23U-jdk_x64_windows_hotspot_23_37.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/23/jdk/x64/windows/OpenJDK23U-jdk_x64_windows_hotspot_23_37.zip",
+          "checksum": "46e75373da58881428428865068c41021e89891ac4164d1578c6a3a9ab3eb2a4",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "24": {
+      "patch_name": "24.0.2+12",
+      "patch_err": "",
+      "latest": {
+        "name": "24.0.2+12",
+        "semver": "24.0.2+12",
+        "file": "OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+        "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/24/jdk/x64/windows/OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+        "checksum": "3890b8ed5af12224b80ee8a3b2476edc9e0e7276ce2cd35a50952e4fd7b68b4f",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "24.0.2+12",
+          "semver": "24.0.2+12",
+          "file": "OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+          "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/24/jdk/x64/windows/OpenJDK24U-jdk_x64_windows_hotspot_24.0.2_12.zip",
+          "checksum": "3890b8ed5af12224b80ee8a3b2476edc9e0e7276ce2cd35a50952e4fd7b68b4f",
+          "algo": ""
+        },
+        {
+          "name": "24.0.1+9",
+          "semver": "24.0.1+9",
+          "file": "OpenJDK24U-jdk_x64_windows_hotspot_24.0.1_9.zip",
+          "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.1%2B9/OpenJDK24U-jdk_x64_windows_hotspot_24.0.1_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/24/jdk/x64/windows/OpenJDK24U-jdk_x64_windows_hotspot_24.0.1_9.zip",
+          "checksum": "2ef7f20c00577747d23999c7b29a0d35d73aeeb9d67aec0aa9825e59084447c3",
+          "algo": ""
+        },
+        {
+          "name": "24+36",
+          "semver": "24.0.0+36",
+          "file": "OpenJDK24U-jdk_x64_windows_hotspot_24_36.zip",
+          "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24%2B36/OpenJDK24U-jdk_x64_windows_hotspot_24_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/24/jdk/x64/windows/OpenJDK24U-jdk_x64_windows_hotspot_24_36.zip",
+          "checksum": "4c27c9f5ddf12b2b8cdd3e1c57938976847db0dc7c4438dd8df8f29d1e798244",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.1+2",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.1+2",
+        "semver": "25.0.5+100000002.0.LTS",
+        "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+        "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+        "checksum": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1+2",
+          "semver": "25.0.5+100000002.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+          "checksum": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+          "algo": ""
+        },
+        {
+          "name": "25.0.5+8",
+          "semver": "25.0.5+8.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip",
+          "checksum": "636bdc13dc649ddc7d5921c5c7d23cca6e44fd19d662b45cc9c02135a6c96c42",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4.1+1",
+          "semver": "25.0.4+101.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.4.1_1.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4.1_1.zip",
+          "checksum": "00c847d804f4a78e9f04f2683faf14fed898535b177b7fc704486cb0284e9283",
+          "algo": ""
+        },
+        {
+          "name": "25.0.4+7",
+          "semver": "25.0.4+7.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.4_7.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B7/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4_7.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4_7.zip",
+          "checksum": "7caab7db43bf4b94a2e6252c699e70d90084f9aa7c943cd3414761fd540937ae",
+          "algo": ""
+        },
+        {
+          "name": "25.0.3+9",
+          "semver": "25.0.3+9.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.3_9.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.3%2B9/OpenJDK25U-jdk_x64_windows_hotspot_25.0.3_9.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.3_9.zip",
+          "checksum": "709312cd0420296d9b9de917fe6e28a5b979e875ee5ab91783fb79bcd5857235",
+          "algo": ""
+        },
+        {
+          "name": "25.0.2+10",
+          "semver": "25.0.2+10.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.2_10.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.2%2B10/OpenJDK25U-jdk_x64_windows_hotspot_25.0.2_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.2_10.zip",
+          "checksum": "06ac5f5444a1269dd11d11cbb7ab6ebaecedc60dc1caca82cdb56f29100b7b8c",
+          "algo": ""
+        },
+        {
+          "name": "25.0.1+8",
+          "semver": "25.0.1+8.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.1_8.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.1_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25.0.1_8.zip",
+          "checksum": "46897db80b6df8fad1f6cccce9e8514210bfd0181085dcd346f5c710a70a0d58",
+          "algo": ""
+        },
+        {
+          "name": "25+36",
+          "semver": "25.0.0+36.0.LTS",
+          "file": "OpenJDK25U-jdk_x64_windows_hotspot_25_36.zip",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_x64_windows_hotspot_25_36.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/25/jdk/x64/windows/OpenJDK25U-jdk_x64_windows_hotspot_25_36.zip",
+          "checksum": "ff76428a600a0925abbfb1dc55da30828b500f8038a13679a8c75b37892a96c3",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "26": {
+      "patch_name": "26.0.2.1+1",
+      "patch_err": "",
+      "latest": {
+        "name": "26.0.2.1+1",
+        "semver": "26.0.2+101",
+        "file": "OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+        "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/26/jdk/x64/windows/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+        "checksum": "cf914bf4cc6bf9cedcabec216165bafd10331c5b4d4f2e424b55f6a2e68a1cf5",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "26.0.2.1+1",
+          "semver": "26.0.2+101",
+          "file": "OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+          "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/26/jdk/x64/windows/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+          "checksum": "cf914bf4cc6bf9cedcabec216165bafd10331c5b4d4f2e424b55f6a2e68a1cf5",
+          "algo": ""
+        },
+        {
+          "name": "26.0.2+10",
+          "semver": "26.0.2+10",
+          "file": "OpenJDK26U-jdk_x64_windows_hotspot_26.0.2_10.zip",
+          "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2%2B10/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2_10.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/26/jdk/x64/windows/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2_10.zip",
+          "checksum": "0b532502e29a5d2babe608069f6df2423ae5e1aa714b715b560217cf8c6ce8ff",
+          "algo": ""
+        },
+        {
+          "name": "26.0.1+8",
+          "semver": "26.0.1+8",
+          "file": "OpenJDK26U-jdk_x64_windows_hotspot_26.0.1_8.zip",
+          "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.1%2B8/OpenJDK26U-jdk_x64_windows_hotspot_26.0.1_8.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/26/jdk/x64/windows/OpenJDK26U-jdk_x64_windows_hotspot_26.0.1_8.zip",
+          "checksum": "81b35819085dd73a204c3219464c5f154cb111a526ec63dad793c0eefd469b3d",
+          "algo": ""
+        },
+        {
+          "name": "26+35",
+          "semver": "26.0.0+35",
+          "file": "OpenJDK26U-jdk_x64_windows_hotspot_26_35.zip",
+          "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26%2B35/OpenJDK26U-jdk_x64_windows_hotspot_26_35.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/26/jdk/x64/windows/OpenJDK26U-jdk_x64_windows_hotspot_26_35.zip",
+          "checksum": "f36dbdfbd36401d6bf34c418e6405aedc17296cc72ec8335b5754d90e47aec64",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "27": {
+      "patch_name": "27.0.1.1+4",
+      "patch_err": "",
+      "latest": {
+        "name": "27.0.1.1+4",
+        "semver": "27.0.1+100000004",
+        "file": "OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+        "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/27/jdk/x64/windows/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+        "checksum": "e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "27.0.1.1+4",
+          "semver": "27.0.1+100000004",
+          "file": "OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+          "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/27/jdk/x64/windows/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+          "checksum": "e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87",
+          "algo": ""
+        },
+        {
+          "name": "27.0.1.0.2+1",
+          "semver": "27.0.1+0",
+          "file": "OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.0.2_1.zip",
+          "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.0.2_1.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/27/jdk/x64/windows/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.0.2_1.zip",
+          "checksum": "5fac419f00d2256941a6b1253a827bb8b904da215a1ec0667035e5592811c1dc",
+          "algo": ""
+        },
+        {
+          "name": "27+35",
+          "semver": "27.0.0+35",
+          "file": "OpenJDK27U-jdk_x64_windows_hotspot_27_35.zip",
+          "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_x64_windows_hotspot_27_35.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/27/jdk/x64/windows/OpenJDK27U-jdk_x64_windows_hotspot_27_35.zip",
+          "checksum": "2031c9c5c624737ed29a0624caaf5bcc25e74235834c28b4bfa88f7ba7a40e4a",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "8": {
+      "patch_name": "jdk8u514-b01",
+      "patch_err": "",
+      "latest": {
+        "name": "jdk8u514-b01",
+        "semver": "8.0.514+1",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+        "checksum": "c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "jdk8u514-b01",
+          "semver": "8.0.514+1",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip",
+          "checksum": "c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u512-b09",
+          "semver": "8.0.512+9",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip",
+          "checksum": "20f248ddd600f900cd9b235d50d54cdb27e7b750f140d381176a7612c53663cd",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u504-b01",
+          "semver": "8.0.504+1",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u504b01.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u504-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u504b01.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u504b01.zip",
+          "checksum": "ea43d46ede95b51e44a12c66711706cddc762e0a766c54bccea18954e902b2aa",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u502-b07",
+          "semver": "8.0.502+7",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u502b07.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u502-b07/OpenJDK8U-jdk_x64_windows_hotspot_8u502b07.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u502b07.zip",
+          "checksum": "3f193fe5e36409c564eb3b7668cb33cab96aa5879d9b284f25f8653e993b1c49",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u492-b09",
+          "semver": "8.0.492+9",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u492b09.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u492-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u492b09.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u492b09.zip",
+          "checksum": "1e33881ea6bfc1c532e3eaad1c1de7777169c0c1333e2b880621e0e0a16073b2",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u482-b08",
+          "semver": "8.0.482+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u482b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u482-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u482b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u482b08.zip",
+          "checksum": "51637ae41af1bce379a9d059109820864949c8d57ca302e0d502fcf329d33a72",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u472-b08",
+          "semver": "8.0.472+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u472b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u472-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u472b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u472b08.zip",
+          "checksum": "cbafb089f7c8a3e873607c8f4fe40e4943297f641d27806e055e782c82a33985",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u462-b08",
+          "semver": "8.0.462+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u462b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u462-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u462b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u462b08.zip",
+          "checksum": "c6c2d8e6c2cbf0b4ddb707e6edb9a00d8a7b04e9ed6dda7e62d43dc4d83d342c",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u452-b09",
+          "semver": "8.0.452+9",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u452b09.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u452-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u452b09.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u452b09.zip",
+          "checksum": "732f9e6015d6b0996ec5bae7e824996843295b366ea734557a158d87a7b8845b",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u442-b06",
+          "semver": "8.0.442+6",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u442b06.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u442-b06/OpenJDK8U-jdk_x64_windows_hotspot_8u442b06.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u442b06.zip",
+          "checksum": "ffe22d16a1ea6fe709a089f3472fedb783470b879634b26b32424e40bbd00b09",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u432-b06",
+          "semver": "8.0.432+6",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u432b06.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u432-b06/OpenJDK8U-jdk_x64_windows_hotspot_8u432b06.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u432b06.zip",
+          "checksum": "7780436b818b3bf8be7b56832f9e3f1ab74233736c4c0e34b3ae7c32c95e966e",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u422-b05",
+          "semver": "8.0.422+5",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u422b05.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u422-b05/OpenJDK8U-jdk_x64_windows_hotspot_8u422b05.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u422b05.zip",
+          "checksum": "3dfe7750f599c22cfcd37c98dbec0b88a2e5f0e5cc7e89ba76af2a7d47856dbf",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u412-b08",
+          "semver": "8.0.412+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u412b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u412-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u412b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u412b08.zip",
+          "checksum": "d37df800a005b91bed511e214821abf21ffe78d2c4d84f545268b1bd677e7401",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u402-b06",
+          "semver": "8.0.402+6",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u402b06.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u402-b06/OpenJDK8U-jdk_x64_windows_hotspot_8u402b06.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u402b06.zip",
+          "checksum": "74b53da7dd086e4eeb09a4eafef9864f292cd7975c5af36bbf47a673ec7760ae",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u392-b08",
+          "semver": "8.0.392+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u392b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u392-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u392b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u392b08.zip",
+          "checksum": "68711e896d0c40cd5accc06112a188c493658f9194a23fe8f8b6695394d9acf7",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u382-b05",
+          "semver": "8.0.382+5",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u382b05.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u382-b05/OpenJDK8U-jdk_x64_windows_hotspot_8u382b05.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u382b05.zip",
+          "checksum": "91e00e147a162b99778fe2ff8840a13b6b1c71335d149466e1e298befdb53809",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u372-b07",
+          "semver": "8.0.372+7",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u372b07.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u372-b07/OpenJDK8U-jdk_x64_windows_hotspot_8u372b07.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u372b07.zip",
+          "checksum": "590409d2f9d4f95325dc1a4a7ff5f52766d7c12ef06a50f3990ecf705a3f829c",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u362-b09",
+          "semver": "8.0.362+9",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u362b09.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u362-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u362b09.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u362b09.zip",
+          "checksum": "0a08945f8caf28a4eba82d9828e093fb95d944b84b4aef07dd43155158efe3da",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u352-b08",
+          "semver": "8.0.352+8",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u352b08.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u352-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u352b08.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u352b08.zip",
+          "checksum": "debea8cf24b93b6c34ec06bd4d85f4bc3b710d596419acbce25928e88e2805d0",
+          "algo": ""
+        },
+        {
+          "name": "jdk8u345-b01",
+          "semver": "8.0.345+1",
+          "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u345b01.zip",
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u345-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u345b01.zip",
+          "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u345b01.zip",
+          "checksum": "d01cefcb727547587fa40599e2683308a2e9d943da8d11ab3060aa33fe013f01",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "11.0.12+7": {
+      "asset": {
+        "name": "11.0.12+7",
+        "semver": "11.0.12+7",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.12_7.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.12%2B7/OpenJDK11U-jdk_x64_windows_hotspot_11.0.12_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.12_7.zip",
+        "checksum": "c54123dd4b0d6473221539e7003b8ca1c1757c5588c46465565b03bf8781f807",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.13+8": {
+      "asset": {
+        "name": "11.0.13+8",
+        "semver": "11.0.13+8",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.13_8.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.13%2B8/OpenJDK11U-jdk_x64_windows_hotspot_11.0.13_8.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.13_8.zip",
+        "checksum": "087d096032efe273d7e754a25c85d8e8cf44738a3e597ad86f55e0971acc3b8e",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.14+9": {
+      "asset": {
+        "name": "11.0.14+9",
+        "semver": "11.0.14+9",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.14_9.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.14%2B9/OpenJDK11U-jdk_x64_windows_hotspot_11.0.14_9.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.14_9.zip",
+        "checksum": "74cacadc37e5ba33e0055bf1de1a0754635fa70f9762c46c38e884158ad74e6a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.14.1+1": {
+      "asset": {
+        "name": "11.0.14.1+1",
+        "semver": "11.0.14+101",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.14.1_1.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.14.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.14.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.14.1_1.zip",
+        "checksum": "3e7da701aa92e441418299714f0ed6db10c3bb1e2db625c35a2c2cd9cc619731",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.15+10": {
+      "asset": {
+        "name": "11.0.15+10",
+        "semver": "11.0.15+10",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.15_10.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.15%2B10/OpenJDK11U-jdk_x64_windows_hotspot_11.0.15_10.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.15_10.zip",
+        "checksum": "866edfc9c0bb2c88b5648626af3bf82513f56d072721d0d517de5797fd829fef",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.16+8": {
+      "asset": {
+        "name": "11.0.16+8",
+        "semver": "11.0.16+8",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.16_8.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16%2B8/OpenJDK11U-jdk_x64_windows_hotspot_11.0.16_8.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.16_8.zip",
+        "checksum": "446196723c29ac6209c53b662fa73f1f555a01c08d75ef5b9155b0c29f8a82f1",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "11.0.16.1+1": {
+      "asset": {
+        "name": "11.0.16.1+1",
+        "semver": "11.0.16+101",
+        "file": "OpenJDK11U-jdk_x64_windows_hotspot_11.0.16.1_1.zip",
+        "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16.1%2B1/OpenJDK11U-jdk_x64_windows_hotspot_11.0.16.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/11/jdk/x64/windows/OpenJDK11U-jdk_x64_windows_hotspot_11.0.16.1_1.zip",
+        "checksum": "edbce5d11ae2602ef9444c814c5729fee4e6898f451c8adce4be2fe087fc6160",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17+35": {
+      "asset": {
+        "name": "17+35",
+        "semver": "17.0.0+35",
+        "file": "OpenJDK17-jdk_x64_windows_hotspot_17_35.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17%2B35/OpenJDK17-jdk_x64_windows_hotspot_17_35.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17-jdk_x64_windows_hotspot_17_35.zip",
+        "checksum": "79e1c949f8301eb0a5979bc245829a4419507d7f6ac567c870e5986daf48c1db",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.1+12": {
+      "asset": {
+        "name": "17.0.1+12",
+        "semver": "17.0.1+12",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.1_12.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.1%2B12/OpenJDK17U-jdk_x64_windows_hotspot_17.0.1_12.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.1_12.zip",
+        "checksum": "e5419773052ac6479ff211d5945f8625e0cdb036e69c0f71affaf02d5dc9aa0b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.2+8": {
+      "asset": {
+        "name": "17.0.2+8",
+        "semver": "17.0.2+8",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.2_8.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.2%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.2_8.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.2_8.zip",
+        "checksum": "d083479ca927dce2f586f779373d895e8bf668c632505740279390384edf03fa",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.3+7": {
+      "asset": {
+        "name": "17.0.3+7",
+        "semver": "17.0.3+7",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.3_7.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.3%2B7/OpenJDK17U-jdk_x64_windows_hotspot_17.0.3_7.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.3_7.zip",
+        "checksum": "595e361d1bbb627fe4a496e3c26c2a1562d118776310cfeb9ae8845e2906d9ab",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.4+8": {
+      "asset": {
+        "name": "17.0.4+8",
+        "semver": "17.0.4+8",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.4_8.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.4_8.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.4_8.zip",
+        "checksum": "35139d1ba8dd50853f9dbf34a4401a3d588ab54951ef98f447b7addbbab67060",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.4.1+1": {
+      "asset": {
+        "name": "17.0.4.1+1",
+        "semver": "17.0.4+101",
+        "file": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.4.1_1.zip",
+        "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.4.1_1.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/windows/OpenJDK17U-jdk_x64_windows_hotspot_17.0.4.1_1.zip",
+        "checksum": "3860d2ed7405674baeb0f9f4c71377421716759fe4301e92bdd4dd43c0442dc3",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "17.0.9+9": {
+      "asset": null,
+      "err": "查询版本 jdk-17.0.9+9 (windows/x64) 失败: API 返回 404"
+    },
+    "jdk8u302-b08": {
+      "asset": {
+        "name": "jdk8u302-b08",
+        "semver": "8.0.302+8",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u302b08.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u302-b08/OpenJDK8U-jdk_x64_windows_hotspot_8u302b08.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u302b08.zip",
+        "checksum": "3df3ebee978f5c9e9b4e34a74ce8d4b0c8f5bb7dfa83f2b315129c1eee6b70c4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "jdk8u312-b07": {
+      "asset": {
+        "name": "jdk8u312-b07",
+        "semver": "8.0.312+7",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u312b07.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u312-b07/OpenJDK8U-jdk_x64_windows_hotspot_8u312b07.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u312b07.zip",
+        "checksum": "d957ada22f53d201d78f0ad3844e9e55da0b279e67c1e6c9366276cb5d8a981a",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "jdk8u322-b06": {
+      "asset": {
+        "name": "jdk8u322-b06",
+        "semver": "8.0.322+6",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u322b06.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u322-b06/OpenJDK8U-jdk_x64_windows_hotspot_8u322b06.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u322b06.zip",
+        "checksum": "c9e06afb5df850e90a4da9da31c2edf10bd6da9962c4b253e91b41237f8fb2fb",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "jdk8u332-b09": {
+      "asset": {
+        "name": "jdk8u332-b09",
+        "semver": "8.0.332+9",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u332b09.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u332-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u332b09.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u332b09.zip",
+        "checksum": "780bc92292e3f9899235457189d7aa6943833c9f426d104931d399bc404c89d3",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "jdk8u342-b07": {
+      "asset": {
+        "name": "jdk8u342-b07",
+        "semver": "8.0.342+7",
+        "file": "OpenJDK8U-jdk_x64_windows_hotspot_8u342b07.zip",
+        "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u342-b07/OpenJDK8U-jdk_x64_windows_hotspot_8u342b07.zip",
+        "mirror_url": "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/8/jdk/x64/windows/OpenJDK8U-jdk_x64_windows_hotspot_8u342b07.zip",
+        "checksum": "92751b959642f664acac388ad94da9c9031b7ff02a747f3b0a1e094f5e95da4b",
+        "algo": ""
+      },
+      "err": ""
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:46:13+08:00"
+}

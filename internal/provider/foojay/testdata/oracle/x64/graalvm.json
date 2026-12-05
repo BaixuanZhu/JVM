@@ -1,0 +1,362 @@
+{
+  "arch": "x64",
+  "distro": "graalvm",
+  "captured_at": "2026-12-05T10:08:05+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "21": {
+      "patch_name": "21.0.12",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.12",
+        "semver": "21.0.12",
+        "file": "graalvm-jdk-21.0.12_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.12_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "7560971e52b236ddba7a22e7a682a9a185e56a2f6ee9cd6c4ecbb800e9643990",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.12",
+          "semver": "21.0.12",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.4",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.4",
+        "semver": "25.0.4",
+        "file": "graalvm-jdk-25.0.4_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.4_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "5198b29a6448cb72b9a3cef10866723e2d1e2ec4799561a344e032bb7c61e555",
+        "algo": ""
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.4",
+          "semver": "25.0.4",
+          "file": "",
+          "url": "",
+          "mirror_url": "",
+          "checksum": "",
+          "algo": ""
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "17.0.10": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "17.0.11": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "17.0.12": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "17.0.7": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "17.0.8": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "17.0.9": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 17 (17 及更早不在 Oracle CDN)"
+    },
+    "20.0.1": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 20 (17 及更早不在 Oracle CDN)"
+    },
+    "20.0.2": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 20 (17 及更早不在 Oracle CDN)"
+    },
+    "21": {
+      "asset": {
+        "name": "21.0.12",
+        "semver": "21.0.12",
+        "file": "graalvm-jdk-21.0.12_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.12_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "7560971e52b236ddba7a22e7a682a9a185e56a2f6ee9cd6c4ecbb800e9643990",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.1": {
+      "asset": {
+        "name": "21.0.1",
+        "semver": "21.0.1",
+        "file": "graalvm-jdk-21.0.1_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.1_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "16ec0dbd1d4707870410bd59212186087a5bc126c31917e9836daed8018053c8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.10": {
+      "asset": {
+        "name": "21.0.10",
+        "semver": "21.0.10",
+        "file": "graalvm-jdk-21.0.10_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.10_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "853724fa4944b369969ca5a348a31cbc143ec31d770124e36917e4997a8d94d2",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.11": {
+      "asset": {
+        "name": "21.0.11",
+        "semver": "21.0.11",
+        "file": "graalvm-jdk-21.0.11_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.11_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "fc487b76723a922eb65885e5fada8333bca64b752417a4cfa76ebec2a048666b",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.2": {
+      "asset": {
+        "name": "21.0.2",
+        "semver": "21.0.2",
+        "file": "graalvm-jdk-21.0.2_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.2_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "bc5027e506775813131509247424d4af839ad23224a7787b7770ae82eeb3b32d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.3": {
+      "asset": {
+        "name": "21.0.3",
+        "semver": "21.0.3",
+        "file": "graalvm-jdk-21.0.3_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.3_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "7eba0078c5bccb99dd75aa294a2c65258ac83684d105115ca6c3a94af861317d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.4": {
+      "asset": {
+        "name": "21.0.4",
+        "semver": "21.0.4",
+        "file": "graalvm-jdk-21.0.4_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.4_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "4ec2221e3382777cff8a6a64c5d00973045e4245f4c912e36d2a07c61fb63920",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.5": {
+      "asset": {
+        "name": "21.0.5",
+        "semver": "21.0.5",
+        "file": "graalvm-jdk-21.0.5_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.5_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "d5784cbdc87f84b5cbd6c9d09c6f1d4611954f139fcfc795005c58dffd7f6b41",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.6": {
+      "asset": {
+        "name": "21.0.6",
+        "semver": "21.0.6",
+        "file": "graalvm-jdk-21.0.6_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.6_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "06f0edb4d7e6c0063ca0db696538652bbd3983b81f264171da2961873c5e9e6d",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.7": {
+      "asset": {
+        "name": "21.0.7",
+        "semver": "21.0.7",
+        "file": "graalvm-jdk-21.0.7_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.7_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "0f7d09fb9bb3adc823e8cc12954730ba71d99699d169d47626d9088372b0854f",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.8": {
+      "asset": {
+        "name": "21.0.8",
+        "semver": "21.0.8",
+        "file": "graalvm-jdk-21.0.8_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.8_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "0401a5c9b4a5478640b0d5563a5e0f2c97513ab689c5ee647d41293b92eed0e4",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "21.0.9": {
+      "asset": {
+        "name": "21.0.9",
+        "semver": "21.0.9",
+        "file": "graalvm-jdk-21.0.9_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/21/archive/graalvm-jdk-21.0.9_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "d9abf0fba5c21e7f05bbd205cfdcb82a4db4e2da330be6d92ab79e233ac936f8",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "22": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 22 (17 及更早不在 Oracle CDN)"
+    },
+    "22.0.1": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 22 (17 及更早不在 Oracle CDN)"
+    },
+    "22.0.2": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 22 (17 及更早不在 Oracle CDN)"
+    },
+    "23": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 23 (17 及更早不在 Oracle CDN)"
+    },
+    "23.0.1": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 23 (17 及更早不在 Oracle CDN)"
+    },
+    "23.0.2": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 23 (17 及更早不在 Oracle CDN)"
+    },
+    "24": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 24 (17 及更早不在 Oracle CDN)"
+    },
+    "24.0.1": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 24 (17 及更早不在 Oracle CDN)"
+    },
+    "24.0.2": {
+      "asset": null,
+      "err": "GraalVM (Oracle) 仅提供 CPU LTS 版本 [21 25], 不支持大版本 24 (17 及更早不在 Oracle CDN)"
+    },
+    "25": {
+      "asset": {
+        "name": "25.0.4",
+        "semver": "25.0.4",
+        "file": "graalvm-jdk-25.0.4_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.4_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "5198b29a6448cb72b9a3cef10866723e2d1e2ec4799561a344e032bb7c61e555",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.0": {
+      "asset": null,
+      "err": "GraalVM 没有 25.0.0 版本 (archive 自 25.0.1 起保留)"
+    },
+    "25.0.1": {
+      "asset": {
+        "name": "25.0.1",
+        "semver": "25.0.1",
+        "file": "graalvm-jdk-25.0.1_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.1_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "5398592ecdf8f47f4b481896e1e63cbfff4cb8e0ba61538526e3b3795b1a85e5",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.2": {
+      "asset": {
+        "name": "25.0.2",
+        "semver": "25.0.2",
+        "file": "graalvm-jdk-25.0.2_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.2_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "dde02ac2a83645abaf88f2ff2c04cdc8a71681722327d6ed3ced829d51cc0d82",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.3": {
+      "asset": {
+        "name": "25.0.3",
+        "semver": "25.0.3",
+        "file": "graalvm-jdk-25.0.3_windows-x64_bin.zip",
+        "url": "https://download.oracle.com/graalvm/25/archive/graalvm-jdk-25.0.3_windows-x64_bin.zip",
+        "mirror_url": "",
+        "checksum": "8678e147a7e3c32eca47f1466d199b5c7346c9aad2ee55b51ebdf504d6ea7c72",
+        "algo": ""
+      },
+      "err": ""
+    },
+    "25.0.4.1": {
+      "asset": null,
+      "err": "GraalVM 没有 25.0.4.1 版本 (archive 自 25.0.1 起保留)"
+    },
+    "25.0.4.1.1": {
+      "asset": null,
+      "err": "无效的 GraalVM 版本号 \"25.0.4.1.1\" (形如 21.0.12 / 25.0.4.1)"
+    },
+    "25.0.5": {
+      "asset": null,
+      "err": "GraalVM 没有 25.0.5 版本 (archive 自 25.0.1 起保留)"
+    },
+    "25.0.5.0.2": {
+      "asset": null,
+      "err": "无效的 GraalVM 版本号 \"25.0.5.0.2\" (形如 21.0.12 / 25.0.4.1)"
+    },
+    "25.0.5.0.3": {
+      "asset": null,
+      "err": "无效的 GraalVM 版本号 \"25.0.5.0.3\" (形如 21.0.12 / 25.0.4.1)"
+    },
+    "25.0.5.1": {
+      "asset": null,
+      "err": "GraalVM 没有 25.0.5.1 版本 (archive 自 25.0.1 起保留)"
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:53:16+08:00"
+}

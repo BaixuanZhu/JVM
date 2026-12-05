@@ -11,10 +11,11 @@
 *.sh    text eol=lf
 Makefile text eol=lf
 
-# 二进制 / 构建产物: 不做行尾转换
+# 二进制 / 构建产物: 不做行尾转换 (*.gz 是录制的 API 响应夹具, 见 internal/provider/foojay/testdata)
 *.exe   binary
 *.zip   binary
 *.msi   binary
+*.gz    binary
 
 # Trellis: append-only developer journals should merge cleanly across
 # parallel sessions/worktrees — each session only appends a new block, so

@@ -1,0 +1,2147 @@
+{
+  "arch": "x64",
+  "distro": "liberica",
+  "captured_at": "2026-12-05T10:08:01+08:00",
+  "stable": true,
+  "releases": [
+    {
+      "major": 11,
+      "lts": true
+    },
+    {
+      "major": 17,
+      "lts": true
+    },
+    {
+      "major": 21,
+      "lts": true
+    },
+    {
+      "major": 25,
+      "lts": true
+    }
+  ],
+  "releases_err": "",
+  "majors": {
+    "11": {
+      "patch_name": "11.0.33.0.3+7",
+      "patch_err": "",
+      "latest": {
+        "name": "11.0.33.0.3+7",
+        "semver": "11.0.33.0.3+7",
+        "file": "bellsoft-jdk11.0.33.0.3+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/11.0.33.0.3+7/bellsoft-jdk11.0.33.0.3+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "e4d7465d577dbd76a361a28aab4e992da6a7ed87",
+        "algo": "sha1"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "11.0.33.1+5",
+          "semver": "11.0.33.1+5",
+          "file": "bellsoft-jdk11.0.33.1+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.33.1+5/bellsoft-jdk11.0.33.1+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "70cb689fff3b2130ea121a4bae07d065890efacb",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.33.0.3+7",
+          "semver": "11.0.33.0.3+7",
+          "file": "bellsoft-jdk11.0.33.0.3+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.33.0.3+7/bellsoft-jdk11.0.33.0.3+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "e4d7465d577dbd76a361a28aab4e992da6a7ed87",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.33.0.2+5",
+          "semver": "11.0.33.0.2+5",
+          "file": "bellsoft-jdk11.0.33.0.2+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.33.0.2+5/bellsoft-jdk11.0.33.0.2+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "12d33acb215ae053f8ba87e14af2951ecf5731f0",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.33+11",
+          "semver": "11.0.33+11",
+          "file": "bellsoft-jdk11.0.33+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.33+11/bellsoft-jdk11.0.33+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "8c21309ed6319b276eaa95f5977aabc76e586b9c",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.32.1+1",
+          "semver": "11.0.32.1+1",
+          "file": "bellsoft-jdk11.0.32.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.32.1+1/bellsoft-jdk11.0.32.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "7691af509607b07f3e4a9ca584fe2be6531984cb",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.32+11",
+          "semver": "11.0.32+11",
+          "file": "bellsoft-jdk11.0.32+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.32+11/bellsoft-jdk11.0.32+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "1f2b39bffbe98cb0d98f948a43f294691e58792a",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.31+11",
+          "semver": "11.0.31+11",
+          "file": "bellsoft-jdk11.0.31+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.31+11/bellsoft-jdk11.0.31+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "24c46d8262bab405c11b4b4457939ac9da5f605a",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.30+9",
+          "semver": "11.0.30+9",
+          "file": "bellsoft-jdk11.0.30+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.30+9/bellsoft-jdk11.0.30+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "bf890f8b11034fa8836a0a724bb75cbfde02ae16",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.29+12",
+          "semver": "11.0.29+12",
+          "file": "bellsoft-jdk11.0.29+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.29+12/bellsoft-jdk11.0.29+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "70df5cda968aa2e7e264a678cdc5cb14d523a2d9",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.29+10",
+          "semver": "11.0.29+10",
+          "file": "bellsoft-jdk11.0.29+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.29+10/bellsoft-jdk11.0.29+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "75350cb189c59357dee696421d7ffbbe0593ba13",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.28+12",
+          "semver": "11.0.28+12",
+          "file": "bellsoft-jdk11.0.28+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.28+12/bellsoft-jdk11.0.28+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "86ca42e1c0f092064dcd70fb8fece0e4295eb3ad",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.27+9",
+          "semver": "11.0.27+9",
+          "file": "bellsoft-jdk11.0.27+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.27+9/bellsoft-jdk11.0.27+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6ed1b79583e77169baa05dc82c8244add9dcd0f4",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.26+9",
+          "semver": "11.0.26+9",
+          "file": "bellsoft-jdk11.0.26+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.26+9/bellsoft-jdk11.0.26+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "cfa1f7619bafd57b68b9a5f265ba52576018be34",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.25+11",
+          "semver": "11.0.25+11",
+          "file": "bellsoft-jdk11.0.25+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.25+11/bellsoft-jdk11.0.25+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "a035f9153b0b96d5ac6155f824fa928d7a8d5f86",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.24+9",
+          "semver": "11.0.24+9",
+          "file": "bellsoft-jdk11.0.24+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.24+9/bellsoft-jdk11.0.24+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "a0b050ae984c491c8655103eef8e875835b0d3ee",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.23+12",
+          "semver": "11.0.23+12",
+          "file": "bellsoft-jdk11.0.23+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.23+12/bellsoft-jdk11.0.23+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "8472f8f9fbe6bac78796dc0827cd9fb7e775e539",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.23+10",
+          "semver": "11.0.23+10",
+          "file": "bellsoft-jdk11.0.23+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.23+10/bellsoft-jdk11.0.23+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "cf9e3cd8fa863c3ade449b7e650b8382d165c72c",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.22+12",
+          "semver": "11.0.22+12",
+          "file": "bellsoft-jdk11.0.22+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.22+12/bellsoft-jdk11.0.22+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "c263cc26dcf34a22d0ac800ee71bbf2afbd03fe2",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.21+10",
+          "semver": "11.0.21+10",
+          "file": "bellsoft-jdk11.0.21+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.21+10/bellsoft-jdk11.0.21+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "f593dfdecb755644bd503b5bb2365f1472719a14",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.20.1+1",
+          "semver": "11.0.20.1+1",
+          "file": "bellsoft-jdk11.0.20.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.20.1+1/bellsoft-jdk11.0.20.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "b41bd8eec8eead42b9a99abfbcd4513b3c15b03e",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.20+8",
+          "semver": "11.0.20+8",
+          "file": "bellsoft-jdk11.0.20+8-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.20+8/bellsoft-jdk11.0.20+8-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "581cc953c784d0d989d9cdfe60d04f2170304d58",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.19+7",
+          "semver": "11.0.19+7",
+          "file": "bellsoft-jdk11.0.19+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.19+7/bellsoft-jdk11.0.19+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "38d305365c8aa7b69b30e3ce52f841138c856fa0",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.18+10",
+          "semver": "11.0.18+10",
+          "file": "bellsoft-jdk11.0.18+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.18+10/bellsoft-jdk11.0.18+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "37e971e33fbfe77b458fc13e605603386371fe82",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.17+7",
+          "semver": "11.0.17+7",
+          "file": "bellsoft-jdk11.0.17+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.17+7/bellsoft-jdk11.0.17+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "c3c9b5247759644cceac93498e61700086a7b76f",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.16.1+1",
+          "semver": "11.0.16.1+1",
+          "file": "bellsoft-jdk11.0.16.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.16.1+1/bellsoft-jdk11.0.16.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "59ae1e66d5ec299747c188f931942f996e75df51",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.16+8",
+          "semver": "11.0.16+8",
+          "file": "bellsoft-jdk11.0.16+8-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.16+8/bellsoft-jdk11.0.16+8-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "0f5a6de84c4fc3184b55eeedb9cef299ab525f16",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.15.1+2",
+          "semver": "11.0.15.1+2",
+          "file": "bellsoft-jdk11.0.15.1+2-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.15.1+2/bellsoft-jdk11.0.15.1+2-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "637d9dbaf44856b4032e3a488909883325f61fb0",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.15+10",
+          "semver": "11.0.15+10",
+          "file": "bellsoft-jdk11.0.15+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.15+10/bellsoft-jdk11.0.15+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "b17baaab80c6c5692552753086fc51f98cf841bc",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.14.1+1",
+          "semver": "11.0.14.1+1",
+          "file": "bellsoft-jdk11.0.14.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.14.1+1/bellsoft-jdk11.0.14.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6fcfebdb0b7fbf15d21d9d5f7a2ca5fa51b1f604",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.14+9",
+          "semver": "11.0.14+9",
+          "file": "bellsoft-jdk11.0.14+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.14+9/bellsoft-jdk11.0.14+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "bfe62ca8eeef4b3b77e8a914005d9c52d897e1a9",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.13+8",
+          "semver": "11.0.13+8",
+          "file": "bellsoft-jdk11.0.13+8-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.13+8/bellsoft-jdk11.0.13+8-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "34b79dcbe5ccc6369d3cc1a8bd93d8bd656b7e0e",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.12+7",
+          "semver": "11.0.12+7",
+          "file": "bellsoft-jdk11.0.12+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.12+7/bellsoft-jdk11.0.12+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "52910fe3bd6180a427c46b3d46fcdb5cfd48fe79",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.11+9",
+          "semver": "11.0.11+9",
+          "file": "bellsoft-jdk11.0.11+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.11+9/bellsoft-jdk11.0.11+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "64031d10d9043e933e411c3705828a16a2040c67",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.10+9",
+          "semver": "11.0.10+9",
+          "file": "bellsoft-jdk11.0.10+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.10+9/bellsoft-jdk11.0.10+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6fdd5dda057cfa3de86bf64fc5526e9ff87be633",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.9.1+1",
+          "semver": "11.0.9.1+1",
+          "file": "bellsoft-jdk11.0.9.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.9.1+1/bellsoft-jdk11.0.9.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "50db45426c614d0854d3b212ebfcd83bb3aa3f7a",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.9+12",
+          "semver": "11.0.9+12",
+          "file": "bellsoft-jdk11.0.9+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.9+12/bellsoft-jdk11.0.9+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "a12fcb1583d0fc8cdda835c0e0ffb2759c403f38",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.9+11",
+          "semver": "11.0.9+11",
+          "file": "bellsoft-jdk11.0.9+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.9+11/bellsoft-jdk11.0.9+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "dcb16329227710231d109e992e5bad692b23c351",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.8+10",
+          "semver": "11.0.8+10",
+          "file": "bellsoft-jdk11.0.8+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.8+10/bellsoft-jdk11.0.8+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "153f6a05dea22c36e8a2c96f514b5f3ef5fd97f2",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.7+10",
+          "semver": "11.0.7+10",
+          "file": "bellsoft-jdk11.0.7+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.7+10/bellsoft-jdk11.0.7+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "511ca6115a8271cabd37fef5f68fb9f87025bf7b",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.6+10",
+          "semver": "11.0.6+10",
+          "file": "bellsoft-jdk11.0.6+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.6+10/bellsoft-jdk11.0.6+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9ea4c8e5709cd68bd80e3136b8feddb218603ab6",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.5+11",
+          "semver": "11.0.5+11",
+          "file": "bellsoft-jdk11.0.5+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.5+11/bellsoft-jdk11.0.5+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9956658bdc98f844bacbf451b8e8f0622544b539",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.5+10",
+          "semver": "11.0.5+10",
+          "file": "bellsoft-jdk11.0.5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.5+10/bellsoft-jdk11.0.5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "bfe201e90e2b05dbf0b8cfb0116dd850acba5cb3",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.4+10",
+          "semver": "11.0.4+10",
+          "file": "bellsoft-jdk11.0.4-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.4+10/bellsoft-jdk11.0.4-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6f50b5e2c8eedc24eca0c598265d9b6310a9463a",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.3+12",
+          "semver": "11.0.3+12",
+          "file": "bellsoft-jdk11.0.3-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.3+12/bellsoft-jdk11.0.3-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "0e16b2b936f4f73bbaea248f0338edd06dcf6de0",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.2+7",
+          "semver": "11.0.2+7",
+          "file": "bellsoft-jdk11.0.2-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.2+7/bellsoft-jdk11.0.2-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "4f2109361256b33a15cd8a6e2c21bc473875c05a",
+          "algo": "sha1"
+        },
+        {
+          "name": "11.0.1",
+          "semver": "11.0.1",
+          "file": "bellsoft-jdk11.0.1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11.0.1/bellsoft-jdk11.0.1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "fc0601ae33899686abbd2439633c2043f63b5742",
+          "algo": "sha1"
+        },
+        {
+          "name": "11",
+          "semver": "11",
+          "file": "bellsoft-jdk11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/11/bellsoft-jdk11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "1d826a1a6dfd61584246e5286d500b4f4e2cde28",
+          "algo": "sha1"
+        }
+      ],
+      "versions_err": ""
+    },
+    "17": {
+      "patch_name": "17.0.21.0.3+5",
+      "patch_err": "",
+      "latest": {
+        "name": "17.0.21.0.3+5",
+        "semver": "17.0.21.0.3+5",
+        "file": "bellsoft-jdk17.0.21.0.3+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/17.0.21.0.3+5/bellsoft-jdk17.0.21.0.3+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "6c9839bdfafa923cb1f70f6df0a1734fa15b5e3f",
+        "algo": "sha1"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "17.0.21.1+5",
+          "semver": "17.0.21.1+5",
+          "file": "bellsoft-jdk17.0.21.1+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.21.1+5/bellsoft-jdk17.0.21.1+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "a179cce2cd69133702970d51dbf771d8df277140",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.21.0.3+5",
+          "semver": "17.0.21.0.3+5",
+          "file": "bellsoft-jdk17.0.21.0.3+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.21.0.3+5/bellsoft-jdk17.0.21.0.3+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6c9839bdfafa923cb1f70f6df0a1734fa15b5e3f",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.21.0.2+5",
+          "semver": "17.0.21.0.2+5",
+          "file": "bellsoft-jdk17.0.21.0.2+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.21.0.2+5/bellsoft-jdk17.0.21.0.2+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "293cc2a2ec855098495abea7b290f1e13d64f4e6",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.21+11",
+          "semver": "17.0.21+11",
+          "file": "bellsoft-jdk17.0.21+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.21+11/bellsoft-jdk17.0.21+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "5aa49863249822ef9038b275e2d6d06dbdd193de",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.20.1+1",
+          "semver": "17.0.20.1+1",
+          "file": "bellsoft-jdk17.0.20.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.20.1+1/bellsoft-jdk17.0.20.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6564fe8df02b878e5abdb2b12b60dbca8e0970b4",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.20+10",
+          "semver": "17.0.20+10",
+          "file": "bellsoft-jdk17.0.20+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.20+10/bellsoft-jdk17.0.20+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "182c814f47efae0dc9d7db3b3fa4fefecc35c6ed",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.19+11",
+          "semver": "17.0.19+11",
+          "file": "bellsoft-jdk17.0.19+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.19+11/bellsoft-jdk17.0.19+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "703b417069f9799c516ed9c0954ac385fa226590",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.18+10",
+          "semver": "17.0.18+10",
+          "file": "bellsoft-jdk17.0.18+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.18+10/bellsoft-jdk17.0.18+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "808e5421e0c81e493399ea4c7c88e9c2b0668606",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.17+15",
+          "semver": "17.0.17+15",
+          "file": "bellsoft-jdk17.0.17+15-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.17+15/bellsoft-jdk17.0.17+15-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "0efbcb34ece578a12230147932044e988451f2a7",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.17+11",
+          "semver": "17.0.17+11",
+          "file": "bellsoft-jdk17.0.17+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.17+11/bellsoft-jdk17.0.17+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "76e3726edc4cc1cd30f0ba0daac495c17e1bb38c",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.16+12",
+          "semver": "17.0.16+12",
+          "file": "bellsoft-jdk17.0.16+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.16+12/bellsoft-jdk17.0.16+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "0ab16b907f8e8c382557243a14052ef62760d644",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.15+10",
+          "semver": "17.0.15+10",
+          "file": "bellsoft-jdk17.0.15+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.15+10/bellsoft-jdk17.0.15+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "7e1438374397b23a56d6e0fc14cb6732a3b642e1",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.14+10",
+          "semver": "17.0.14+10",
+          "file": "bellsoft-jdk17.0.14+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.14+10/bellsoft-jdk17.0.14+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "abb7cec55f874faa45b8f103b6aed1947b3df0a9",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.13+12",
+          "semver": "17.0.13+12",
+          "file": "bellsoft-jdk17.0.13+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.13+12/bellsoft-jdk17.0.13+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "270c5c067c873aea836064edcfbe42589ba50ed2",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.12+10",
+          "semver": "17.0.12+10",
+          "file": "bellsoft-jdk17.0.12+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.12+10/bellsoft-jdk17.0.12+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9730db02a5cbc208340f6581f7ca9f13f50ba0fd",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.11+12",
+          "semver": "17.0.11+12",
+          "file": "bellsoft-jdk17.0.11+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.11+12/bellsoft-jdk17.0.11+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "40d3f7d474c8c98f24d65a1fa32e6a81a6eeef22",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.11+10",
+          "semver": "17.0.11+10",
+          "file": "bellsoft-jdk17.0.11+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.11+10/bellsoft-jdk17.0.11+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9f7242021996db20226ebea04faf4445638188e2",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.10+13",
+          "semver": "17.0.10+13",
+          "file": "bellsoft-jdk17.0.10+13-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.10+13/bellsoft-jdk17.0.10+13-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "24a4314bd1e32dc29061b012cb1ddba71f4ba589",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.9+11",
+          "semver": "17.0.9+11",
+          "file": "bellsoft-jdk17.0.9+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.9+11/bellsoft-jdk17.0.9+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "c70350612b58dd0482b707955c0407d3250e8677",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.8.1+1",
+          "semver": "17.0.8.1+1",
+          "file": "bellsoft-jdk17.0.8.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.8.1+1/bellsoft-jdk17.0.8.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "d8eba64bf425256f18f12c71bce7def58dd075d7",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.8+7",
+          "semver": "17.0.8+7",
+          "file": "bellsoft-jdk17.0.8+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.8+7/bellsoft-jdk17.0.8+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "e1350e0f338f3fafb950d5e0a9093dedda434ca3",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.7+7",
+          "semver": "17.0.7+7",
+          "file": "bellsoft-jdk17.0.7+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.7+7/bellsoft-jdk17.0.7+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "90b0673c221202d3fcddeb1772d42e33f4c20000",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.6+10",
+          "semver": "17.0.6+10",
+          "file": "bellsoft-jdk17.0.6+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.6+10/bellsoft-jdk17.0.6+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "04397d865b19e2d4b8102f4070b6c7a946846d6a",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.5+8",
+          "semver": "17.0.5+8",
+          "file": "bellsoft-jdk17.0.5+8-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.5+8/bellsoft-jdk17.0.5+8-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "62739cc839240eb7841dd41fb05836856a78d804",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.4.1+1",
+          "semver": "17.0.4.1+1",
+          "file": "bellsoft-jdk17.0.4.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.4.1+1/bellsoft-jdk17.0.4.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "fd7d54d6b794b45736f87328d069a3663f2b16c9",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.4+8",
+          "semver": "17.0.4+8",
+          "file": "bellsoft-jdk17.0.4+8-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.4+8/bellsoft-jdk17.0.4+8-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "c55aa30000f4d6b4f1967b85102fd8c2828f9a21",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.3.1+2",
+          "semver": "17.0.3.1+2",
+          "file": "bellsoft-jdk17.0.3.1+2-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.3.1+2/bellsoft-jdk17.0.3.1+2-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "ebd436a9a30df993676d935731ed86b2d65f1ae7",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.3+7",
+          "semver": "17.0.3+7",
+          "file": "bellsoft-jdk17.0.3+7-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.3+7/bellsoft-jdk17.0.3+7-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "7634f9f0931d5da06ccb93b5a88824cb493b512d",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.2+9",
+          "semver": "17.0.2+9",
+          "file": "bellsoft-jdk17.0.2+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.2+9/bellsoft-jdk17.0.2+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "a873833aecfe07e77683be26940d845b8a107edc",
+          "algo": "sha1"
+        },
+        {
+          "name": "17.0.1+12",
+          "semver": "17.0.1+12",
+          "file": "bellsoft-jdk17.0.1+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17.0.1+12/bellsoft-jdk17.0.1+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "8f7ef2df7f1a065e6cf87a237e745a3f777a853e",
+          "algo": "sha1"
+        },
+        {
+          "name": "17+35",
+          "semver": "17+35",
+          "file": "bellsoft-jdk17+35-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/17+35/bellsoft-jdk17+35-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "602279632390b2d0ba46663874c0b0e3abbd5563",
+          "algo": "sha1"
+        }
+      ],
+      "versions_err": ""
+    },
+    "21": {
+      "patch_name": "21.0.13.0.3+5",
+      "patch_err": "",
+      "latest": {
+        "name": "21.0.13.0.3+5",
+        "semver": "21.0.13.0.3+5",
+        "file": "bellsoft-jdk21.0.13.0.3+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/21.0.13.0.3+5/bellsoft-jdk21.0.13.0.3+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "cf1bf4593b445f2f8b08c932e08ce5b9dd4471be",
+        "algo": "sha1"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "21.0.13.1+5",
+          "semver": "21.0.13.1+5",
+          "file": "bellsoft-jdk21.0.13.1+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.13.1+5/bellsoft-jdk21.0.13.1+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "c67b95d2f76c3182aa5bd359160634108548d495",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.13.0.3+5",
+          "semver": "21.0.13.0.3+5",
+          "file": "bellsoft-jdk21.0.13.0.3+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.13.0.3+5/bellsoft-jdk21.0.13.0.3+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "cf1bf4593b445f2f8b08c932e08ce5b9dd4471be",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.13.0.2+5",
+          "semver": "21.0.13.0.2+5",
+          "file": "bellsoft-jdk21.0.13.0.2+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.13.0.2+5/bellsoft-jdk21.0.13.0.2+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "5dbf8f53f7b13eb2abc462c7d3aaa0e6b3905875",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.13+11",
+          "semver": "21.0.13+11",
+          "file": "bellsoft-jdk21.0.13+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.13+11/bellsoft-jdk21.0.13+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "1e867e3ecc01816b5e399afa061171aee575be9f",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.12.1+1",
+          "semver": "21.0.12.1+1",
+          "file": "bellsoft-jdk21.0.12.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.12.1+1/bellsoft-jdk21.0.12.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9e046ab93a7361d62ad502ded1567040365440bc",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.12+10",
+          "semver": "21.0.12+10",
+          "file": "bellsoft-jdk21.0.12+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.12+10/bellsoft-jdk21.0.12+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "ac61fe675dda0a1de4a132ec41e1f5bbd2d84dbf",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.11+11",
+          "semver": "21.0.11+11",
+          "file": "bellsoft-jdk21.0.11+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.11+11/bellsoft-jdk21.0.11+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "f6b3e536115bdf8fdbf5ec50374fe8b4e41f61e2",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.10+10",
+          "semver": "21.0.10+10",
+          "file": "bellsoft-jdk21.0.10+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.10+10/bellsoft-jdk21.0.10+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "21792d732e177409ea5863ba20840dc4cf18a2fb",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.9+15",
+          "semver": "21.0.9+15",
+          "file": "bellsoft-jdk21.0.9+15-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.9+15/bellsoft-jdk21.0.9+15-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "09db5f455e93672e14e99c46014def2345c57c02",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.9+11",
+          "semver": "21.0.9+11",
+          "file": "bellsoft-jdk21.0.9+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.9+11/bellsoft-jdk21.0.9+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "8afc05ddb949647a53b60bbd5d34599c2216c356",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.8+12",
+          "semver": "21.0.8+12",
+          "file": "bellsoft-jdk21.0.8+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.8+12/bellsoft-jdk21.0.8+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "35d0fe7f6141caebb256b9c0467da33002a6f0d9",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.7+9",
+          "semver": "21.0.7+9",
+          "file": "bellsoft-jdk21.0.7+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.7+9/bellsoft-jdk21.0.7+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "2885e0cad4f16a6317bcf3ebafb68d65da183ae8",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.6+10",
+          "semver": "21.0.6+10",
+          "file": "bellsoft-jdk21.0.6+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.6+10/bellsoft-jdk21.0.6+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6ed3a51fc44347ea3186b19ff725ad801b3ef862",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.5+11",
+          "semver": "21.0.5+11",
+          "file": "bellsoft-jdk21.0.5+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.5+11/bellsoft-jdk21.0.5+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "66cec04f05d838b874edd8a49932be2b4b6b04ba",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.4+9",
+          "semver": "21.0.4+9",
+          "file": "bellsoft-jdk21.0.4+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.4+9/bellsoft-jdk21.0.4+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "cef793679137e884d648791c163551ae2e5391ae",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.3+12",
+          "semver": "21.0.3+12",
+          "file": "bellsoft-jdk21.0.3+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.3+12/bellsoft-jdk21.0.3+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "cdbd3d908292ade118a5a6186a5905972bc8fa2c",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.3+10",
+          "semver": "21.0.3+10",
+          "file": "bellsoft-jdk21.0.3+10-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.3+10/bellsoft-jdk21.0.3+10-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "af2cb6b352a04bf0e31901d6e496380e4ae5bd76",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.2+14",
+          "semver": "21.0.2+14",
+          "file": "bellsoft-jdk21.0.2+14-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.2+14/bellsoft-jdk21.0.2+14-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "aa5de8d30702ad6f2b64921df1ac5d61b76966e3",
+          "algo": "sha1"
+        },
+        {
+          "name": "21.0.1+12",
+          "semver": "21.0.1+12",
+          "file": "bellsoft-jdk21.0.1+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21.0.1+12/bellsoft-jdk21.0.1+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "6b995c190805f6639eff05ccba8d44694ef59d28",
+          "algo": "sha1"
+        },
+        {
+          "name": "21+37",
+          "semver": "21+37",
+          "file": "bellsoft-jdk21+37-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/21+37/bellsoft-jdk21+37-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "529df5107cecd1bb55101fae391c10699b7d41a6",
+          "algo": "sha1"
+        }
+      ],
+      "versions_err": ""
+    },
+    "25": {
+      "patch_name": "25.0.5.0.3+5",
+      "patch_err": "",
+      "latest": {
+        "name": "25.0.5.0.3+5",
+        "semver": "25.0.5.0.3+5",
+        "file": "bellsoft-jdk25.0.5.0.3+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/25.0.5.0.3+5/bellsoft-jdk25.0.5.0.3+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "ccbbbfda2ffc9c4d05188eaccc1573fc77d3fb81",
+        "algo": "sha1"
+      },
+      "latest_err": "",
+      "versions": [
+        {
+          "name": "25.0.5.1+5",
+          "semver": "25.0.5.1+5",
+          "file": "bellsoft-jdk25.0.5.1+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.5.1+5/bellsoft-jdk25.0.5.1+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "5620088afae9e1379a75fd7c7912386099ff633a",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.5.0.3+5",
+          "semver": "25.0.5.0.3+5",
+          "file": "bellsoft-jdk25.0.5.0.3+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.5.0.3+5/bellsoft-jdk25.0.5.0.3+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "ccbbbfda2ffc9c4d05188eaccc1573fc77d3fb81",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.5.0.2+5",
+          "semver": "25.0.5.0.2+5",
+          "file": "bellsoft-jdk25.0.5.0.2+5-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.5.0.2+5/bellsoft-jdk25.0.5.0.2+5-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "5368dc4e84ae3fa79a758e297ab4aef55f0b85ec",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.5+11",
+          "semver": "25.0.5+11",
+          "file": "bellsoft-jdk25.0.5+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.5+11/bellsoft-jdk25.0.5+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "5277ea595a2a2f511d6852b02ce735d934013d7f",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.4.1+1",
+          "semver": "25.0.4.1+1",
+          "file": "bellsoft-jdk25.0.4.1+1-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.4.1+1/bellsoft-jdk25.0.4.1+1-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "841be12d9058794e067d206f4cd36a4056d4ca3a",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.4+9",
+          "semver": "25.0.4+9",
+          "file": "bellsoft-jdk25.0.4+9-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.4+9/bellsoft-jdk25.0.4+9-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "9f107bdaffeff35e2cef7c3c915fb376d58c7038",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.3+11",
+          "semver": "25.0.3+11",
+          "file": "bellsoft-jdk25.0.3+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.3+11/bellsoft-jdk25.0.3+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "50d401f0ebd6038befda3aae6eddf06b4f1f8aac",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.2+12",
+          "semver": "25.0.2+12",
+          "file": "bellsoft-jdk25.0.2+12-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.2+12/bellsoft-jdk25.0.2+12-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "1b5003c4dc32865e7702505c1a103f21b173767a",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.1+13",
+          "semver": "25.0.1+13",
+          "file": "bellsoft-jdk25.0.1+13-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.1+13/bellsoft-jdk25.0.1+13-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "0b5ca064fc7d9111fdacc211656be1191a68d25a",
+          "algo": "sha1"
+        },
+        {
+          "name": "25.0.1+11",
+          "semver": "25.0.1+11",
+          "file": "bellsoft-jdk25.0.1+11-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25.0.1+11/bellsoft-jdk25.0.1+11-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "1100174472a6bee37d73b20a603ad834a8f8768c",
+          "algo": "sha1"
+        },
+        {
+          "name": "25+37",
+          "semver": "25+37",
+          "file": "bellsoft-jdk25+37-windows-amd64.zip",
+          "url": "https://download.bell-sw.com/java/25+37/bellsoft-jdk25+37-windows-amd64.zip",
+          "mirror_url": "",
+          "checksum": "7a62e1df0da604723115acfb3240a79cd1261771",
+          "algo": "sha1"
+        }
+      ],
+      "versions_err": ""
+    }
+  },
+  "roundtrip": {
+    "12+33": {
+      "asset": {
+        "name": "12+33",
+        "semver": "12+33",
+        "file": "bellsoft-jdk12-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/12+33/bellsoft-jdk12-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "e287b7ddf6482666dc963952d6207f72d5d5dab4",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "12.0.1+12": {
+      "asset": {
+        "name": "12.0.1+12",
+        "semver": "12.0.1+12",
+        "file": "bellsoft-jdk12.0.1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/12.0.1+12/bellsoft-jdk12.0.1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "6e06b7416152ef3e1dc3bf170485abc22f3d1df6",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "12.0.2+10": {
+      "asset": {
+        "name": "12.0.2+10",
+        "semver": "12.0.2+10",
+        "file": "bellsoft-jdk12.0.2-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/12.0.2+10/bellsoft-jdk12.0.2-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a6870289838b8529a3c3528395668a83705f6959",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "13+33": {
+      "asset": {
+        "name": "13+33",
+        "semver": "13+33",
+        "file": "bellsoft-jdk13-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/13+33/bellsoft-jdk13-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "5e82f5eb1fced09fb91aac5c5e8a43f4ff3dc44f",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "13.0.1+10": {
+      "asset": {
+        "name": "13.0.1+10",
+        "semver": "13.0.1+10",
+        "file": "bellsoft-jdk13.0.1+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/13.0.1+10/bellsoft-jdk13.0.1+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a2143878d68f67e4cd079d52365b415451c4bf15",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "13.0.1+9": {
+      "asset": {
+        "name": "13.0.1+9",
+        "semver": "13.0.1+9",
+        "file": "bellsoft-jdk13.0.1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/13.0.1+9/bellsoft-jdk13.0.1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "77d14c9c35baad7664f70380cf552538134fc68b",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "13.0.2+9": {
+      "asset": {
+        "name": "13.0.2+9",
+        "semver": "13.0.2+9",
+        "file": "bellsoft-jdk13.0.2+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/13.0.2+9/bellsoft-jdk13.0.2+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "653876cd70a20ed8eaa3a6fe915c5fa02fdf2544",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "14+36": {
+      "asset": {
+        "name": "14+36",
+        "semver": "14+36",
+        "file": "bellsoft-jdk14+36-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/14+36/bellsoft-jdk14+36-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "f2c790c3f4314f2ce4defa6e39904ab740f9f79d",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "14.0.1+8": {
+      "asset": {
+        "name": "14.0.1+8",
+        "semver": "14.0.1+8",
+        "file": "bellsoft-jdk14.0.1+8-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/14.0.1+8/bellsoft-jdk14.0.1+8-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "611870e65c81b4b2cee7c3d13cee134c2699aa55",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "14.0.2+13": {
+      "asset": {
+        "name": "14.0.2+13",
+        "semver": "14.0.2+13",
+        "file": "bellsoft-jdk14.0.2+13-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/14.0.2+13/bellsoft-jdk14.0.2+13-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "3c0f58130eed549b06992e2e519369f28dd5d63f",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "15+36": {
+      "asset": {
+        "name": "15+36",
+        "semver": "15+36",
+        "file": "bellsoft-jdk15+36-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/15+36/bellsoft-jdk15+36-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "ff360cdcf5e33605a822a0af2cb7fee17ff958fa",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "15.0.1+9": {
+      "asset": {
+        "name": "15.0.1+9",
+        "semver": "15.0.1+9",
+        "file": "bellsoft-jdk15.0.1+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/15.0.1+9/bellsoft-jdk15.0.1+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "2f5b346224e77fed911131951973f5b43cb6585c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "15.0.2+10": {
+      "asset": {
+        "name": "15.0.2+10",
+        "semver": "15.0.2+10",
+        "file": "bellsoft-jdk15.0.2+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/15.0.2+10/bellsoft-jdk15.0.2+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "5d29500deb98111073de8f70ba2b805ef5b02b98",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "15.0.2+8": {
+      "asset": {
+        "name": "15.0.2+8",
+        "semver": "15.0.2+8",
+        "file": "bellsoft-jdk15.0.2+8-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/15.0.2+8/bellsoft-jdk15.0.2+8-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "50396f3c6a3151a2eb465648e265cfdd8d01718e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "16+36": {
+      "asset": {
+        "name": "16+36",
+        "semver": "16+36",
+        "file": "bellsoft-jdk16+36-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/16+36/bellsoft-jdk16+36-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "cd42d5657c8031852c283b5b20ab63f550744f0e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "16.0.1+9": {
+      "asset": {
+        "name": "16.0.1+9",
+        "semver": "16.0.1+9",
+        "file": "bellsoft-jdk16.0.1+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/16.0.1+9/bellsoft-jdk16.0.1+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "37311ed564bd8b3d3b72b56db2adfe0f49d43c29",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "16.0.2+7": {
+      "asset": {
+        "name": "16.0.2+7",
+        "semver": "16.0.2+7",
+        "file": "bellsoft-jdk16.0.2+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/16.0.2+7/bellsoft-jdk16.0.2+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "c86d74fd916cf29d5a91cf081536576e6d1ebb90",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "18+37": {
+      "asset": {
+        "name": "18+37",
+        "semver": "18+37",
+        "file": "bellsoft-jdk18+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/18+37/bellsoft-jdk18+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "fb4aa0a7c3a4700ec772b8568d9cb4c0abc0a6b6",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "18.0.1+12": {
+      "asset": {
+        "name": "18.0.1+12",
+        "semver": "18.0.1+12",
+        "file": "bellsoft-jdk18.0.1+12-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/18.0.1+12/bellsoft-jdk18.0.1+12-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "eb0ab55751e324ec9f91e7fd1e20186c7df23946",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "18.0.1.1+2": {
+      "asset": {
+        "name": "18.0.1.1+2",
+        "semver": "18.0.1.1+2",
+        "file": "bellsoft-jdk18.0.1.1+2-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/18.0.1.1+2/bellsoft-jdk18.0.1.1+2-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "125f16896776010fa0c03cf9e607337769765ce7",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "18.0.2+10": {
+      "asset": {
+        "name": "18.0.2+10",
+        "semver": "18.0.2+10",
+        "file": "bellsoft-jdk18.0.2+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/18.0.2+10/bellsoft-jdk18.0.2+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "2b75c6452a5da35c054966cec96afe19e7b1df6d",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "18.0.2.1+1": {
+      "asset": {
+        "name": "18.0.2.1+1",
+        "semver": "18.0.2.1+1",
+        "file": "bellsoft-jdk18.0.2.1+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/18.0.2.1+1/bellsoft-jdk18.0.2.1+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "ba6efb228755acc79bd2e7bd09a2ea557067c9b8",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "19+37": {
+      "asset": {
+        "name": "19+37",
+        "semver": "19+37",
+        "file": "bellsoft-jdk19+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/19+37/bellsoft-jdk19+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "8b1ed53da1aeb8a75ba770aef821fb202218f415",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "19.0.1+11": {
+      "asset": {
+        "name": "19.0.1+11",
+        "semver": "19.0.1+11",
+        "file": "bellsoft-jdk19.0.1+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/19.0.1+11/bellsoft-jdk19.0.1+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "1a86a7568902191852755545270a0d1c9efe2f51",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "19.0.2+9": {
+      "asset": {
+        "name": "19.0.2+9",
+        "semver": "19.0.2+9",
+        "file": "bellsoft-jdk19.0.2+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/19.0.2+9/bellsoft-jdk19.0.2+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a6a7cf37386bda19d763c9a33463fe706dbebfe8",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "20+37": {
+      "asset": {
+        "name": "20+37",
+        "semver": "20+37",
+        "file": "bellsoft-jdk20+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/20+37/bellsoft-jdk20+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "3a3fe5e946bfcc18eebfb773c950421a89bc6ef6",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "20.0.1+10": {
+      "asset": {
+        "name": "20.0.1+10",
+        "semver": "20.0.1+10",
+        "file": "bellsoft-jdk20.0.1+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/20.0.1+10/bellsoft-jdk20.0.1+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "25d3edfd9d52dc9824b62fa11f8b75f99ac238a2",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "20.0.2+10": {
+      "asset": {
+        "name": "20.0.2+10",
+        "semver": "20.0.2+10",
+        "file": "bellsoft-jdk20.0.2+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/20.0.2+10/bellsoft-jdk20.0.2+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "0628cef7d26e82c159a235433bc3844563372d36",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "22+37": {
+      "asset": {
+        "name": "22+37",
+        "semver": "22+37",
+        "file": "bellsoft-jdk22+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/22+37/bellsoft-jdk22+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "59f4c90036ba00ab6f555a80e6effa4ef070b017",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "22.0.1+10": {
+      "asset": {
+        "name": "22.0.1+10",
+        "semver": "22.0.1+10",
+        "file": "bellsoft-jdk22.0.1+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/22.0.1+10/bellsoft-jdk22.0.1+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "e05f73dd1bf74bbaf3c49cbbc78abe4faa39081c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "22.0.1+12": {
+      "asset": {
+        "name": "22.0.1+12",
+        "semver": "22.0.1+12",
+        "file": "bellsoft-jdk22.0.1+12-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/22.0.1+12/bellsoft-jdk22.0.1+12-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "e47eaa4efad8d0c11a1e6dd005b13a415fd373c1",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "22.0.2+11": {
+      "asset": {
+        "name": "22.0.2+11",
+        "semver": "22.0.2+11",
+        "file": "bellsoft-jdk22.0.2+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/22.0.2+11/bellsoft-jdk22.0.2+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "039fa0f38bca390d5050d75f6b3cca4a52103010",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "23+38": {
+      "asset": {
+        "name": "23+38",
+        "semver": "23+38",
+        "file": "bellsoft-jdk23+38-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/23+38/bellsoft-jdk23+38-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "8ea1491d5a5a5294946ef28c3e3eee71719488e5",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "23.0.1+13": {
+      "asset": {
+        "name": "23.0.1+13",
+        "semver": "23.0.1+13",
+        "file": "bellsoft-jdk23.0.1+13-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/23.0.1+13/bellsoft-jdk23.0.1+13-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "3b69689770818ca3f7ef30e5f8d1b074433b7ac6",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "23.0.2+9": {
+      "asset": {
+        "name": "23.0.2+9",
+        "semver": "23.0.2+9",
+        "file": "bellsoft-jdk23.0.2+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/23.0.2+9/bellsoft-jdk23.0.2+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "477ecaea4cad454229572abc52f069a376efd6ab",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "24+37": {
+      "asset": {
+        "name": "24+37",
+        "semver": "24+37",
+        "file": "bellsoft-jdk24+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/24+37/bellsoft-jdk24+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "8225e22f9a0ba021cdd15c39cff4c9a1d84c4982",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "24.0.1+11": {
+      "asset": {
+        "name": "24.0.1+11",
+        "semver": "24.0.1+11",
+        "file": "bellsoft-jdk24.0.1+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/24.0.1+11/bellsoft-jdk24.0.1+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a72bfe10f65db65e55c493fb73388e3fa4da9a3c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "24.0.2+12": {
+      "asset": {
+        "name": "24.0.2+12",
+        "semver": "24.0.2+12",
+        "file": "bellsoft-jdk24.0.2+12-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/24.0.2+12/bellsoft-jdk24.0.2+12-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "1221e998f013842382fee1b430934300ea6b2d19",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "26+37": {
+      "asset": {
+        "name": "26+37",
+        "semver": "26+37",
+        "file": "bellsoft-jdk26+37-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/26+37/bellsoft-jdk26+37-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "363688e8fc69b43b057630c42d0e65aa32ca8eb5",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "26.0.1+10": {
+      "asset": {
+        "name": "26.0.1+10",
+        "semver": "26.0.1+10",
+        "file": "bellsoft-jdk26.0.1+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/26.0.1+10/bellsoft-jdk26.0.1+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "18db1e039769dc5e0279795754d15fffe5b9962c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "26.0.2+13": {
+      "asset": {
+        "name": "26.0.2+13",
+        "semver": "26.0.2+13",
+        "file": "bellsoft-jdk26.0.2+13-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/26.0.2+13/bellsoft-jdk26.0.2+13-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "0f2ebbc81da84db4d018061ba49000f723d5ba6e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "26.0.2.1+1": {
+      "asset": {
+        "name": "26.0.2.1+1",
+        "semver": "26.0.2.1+1",
+        "file": "bellsoft-jdk26.0.2.1+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/26.0.2.1+1/bellsoft-jdk26.0.2.1+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "2e582aef600590cd604e448e60c57fe44adad919",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "27+36": {
+      "asset": {
+        "name": "27+36",
+        "semver": "27+36",
+        "file": "bellsoft-jdk27+36-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/27+36/bellsoft-jdk27+36-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "13dd9f0816890450eda644ee745dc19859756c68",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "27.0.1+11": {
+      "asset": {
+        "name": "27.0.1+11",
+        "semver": "27.0.1+11",
+        "file": "bellsoft-jdk27.0.1+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/27.0.1+11/bellsoft-jdk27.0.1+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "ffdb7f1421d2e81fc1954fc316e5f4bd145d1598",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "27.0.1.0.2+5": {
+      "asset": {
+        "name": "27.0.1.0.2+5",
+        "semver": "27.0.1.0.2+5",
+        "file": "bellsoft-jdk27.0.1.0.2+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/27.0.1.0.2+5/bellsoft-jdk27.0.1.0.2+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "d70ea7567148b20829a5cceadf2bb06dcd3ed61a",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "27.0.1.0.3+5": {
+      "asset": {
+        "name": "27.0.1.0.3+5",
+        "semver": "27.0.1.0.3+5",
+        "file": "bellsoft-jdk27.0.1.0.3+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/27.0.1.0.3+5/bellsoft-jdk27.0.1.0.3+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "c6a4fbc0e7c7643c725bf13bf3975056b075c3f3",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "27.0.1.1+5": {
+      "asset": {
+        "name": "27.0.1.1+5",
+        "semver": "27.0.1.1+5",
+        "file": "bellsoft-jdk27.0.1.1+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/27.0.1.1+5/bellsoft-jdk27.0.1.1+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "2f7a88405b45a704e02afafb359939b6b1cad42c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u202+8": {
+      "asset": {
+        "name": "8u202+8",
+        "semver": "8u202+8",
+        "file": "bellsoft-jdk8u202-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u202+8/bellsoft-jdk8u202-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "e6527f4d26fc54f7749020fd8906b56c2b2e0822",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u212+12": {
+      "asset": {
+        "name": "8u212+12",
+        "semver": "8u212+12",
+        "file": "bellsoft-jdk8u212-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u212+12/bellsoft-jdk8u212-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "f0190b6422e394ee3f375f120539969f3c89551b",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u222+11": {
+      "asset": {
+        "name": "8u222+11",
+        "semver": "8u222+11",
+        "file": "bellsoft-jdk8u222-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u222+11/bellsoft-jdk8u222-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "eb1d5a08174868a47ac093d7d9dafadc8dabc2fb",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u232+10": {
+      "asset": {
+        "name": "8u232+10",
+        "semver": "8u232+10",
+        "file": "bellsoft-jdk8u232+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u232+10/bellsoft-jdk8u232+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "f7b8483e7832287547d503ad68e9cef091ef0f48",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u232+9": {
+      "asset": {
+        "name": "8u232+9",
+        "semver": "8u232+9",
+        "file": "bellsoft-jdk8u232-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u232+9/bellsoft-jdk8u232-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a5ad171b9732a91607d4749fa572d38f9368a4aa",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u242+7": {
+      "asset": {
+        "name": "8u242+7",
+        "semver": "8u242+7",
+        "file": "bellsoft-jdk8u242+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u242+7/bellsoft-jdk8u242+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "4e636e7de7612466f1681a5107be252a4e9d38b1",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u252+9": {
+      "asset": {
+        "name": "8u252+9",
+        "semver": "8u252+9",
+        "file": "bellsoft-jdk8u252+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u252+9/bellsoft-jdk8u252+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "5a0f61af52f892c5fd5752e50abbd82fb53c1e73",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u262+10": {
+      "asset": {
+        "name": "8u262+10",
+        "semver": "8u262+10",
+        "file": "bellsoft-jdk8u262+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u262+10/bellsoft-jdk8u262+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "33ff745b2ec55a9ca08ee4d44d391764b30e8bc1",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u265+1": {
+      "asset": {
+        "name": "8u265+1",
+        "semver": "8u265+1",
+        "file": "bellsoft-jdk8u265+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u265+1/bellsoft-jdk8u265+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "5b98ba20b61305781dfae12b90c456a5cf9cc9f7",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u272+10": {
+      "asset": {
+        "name": "8u272+10",
+        "semver": "8u272+10",
+        "file": "bellsoft-jdk8u272+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u272+10/bellsoft-jdk8u272+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "1345f4a1cb96c17d9e9e509a02d11f67effae731",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u275+1": {
+      "asset": {
+        "name": "8u275+1",
+        "semver": "8u275+1",
+        "file": "bellsoft-jdk8u275+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u275+1/bellsoft-jdk8u275+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "f3efb1b85bc20a551af3a86e181ddbbecbf43e1d",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u282+8": {
+      "asset": {
+        "name": "8u282+8",
+        "semver": "8u282+8",
+        "file": "bellsoft-jdk8u282+8-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u282+8/bellsoft-jdk8u282+8-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "b9b00f72b1aa7e22edae23f34f04745548784cc4",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u292+10": {
+      "asset": {
+        "name": "8u292+10",
+        "semver": "8u292+10",
+        "file": "bellsoft-jdk8u292+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u292+10/bellsoft-jdk8u292+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "60f6ac750e254428fe808db9454686b26a9e5665",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u302+8": {
+      "asset": {
+        "name": "8u302+8",
+        "semver": "8u302+8",
+        "file": "bellsoft-jdk8u302+8-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u302+8/bellsoft-jdk8u302+8-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "18e7013d0e86333ee3d136c3c474662872aec007",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u312+7": {
+      "asset": {
+        "name": "8u312+7",
+        "semver": "8u312+7",
+        "file": "bellsoft-jdk8u312+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u312+7/bellsoft-jdk8u312+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "505d5afd25c48aa1f7715d878e90fe7b12701ccf",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u322+6": {
+      "asset": {
+        "name": "8u322+6",
+        "semver": "8u322+6",
+        "file": "bellsoft-jdk8u322+6-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u322+6/bellsoft-jdk8u322+6-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "3ac9f0a1c048db2684dcd49046c3c6f31ef72bde",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u332+9": {
+      "asset": {
+        "name": "8u332+9",
+        "semver": "8u332+9",
+        "file": "bellsoft-jdk8u332+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u332+9/bellsoft-jdk8u332+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "6ecfec6eb565b40cd27f0c71e466be182d5ada47",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u333+2": {
+      "asset": {
+        "name": "8u333+2",
+        "semver": "8u333+2",
+        "file": "bellsoft-jdk8u333+2-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u333+2/bellsoft-jdk8u333+2-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "cfcd8800ec6c85809e0650d82c990d8dc42782eb",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u342+7": {
+      "asset": {
+        "name": "8u342+7",
+        "semver": "8u342+7",
+        "file": "bellsoft-jdk8u342+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u342+7/bellsoft-jdk8u342+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "8a46d8962e1889a43c7ba99cc691f03eca8e9eab",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u345+1": {
+      "asset": {
+        "name": "8u345+1",
+        "semver": "8u345+1",
+        "file": "bellsoft-jdk8u345+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u345+1/bellsoft-jdk8u345+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "6868cc805b447f3da09588de48fcec460a05fdfc",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u352+8": {
+      "asset": {
+        "name": "8u352+8",
+        "semver": "8u352+8",
+        "file": "bellsoft-jdk8u352+8-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u352+8/bellsoft-jdk8u352+8-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "3e54d383b8fc030496d00b0e6cb0a5f2bad9294b",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u362+9": {
+      "asset": {
+        "name": "8u362+9",
+        "semver": "8u362+9",
+        "file": "bellsoft-jdk8u362+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u362+9/bellsoft-jdk8u362+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "0e8e71266001db41e9a5aaa6b8af99a259039d52",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u372+7": {
+      "asset": {
+        "name": "8u372+7",
+        "semver": "8u372+7",
+        "file": "bellsoft-jdk8u372+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u372+7/bellsoft-jdk8u372+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "dc33eed7508e5d0fac48a96ae6a6ff341c94990a",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u382+6": {
+      "asset": {
+        "name": "8u382+6",
+        "semver": "8u382+6",
+        "file": "bellsoft-jdk8u382+6-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u382+6/bellsoft-jdk8u382+6-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "58506d51e0435547580d87f98ec9a54a6b677a7c",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u392+9": {
+      "asset": {
+        "name": "8u392+9",
+        "semver": "8u392+9",
+        "file": "bellsoft-jdk8u392+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u392+9/bellsoft-jdk8u392+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "18cd4fbf367d043e2ea9a993bb10ad711eab221d",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u402+7": {
+      "asset": {
+        "name": "8u402+7",
+        "semver": "8u402+7",
+        "file": "bellsoft-jdk8u402+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u402+7/bellsoft-jdk8u402+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "ac4f1ab7522768949f8ff5b324a4c920e8ca026f",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u412+9": {
+      "asset": {
+        "name": "8u412+9",
+        "semver": "8u412+9",
+        "file": "bellsoft-jdk8u412+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u412+9/bellsoft-jdk8u412+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "0540b8a0fc02c9730ecf8df4d17a66aefaa30ee8",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u422+6": {
+      "asset": {
+        "name": "8u422+6",
+        "semver": "8u422+6",
+        "file": "bellsoft-jdk8u422+6-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u422+6/bellsoft-jdk8u422+6-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "c20e7b12d46be68ab293a60eebdb4d58ed306eda",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u432+7": {
+      "asset": {
+        "name": "8u432+7",
+        "semver": "8u432+7",
+        "file": "bellsoft-jdk8u432+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u432+7/bellsoft-jdk8u432+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "58a35a572d15b9c2f26e03258a83973397fb3e7b",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u442+7": {
+      "asset": {
+        "name": "8u442+7",
+        "semver": "8u442+7",
+        "file": "bellsoft-jdk8u442+7-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u442+7/bellsoft-jdk8u442+7-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "1b006ce558fcb5520c1cf4c2d604cc1ddd10510e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u452+11": {
+      "asset": {
+        "name": "8u452+11",
+        "semver": "8u452+11",
+        "file": "bellsoft-jdk8u452+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u452+11/bellsoft-jdk8u452+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "96686d6c9989196f7a67d9b73393fd14df404add",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u462+11": {
+      "asset": {
+        "name": "8u462+11",
+        "semver": "8u462+11",
+        "file": "bellsoft-jdk8u462+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u462+11/bellsoft-jdk8u462+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "8d515eb9dadac6496c9a76a6aedc6697ce01cbd6",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u472+11": {
+      "asset": {
+        "name": "8u472+11",
+        "semver": "8u472+11",
+        "file": "bellsoft-jdk8u472+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u472+11/bellsoft-jdk8u472+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "cce82ba200cacb905224ca8928e1d9e8984b1d74",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u472+9": {
+      "asset": {
+        "name": "8u472+9",
+        "semver": "8u472+9",
+        "file": "bellsoft-jdk8u472+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u472+9/bellsoft-jdk8u472+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "89ba46ba70dbc04e6ee3ae0f8488ce6ebce0d0af",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u482+10": {
+      "asset": {
+        "name": "8u482+10",
+        "semver": "8u482+10",
+        "file": "bellsoft-jdk8u482+10-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u482+10/bellsoft-jdk8u482+10-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "29244ee590bfe61437a660e6b4fa40e639a7e3ac",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u492+9": {
+      "asset": {
+        "name": "8u492+9",
+        "semver": "8u492+9",
+        "file": "bellsoft-jdk8u492+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u492+9/bellsoft-jdk8u492+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "999e88249577b6689668d62629540158de842292",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u502+9": {
+      "asset": {
+        "name": "8u502+9",
+        "semver": "8u502+9",
+        "file": "bellsoft-jdk8u502+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u502+9/bellsoft-jdk8u502+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "4bba870fd4c6f0559e411a8fdc4cf0ad8593d37f",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u504+1": {
+      "asset": {
+        "name": "8u504+1",
+        "semver": "8u504+1",
+        "file": "bellsoft-jdk8u504+1-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u504+1/bellsoft-jdk8u504+1-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "4959a33b476c5af5c8772b17415692b34be748c1",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u512+11": {
+      "asset": {
+        "name": "8u512+11",
+        "semver": "8u512+11",
+        "file": "bellsoft-jdk8u512+11-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u512+11/bellsoft-jdk8u512+11-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "2201e898366793bf317b87d94283dc8f2abce40e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u513+5": {
+      "asset": {
+        "name": "8u513+5",
+        "semver": "8u513+5",
+        "file": "bellsoft-jdk8u513+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u513+5/bellsoft-jdk8u513+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "a7f4e36a96379c92697f94ae093c7e6621dd8dc8",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u513+9": {
+      "asset": {
+        "name": "8u513+9",
+        "semver": "8u513+9",
+        "file": "bellsoft-jdk8u513+9-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u513+9/bellsoft-jdk8u513+9-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "fae9377767cb454bb42a6f9426678038faa7985e",
+        "algo": "sha1"
+      },
+      "err": ""
+    },
+    "8u514+5": {
+      "asset": {
+        "name": "8u514+5",
+        "semver": "8u514+5",
+        "file": "bellsoft-jdk8u514+5-windows-amd64.zip",
+        "url": "https://download.bell-sw.com/java/8u514+5/bellsoft-jdk8u514+5-windows-amd64.zip",
+        "mirror_url": "",
+        "checksum": "bd02da4d05b4bb958a30ae511d6a971e6a76dc9f",
+        "algo": "sha1"
+      },
+      "err": ""
+    }
+  },
+  "roundtrip_captured_at": "2026-12-05T10:52:50+08:00"
+}
