@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/prd.md", "reason": "核对父任务验收标准与跨子任务约束"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "核对最终实现与总体设计一致，用户可见变化（§5.10）逐条落实"}
+{"file": ".trellis/spec/backend/version-parsing.md", "reason": "比较器与版本形态登记是否同步"}
+{"file": ".trellis/spec/backend/query-cache.md", "reason": "缓存契约是否被保持或有记录地修改"}

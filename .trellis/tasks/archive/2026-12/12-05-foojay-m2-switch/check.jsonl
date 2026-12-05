@@ -1,3 +1,3 @@
 {"file": ".trellis/spec/backend/version-parsing.md", "reason": "profile 契约与适配器的运行时约定 (注册、来源链错误去向、宽松写法)"}
 {"file": ".trellis/spec/backend/query-cache.md", "reason": "available-cache.json 的契约, 切换后必须不变"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "技术设计: 5.5 镜像探测, 5.10 用户可见变化, 10.4 老写法的迁移"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "技术设计: 5.5 镜像探测, 5.10 用户可见变化, 10.4 老写法的迁移"}

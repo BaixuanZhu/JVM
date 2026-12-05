@@ -1,7 +1,7 @@
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/prd.md", "reason": "需求、约束与验收口径（AC1–AC9）"}
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/design.md", "reason": "CompareVersions 新契约、规则层 API、夹具与标准答案格式、对拍规则 P1–P6、采集 harness 的阶段与环境变量"}
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/research/baseline-2026-12-04.md", "reason": "foojay 数据形状、各发行版文件名形态、legacy 基线、命名陷阱清单、GitHub 限额与三家的调用形态"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "总体设计：§5.2 profile 规则表、§5.3 排序与去重、§6 门禁口径、§9.1 要修的 bug"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "总体设计：§5.2 profile 规则表、§5.3 排序与去重、§6 门禁口径、§9.1 要修的 bug"}
 {"file": ".trellis/spec/backend/version-parsing.md", "reason": "版本号 helper 契约、Resolve 路由规则、真实版本形态登记表；比较器单一来源，不新增局部比较器"}
 {"file": ".trellis/spec/backend/query-cache.md", "reason": "Available / LatestPatch / ListVersions 在上层的消费方式与缓存键约定，规则层归并必须保持这些语义"}
 {"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "改常量或新增 helper 前先搜索全仓；本任务要删除 junction 里重复的比较逻辑"}

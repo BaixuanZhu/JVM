@@ -1,6 +1,6 @@
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-m1-infrastructure/prd.md", "reason": "需求 R1–R9、约束与验收口径 AC1–AC9；Notes 里三处提请确认的取舍"}
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-m1-infrastructure/design.md", "reason": "本任务的设计：文件布局与不变量、客户端与适配器的契约、来源链三类错误的去向、Asset 组装、live 对拍两档的口径"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "总体设计：§4 架构、§5.1 Disco API 用法、§5.4 校验和、§5.5 镜像、§5.6 缓存、§5.7 大版本展示、§5.8 EA、§5.9 配置、§10.3 留给 M1 的约束"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "总体设计：§4 架构、§5.1 Disco API 用法、§5.4 校验和、§5.5 镜像、§5.6 缓存、§5.7 大版本展示、§5.8 EA、§5.9 配置、§10.3 留给 M1 的约束"}
 {"file": ".trellis/tasks/archive/2026-12/12-04-foojay-m0-parity-gate/design.md", "reason": "M0 规则层的实际实现（§11.1 与 §11.8）：indexEntries、preferEntry、同名多包的形态、Q5 之后的命名口径"}
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-p1-checksum-parser/prd.md", "reason": "P1 的对外契约与「来源取不到 / 来源异常 / 未命中」三类错误，适配器的来源链按它对接（以 P1 实际交付的接口为准）"}
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-p2-size-guard/prd.md", "reason": "P2 的 Asset.Size 语义（<= 0 表示未知）与下载后的尺寸核对，适配器只负责填值"}

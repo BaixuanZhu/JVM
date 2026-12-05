@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 状态 | 已定稿（2026-12-04 用户确认 D1–D10，进入 Trellis 规划）。本文同时保存在父任务 `.trellis/tasks/12-04-foojay-single-source/design.md`，两份内容一致。2026-12-05 按 M0 对拍的实测结论修订：改动汇总在 §10，正文里被实测推翻的句子已就地更正 |
+| 状态 | 已定稿（2026-12-04 用户确认 D1–D10，进入 Trellis 规划）。本文同时保存在父任务 `.trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md`，两份内容一致。2026-12-05 按 M0 对拍的实测结论修订：改动汇总在 §10，正文里被实测推翻的句子已就地更正 |
 | 日期 | 2026-12-04 |
 | 取代 | v1《下载源层重构方案：foojay Disco API + 双层镜像架构》 |
 | 影响范围 | `internal/provider/*`（9 个适配器包删除，新增 `provider/foojay`）、`internal/checksum`（新包）、`internal/jdk`（镜像探测与尺寸核对）、`internal/app`（`CompareVersions` 修复）、`internal/junction`（`semverLess` 改为委托）、`scripts/integration-test.sh`、文档 |

@@ -1,6 +1,6 @@
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-m1-infrastructure/prd.md", "reason": "逐条核对验收标准 AC1–AC9 是否闭环；约束里的不变量（不注册、规则层不联网、不改 cmd 与 legacy）"}
 {"file": ".trellis/tasks/archive/2026-12/12-05-foojay-m1-infrastructure/design.md", "reason": "核对实现与设计一致；来源链三类错误的去向、live 对拍的判定表；与实现不符处是否已回写实施偏差"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "核对与总体设计一致：Provider 接口与 Asset 契约不变、镜像规则、EA 探测、缓存不动"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "核对与总体设计一致：Provider 接口与 Asset 契约不变、镜像规则、EA 探测、缓存不动"}
 {"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引"}
 {"file": ".trellis/spec/backend/version-parsing.md", "reason": "核对 profile 契约的运行时约定是否已补进 spec"}
 {"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "来源链求值只能有一份实现：离线对拍必须改调运行时的同一个函数，不得并存两套"}

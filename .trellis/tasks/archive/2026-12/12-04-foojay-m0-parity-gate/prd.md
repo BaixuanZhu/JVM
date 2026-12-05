@@ -8,7 +8,7 @@
 
 ## Background
 
-- 父任务与总体设计：`.trellis/tasks/12-04-foojay-single-source/`（`prd.md`、`design.md`）。design §5.2、§5.3 是本任务要实现的规则，§6 第一行是验收口径，§9.1 是要修的 bug。
+- 父任务与总体设计：`.trellis/tasks/archive/2026-12/12-04-foojay-single-source/`（`prd.md`、`design.md`）。design §5.2、§5.3 是本任务要实现的规则，§6 第一行是验收口径，§9.1 是要修的 bug。
 - 已知事实集中在 `research/baseline-2026-12-04.md`。与验收直接相关的几条：
   - foojay 的列表项没有直链与校验和，两者只在 `/ids/{id}` 里；`id` 是字符串；`/ids` 的 `result` 是单元素数组。
   - 列表里混着变体与 latest 别名。corretto 有 13 条别名，按 v2 初稿的规则会变成叫 `8`、`21`、`25` 的假版本。

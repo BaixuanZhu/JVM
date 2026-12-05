@@ -1,5 +1,0 @@
-{"file": ".trellis/tasks/12-04-foojay-single-source/prd.md", "reason": "需求源、用户决定 D1–D10、子任务地图、跨子任务共同约束"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "总体技术设计：架构、Disco API 用法、10 张 profile、排序、校验和、镜像、缓存、用户可见变化"}
-{"file": ".trellis/spec/backend/version-parsing.md", "reason": "版本号与比较器的单一来源约定，profile 命名必须遵守"}
-{"file": ".trellis/spec/backend/query-cache.md", "reason": "available-cache.json 契约；迁移过程中必须维持"}
-{"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引"}

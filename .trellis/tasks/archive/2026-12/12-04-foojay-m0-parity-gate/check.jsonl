@@ -1,5 +1,5 @@
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/prd.md", "reason": "逐条核对验收标准 AC1–AC9 是否闭环"}
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/design.md", "reason": "核对比较契约、对拍规则、数据格式是否被完整实现，未知形态的运行时行为是否保持丢弃而非报错"}
 {"file": ".trellis/tasks/12-04-foojay-m0-parity-gate/research/baseline-2026-12-04.md", "reason": "复核事实依据；估算数字是否已按实测回填"}
-{"file": ".trellis/tasks/12-04-foojay-single-source/design.md", "reason": "核对 M0 交付与总体设计一致：命名逐字不变、排序规则、门禁口径"}
+{"file": ".trellis/tasks/archive/2026-12/12-04-foojay-single-source/design.md", "reason": "核对 M0 交付与总体设计一致：命名逐字不变、排序规则、门禁口径"}
 {"file": ".trellis/spec/backend/version-parsing.md", "reason": "比较器单一来源是否保持，新增的版本形态是否登记进表测"}
