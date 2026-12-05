@@ -14,7 +14,7 @@ import (
 	"jvm/internal/provider"
 )
 
-// Adapter 实现 Provider 与 Configurable; 本包不注册 (注册与 main 的接入属于 M2, legacy 适配器仍占着同名)。
+// Adapter 实现 Provider 与 Configurable; 注册在 register.go (每张 profile 一个实例, init 里完成)。
 var (
 	_ provider.Provider     = (*Adapter)(nil)
 	_ provider.Configurable = (*Adapter)(nil)
@@ -59,7 +59,7 @@ type Option func(*Adapter)
 // 决定探测哪两个大版本 (eaProbeMajors)。注入的必须是完整的 GA 清单: 注册时传 temurin 适配器在
 // x64 下的 Available (另建一个 Configure 成 x64 的实例), 不能传同架构的那个——foojay 的 temurin GA
 // 列表在 aarch64 下只有 21 / 23, 拿它当"GA 最大大版本"会去探测 24 / 25, 探不到 28 (采集夹具时
-// 同样从 x64 列表推导, 见 capture_test.go)。
+// 同样从 x64 列表推导)。
 func WithGAMajors(f func() ([]app.Release, error)) Option {
 	return func(a *Adapter) { a.gaMajors = f }
 }

@@ -1,18 +1,18 @@
 // Package provider 定义 JDK 发行版的抽象解析层。
 //
-// 每个发行版 (Temurin/Corretto/Microsoft/...) 的 URL、API 形态、返回格式
-// 各不相同, 由各自包内的适配器 (temurin/corretto/microsoft) 实现统一接口,
-// 把差异消化在适配器内部, 上层 (cmd/jdk) 对发行版细节无感。
+// 每个发行版 (Temurin/Corretto/Microsoft/...) 的版本命名、包与校验和来源各不相同,
+// 全部收在 internal/provider/foojay: 一张 profile 一个适配器实例, 实现统一接口,
+// 把差异消化在 profile 与适配器内部, 上层 (cmd/jdk) 对发行版细节无感。
 //
 // 设计要点:
 //   - Provider 接口含 Name/DisplayName/LatestPatch/Available/Resolve/
 //     ListVersions 六个方法, 都是上层必需的基本属性与查询能力。
-//   - ShortSemver/ResolveReleaseName 走嵌入 Base 基类的默认实现 (多数 provider
-//     透传即可), 适配器只需 override 真正不同的方法。这是 Go 社区惯例
-//     (database/sql/driver、fs.FS 的扩展都这么组织)。
+//   - ShortSemver/ResolveReleaseName 走嵌入 Base 基类的默认实现 (foojay 的适配器
+//     嵌入它, 版本名已经是干净形式)。这是 Go 社区惯例 (database/sql/driver、
+//     fs.FS 的扩展都这么组织), 留着给将来需要规整版本号的实现 override。
 //   - 可选能力拆成独立接口, 上层按需类型断言, 不污染核心接口:
 //     Configurable (接收全局下载配置: 目标架构/镜像) 由 ConfigureAll 统一分发。
-//   - 注册表用 init() 自注册, 新增 provider 只需在 main.go 空白导入。
+//   - 注册表用 init() 自注册 (foojay 包的 init 给 10 张 profile 各注册一个), main.go 空白导入该包。
 package provider
 
 import (
@@ -66,21 +66,20 @@ type Provider interface {
 type Base struct{}
 
 // ShortSemver 规整 semver 为目录命名用的版本号 (不含 distro 前缀)。
-// 默认原样返回 (多数发行版的 semver 已是干净形式); Temurin override
-// 以剥离 ".LTS" 后缀。
+// 默认原样返回 (foojay 的规则层给出的名字已是干净形式, 没有实现 override)。
 func (Base) ShortSemver(semver string) string { return semver }
 
 // ResolveReleaseName 把用户输入的完整版本号标准化成各发行版的 release 标识。
-// 默认透传 (Corretto/Microsoft 版本号即标识); Temurin override 以补 "jdk-" 前缀
-// (把 "21.0.12+8" 标准化成 Adoptium release_name "jdk-21.0.12+8")。
+// 默认透传; temurin 的 `jdk-` 前缀别名由 foojay 适配器在 Resolve 的宽松匹配里处理
+// (profile 的 Loose.AliasPrefix), 不走这里。
 // 不接受半截版本号 (无 build 号), 由上层 Resolve 引导用大版本号取最新。
 func (Base) ResolveReleaseName(version string) (string, error) { return version, nil }
 
 // Configurable 是可选接口: provider 实现它来接收全局下载配置
 // (目标架构 arch / 下载镜像 mirror, 均为 config 包加载后的最终值)。
 //
-// 实现方按需取用参数: 如 temurin 两者都用, corretto/microsoft 只用 arch
-// (它们没有镜像源)。arch 的合法值见 app.NormArch; 实现方收到非法值时应
+// 实现方按需取用参数: foojay 的适配器两者都收, 只有 temurin 的 profile 声明了镜像规则,
+// 其余发行版只用 arch。arch 的合法值见 app.NormArch; 实现方收到非法值时应
 // 警告并回退自身默认, 不应 panic。
 //
 // 未实现该接口的 provider 视为不关心全局下载配置。

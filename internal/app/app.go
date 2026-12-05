@@ -69,13 +69,7 @@ func HTTPGetJSON(u string) ([]byte, error) {
 	return httpGet(u, "application/json")
 }
 
-// HTTPGetText 发 GET 请求并返回 body (供各 provider 拉取纯文本元数据,
-// 如 Microsoft 的 .sha256sum.txt 校验文件)。
-func HTTPGetText(u string) ([]byte, error) {
-	return httpGet(u, "text/plain")
-}
-
-// httpGet 是 HTTPGetJSON/HTTPGetText 的共享实现。
+// httpGet 是 HTTPGetJSON 的实现 (校验和旁路文件的取数在 internal/checksum, 不走这里)。
 func httpGet(u, accept string) ([]byte, error) {
 	req, err := http.NewRequest("GET", u, nil)
 	if err != nil {
