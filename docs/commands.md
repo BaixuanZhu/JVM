@@ -2,7 +2,7 @@
 
 English | [简体中文](commands.zh-CN.md)
 
-Back to [README](../README.md)
+Back to [README](../README.en.md)
 
 ## Version management
 

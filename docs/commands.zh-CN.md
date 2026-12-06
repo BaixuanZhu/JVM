@@ -2,7 +2,7 @@
 
 [English](commands.md) | 简体中文
 
-返回 [README](../README.zh-CN.md)
+返回 [README](../README.md)
 
 ## 版本管理
 
