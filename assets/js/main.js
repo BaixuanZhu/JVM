@@ -206,10 +206,10 @@
     items.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  // ---- 首页演示终端：可停止的打字动画；减弱动效时保留静态内容 ----
+  // ---- 首页演示终端：打字动画默认播放，右上角按钮可随时停止 ----
   var demo = document.getElementById("demo-term");
   var motionToggle = document.getElementById("term-motion-toggle");
-  if (demo && motionToggle && !reduceMotion) {
+  if (demo && motionToggle) {
     // [样式类, 文本]，cmd 为打字输入的命令，out 为逐行浮现的输出
     var script = [
       { type: "cmd", text: "jvm install 21" },
