@@ -269,7 +269,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .terminal .o { color: #166534; }   /* 输出 */
 .terminal .dim { color: #6b655c; } /* 次要输出 */
 
-#demo-term { min-height: 300px; }
+/* 终端内容固定高度、内部滚动：动画追加行不会把页面元素挤下去 */
+#demo-term {
+  height: 300px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+#demo-term::-webkit-scrollbar { width: 8px; }
+#demo-term::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+#demo-term::-webkit-scrollbar-track { background: transparent; }
 #demo-term .cursor {
   display: inline-block; width: 8px; height: 1.05em;
   background: #c2410c; vertical-align: -0.15em;

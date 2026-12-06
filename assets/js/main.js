@@ -256,7 +256,12 @@
       }, delay);
     }
 
-    function newline() { demo.appendChild(document.createTextNode("\n")); }
+    function stickToBottom() { demo.scrollTop = demo.scrollHeight; }
+
+    function newline() {
+      demo.appendChild(document.createTextNode("\n"));
+      stickToBottom();
+    }
 
     function typeCommand(text, done) {
       if (stopped) return;
@@ -271,6 +276,7 @@
       demo.appendChild(prompt);
       demo.appendChild(typed);
       demo.appendChild(cursor);
+      stickToBottom();
 
       var i = 0;
       timer = setInterval(function () {
@@ -302,6 +308,7 @@
         // 一轮结束，停留片刻后清屏重来
         schedule(function () {
           demo.innerHTML = "";
+          demo.scrollTop = 0;
           step = 0;
           runStep();
         }, 5200);
@@ -317,6 +324,7 @@
       stopped = false;
       step = 0;
       demo.innerHTML = "";
+      demo.scrollTop = 0;
       motionToggle.textContent = "停止动画";
       motionToggle.setAttribute("aria-label", "停止终端演示动画");
       runStep();
@@ -326,6 +334,7 @@
       stopped = true;
       clearActiveTimer();
       demo.innerHTML = staticDemo;
+      demo.scrollTop = 0;
       motionToggle.textContent = "播放动画";
       motionToggle.setAttribute("aria-label", "播放终端演示动画");
     }
