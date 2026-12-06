@@ -128,10 +128,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   color: var(--text-dim); font-size: 1.12rem;
 }
 
-/* 一键安装命令框：允许完整换行，避免隐藏命令内容 */
+/* 一键安装命令框：横跨 Hero 整行，完整命令一行放下 */
 .install-cmd {
   display: flex; align-items: center; gap: 14px;
-  width: 100%; margin: 36px auto 0;
+  width: 100%; margin: 0;
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: 10px; padding: 13px 18px;
   font-family: var(--font-mono); font-size: .88rem;
@@ -157,15 +157,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .copy-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .copy-btn-primary.copied { background: #166534; border-color: #166534; color: #fff; }
 
-.hero-actions { margin-top: 30px; display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.hero-actions { margin-top: 24px; display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .hero-docs-link { color: var(--accent); font-weight: 600; padding: 10px 2px; }
 .hero-note { margin-top: 14px; color: var(--text-dim); font-size: .85rem; }
 .hero-note a { color: var(--accent); text-decoration: none; }
 .hero-note a:hover { text-decoration: underline; }
 
-/* Hero 双栏：左文案右终端（桌面端） */
-.hero-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
-.hero-text, .hero-term { min-width: 0; }   /* 允许 grid 子项收缩，防长命令撑破布局 */
+/* Hero 布局：标题居左、终端居右，安装命令条横跨两栏下方 */
+.hero-split {
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  grid-template-areas:
+    "intro term"
+    "install install";
+  gap: 34px 56px; align-items: center;
+}
+.hero-text { grid-area: intro; }
+.hero-install { grid-area: install; }
+.hero-term { grid-area: term; }
+.hero-text, .hero-term, .hero-install { min-width: 0; }   /* 允许 grid 子项收缩，防长命令撑破布局 */
 .hero-term { margin: 0; max-width: none; width: 100%; }
 @media (min-width: 961px) {
   .hero { text-align: left; padding: 80px 0 76px; }
@@ -173,7 +182,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .hero-actions { justify-content: flex-start; }
 }
 @media (max-width: 960px) {
-  .hero-split { grid-template-columns: 1fr; gap: 44px; }
+  .hero-split {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "install" "term";
+    gap: 32px;
+  }
   .hero-term { max-width: 680px; margin: 0 auto; }
 }
 
@@ -190,6 +203,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 /* ---------- 快速开始 ---------- */
 .quickstart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .quickstart-step {
+  display: flex; flex-direction: column;
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm);
 }
@@ -200,10 +214,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   width: 28px; height: 28px; border-radius: 50%; flex: none;
   background: #fdf0e7; color: var(--accent); font-weight: 700;
 }
-.quickstart-step p { color: var(--text-dim); font-size: .92rem; }
+.quickstart-step p { color: var(--text-dim); font-size: .92rem; margin-bottom: 18px; text-wrap: pretty; }
+.quickstart-step p code { font-family: var(--font-mono); font-size: .85em; background: #fdf0e7; color: var(--accent); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
 .quickstart-command {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 18px; padding: 9px 10px 9px 12px;
+  margin-top: auto; padding: 9px 10px 9px 12px;
   background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px;
 }
 .quickstart-command code { color: var(--accent); font-family: var(--font-mono); font-size: .84rem; white-space: nowrap; }

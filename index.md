@@ -13,7 +13,9 @@ title: 首页
         类似 nvm-windows / jabba 的 JDK 版本管理工具。
         一键安装、秒级切换、自动配置 PATH 与 JAVA_HOME，全程免管理员权限。
       </p>
+    </div>
 
+    <div class="hero-install">
       <div class="install-cmd">
         <code id="hero-install-cmd">iwr -useb "https://raw.githubusercontent.com/BaixuanZhu/JVM/main/install.ps1" | iex</code>
         <button class="copy-btn copy-btn-primary" data-copy="#hero-install-cmd" aria-live="polite">复制安装命令</button>
@@ -63,7 +65,7 @@ title: 首页
       </div>
       <div class="quickstart-step fade-in">
         <div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h3>验证结果</h3></div>
-        <p>显示当前版本，并实际执行 java -version。</p>
+        <p>显示当前版本，执行 <code>java -version</code>。</p>
         <div class="quickstart-command"><code id="quick-current">jvm current</code><button class="copy-btn" data-copy="#quick-current" aria-live="polite">复制</button></div>
       </div>
     </div>
