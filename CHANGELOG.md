@@ -7,9 +7,7 @@
 
 ## [Unreleased]
 
-## [0.19.0-rc.1] - 2026-12-06
-
-*预发布版，供试用：`jvm upgrade` 与启动时的更新检查不会推送它，请从 [Releases 页](https://github.com/BaixuanZhu/JVM/releases)手动下载安装。*
+## [0.19.0] - 2026-12-06
 
 ### 变更
 
@@ -598,8 +596,8 @@
 - SHA256 校验、zip-slip 防护、原子解压。
 - NSIS 安装包 + GitHub Actions 自动发布。
 
-[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.19.0-rc.1...HEAD
-[0.19.0-rc.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.2...v0.19.0-rc.1
+[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/BaixuanZhu/JVM/compare/v0.18.2...v0.19.0
 [0.18.2]: https://github.com/BaixuanZhu/JVM/compare/v0.18.1...v0.18.2
 [0.18.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/BaixuanZhu/JVM/compare/v0.17.0...v0.18.0
