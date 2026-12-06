@@ -7,7 +7,7 @@
 
 ## [Unreleased]
 
-## [0.19.0-beta.1] - 2026-12-05
+## [0.19.0-rc.1] - 2026-12-06
 
 *预发布版，供试用：`jvm upgrade` 与启动时的更新检查不会推送它，请从 [Releases 页](https://github.com/BaixuanZhu/JVM/releases)手动下载安装。*
 
@@ -35,6 +35,7 @@
 
   已安装的旧写法目录在升级后首次运行时自动改名；`.jvmrc` 里留着旧写法会报错并提示新写法。
 - Temurin 走国内镜像之前先探测一次（状态码、文件类型、大小），探测不通直接走官方源。
+- `jvm available`、`jvm outdated`、`jvm update` 的查询进度提示不再带「并发」这类实现细节。
 
 ### 新增
 
@@ -597,8 +598,8 @@
 - SHA256 校验、zip-slip 防护、原子解压。
 - NSIS 安装包 + GitHub Actions 自动发布。
 
-[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.19.0-beta.1...HEAD
-[0.19.0-beta.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.2...v0.19.0-beta.1
+[Unreleased]: https://github.com/BaixuanZhu/JVM/compare/v0.19.0-rc.1...HEAD
+[0.19.0-rc.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.2...v0.19.0-rc.1
 [0.18.2]: https://github.com/BaixuanZhu/JVM/compare/v0.18.1...v0.18.2
 [0.18.1]: https://github.com/BaixuanZhu/JVM/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/BaixuanZhu/JVM/compare/v0.17.0...v0.18.0
