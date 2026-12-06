@@ -18,14 +18,17 @@
 #   export JVM_NO_BOOTSTRAP=1
 #   make build
 #   bash scripts/integration-test.sh
+#   被测二进制默认取 dist/<arch>/jvm.exe; 设 JVM_BIN=<jvm.exe 的绝对路径> 可换成别的 ——
+#   发版 workflow 用它拿预发布包里解出来的那个跑同一套用例 (见 release.yml 的预发布验证 job)。
 set -euo pipefail
 
 ARCH="$(go env GOARCH)"
+# 被测二进制: JVM_BIN 指定时用它, 否则是 make build 的产物。
 # 绝对路径: 后续 use --auto 等用例要 cd 进临时目录再执行, 相对路径会失效 (CI 实测踩过)
-JVM="$(pwd)/dist/${ARCH}/jvm.exe"
+JVM="${JVM_BIN:-$(pwd)/dist/${ARCH}/jvm.exe}"
 
 if [ ! -f "$JVM" ]; then
-    echo "✗ 找不到 $JVM, 请先 make build" >&2
+    echo "✗ 找不到 $JVM, 请先 make build, 或用 JVM_BIN 指定 jvm.exe 的绝对路径" >&2
     exit 1
 fi
 

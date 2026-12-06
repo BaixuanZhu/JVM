@@ -12,6 +12,13 @@
 # 单测 gate 在 goreleaser before hooks (go vet + go test), 红则中止不发版。
 # 预发布: tag 带 SemVer 预发布后缀 (v0.19.0-beta.1 / v0.19.0-rc.1) 时发成 Pre-release
 #   (.goreleaser.yaml 的 prerelease: auto); jvm upgrade 与启动时的更新检查只认正式版。
+#
+# 发版顺序 (2026-12-06 起): 先预发布, 验证通过, 再发正式版。
+#   预发布 tag → goreleaser 发布 → prerelease-test job 拿刚发出去的包做验证: 下载 zip、按
+#   checksums.txt 核对、解出 jvm.exe 跑集成脚本 (与 ci.yml 每周 / 手动跑的是同一份), 再静默
+#   安装 setup.exe 核对版本号。Pre-release 是先发出去再验证的: 验证失败只是 run 变红。
+#   正式 tag → goreleaser job 在构建之前先过 scripts/stable-gate.sh: 同版本的预发布存在、
+#   它的验证通过、两者之间只改了文档; 不过就中止, 不构建不发布。
 
 name: release
 
@@ -22,10 +29,17 @@ on:
   # 手动触发 = 管线演练: 全链路跑 before hooks (vet/test/gen-header/make installer x2)
   # + goreleaser snapshot, 但 --snapshot --skip=publish 不建 Release 不上传资产,
   # 用于不打 tag 验证发版管线 (真实发版仍只能走 tag 触发)。
+  # 填了 verify_tag 时, 演练之后再用同一个 prerelease-test job 验证一个已发布的预发布版本。
   workflow_dispatch:
+    inputs:
+      verify_tag:
+        description: '验证一个已发布的预发布版本 (如 v0.19.0-rc.1); 留空 = 只做发版演练'
+        required: false
+        type: string
 
 permissions:
   contents: write  # goreleaser 创建 release / 上传 asset; gh release edit 覆盖 body
+  actions: read    # 正式版闸门 (stable-gate.sh) 查预发布的发版 run 与 job 结论
 
 jobs:
   goreleaser:
@@ -34,7 +48,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # 完整历史: goreleaser 需 tag 推导版本号与默认 changelog 的提交范围
+          # 完整历史: goreleaser 需 tag 推导版本号与默认 changelog 的提交范围;
+          # 正式版闸门要在本地看到预发布 tag
           fetch-depth: 0
 
       - name: 校验 tag 的形状
@@ -49,6 +64,14 @@ jobs:
             exit 1
           fi
           echo "tag ${tag} 形状正确"
+
+      - name: 正式版闸门 (同版本预发布已验证, 且只改了文档)
+        # 预发布 tag 不经过这里: 预发布本身就是要被验证的对象。
+        if: github.event_name == 'push' && !contains(github.ref_name, '-')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/stable-gate.sh "$GITHUB_REF_NAME"
 
       - name: Set up Go
         uses: actions/setup-go@v7
@@ -107,3 +130,78 @@ jobs:
           else
             echo "CHANGELOG.md 未抽取到段落, 保留 goreleaser 默认 changelog body"
           fi
+
+  prerelease-test:
+    # job 的显示名是 stable-gate.sh 认「验证通过」的依据, 改名要两处同步。
+    name: 预发布验证
+    needs: goreleaser
+    # 预发布 tag: 紧跟在发布之后, 验证刚发出去的包。
+    # 手动触发且填了 verify_tag: 验证任意一个已发布的预发布版本。
+    if: >-
+      (github.event_name == 'push' && contains(github.ref_name, '-')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.verify_tag != '')
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    env:
+      # 关自举: 不写 runner 的 shell profile / 用户 PATH (与 ci.yml 的集成 job 相同)。
+      # 安装器那一步除外: 它验证的就是安装器装出来的包, 自举是安装器的本职。
+      JVM_NO_BOOTSTRAP: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.26'
+          cache: true
+        # 集成脚本里的自举守卫用例要从源码 go run, 所以需要 Go; 本 job 不编译被测二进制。
+
+      - name: 下载预发布产物并核对校验和
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERIFY_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_tag || github.ref_name }}
+        run: |
+          tag="$VERIFY_TAG"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*$ ]]; then
+            echo "::error::要验证的必须是预发布 tag (vX.Y.Z-<后缀>), 收到: ${tag}"
+            exit 1
+          fi
+          mkdir -p release-dist dist/amd64
+          # setup.exe 不在 checksums.txt 里 (extra_files 不进校验和, 见 .goreleaser.yaml),
+          # 这里下载到的与用户从 Release 页拿到的是同一份。
+          gh release download "$tag" \
+            -p jvm-windows-amd64.zip -p checksums.txt -p jvm-windows-amd64-setup.exe \
+            -D release-dist
+          (cd release-dist && grep -E ' jvm-windows-amd64\.zip$' checksums.txt | sha256sum -c -)
+          unzip -q -o release-dist/jvm-windows-amd64.zip -d dist/amd64
+          ls -l dist/amd64 release-dist
+
+      - name: 集成测试 (被测二进制是预发布包里的 jvm.exe)
+        shell: bash
+        run: JVM_BIN="$(pwd)/dist/amd64/jvm.exe" bash scripts/integration-test.sh
+        env:
+          JVM_HOME: ${{ runner.temp }}/jvm-ci
+
+      - name: 安装器静默安装, 核对版本号
+        # 放最后: 安装期间安装器会跑一次 jvm.exe version 触发自举, 写 runner 的用户 PATH 与 profile。
+        shell: pwsh
+        env:
+          VERIFY_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_tag || github.ref_name }}
+        run: |
+          $version = $env:VERIFY_TAG.TrimStart('v')
+          $setup = Join-Path $env:GITHUB_WORKSPACE 'release-dist\jvm-windows-amd64-setup.exe'
+          $p = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "安装器退出码 $($p.ExitCode)" }
+          $dir = (Get-ItemProperty 'HKCU:\Software\jvm' -ErrorAction SilentlyContinue).InstallDir
+          if (-not $dir -or -not (Test-Path (Join-Path $dir 'jvm.exe'))) {
+            throw "安装目录里没有 jvm.exe (HKCU\Software\jvm\InstallDir = $dir)"
+          }
+          # 这一次只核对版本号, 不再触发自举。
+          $env:JVM_NO_BOOTSTRAP = '1'
+          $env:JVM_HOME = Join-Path $env:RUNNER_TEMP 'jvm-ci-installer'
+          $out = (& (Join-Path $dir 'jvm.exe') version) -join "`n"
+          if ($LASTEXITCODE -ne 0 -or $out -ne "jvm $version") {
+            throw "版本号不对: 期望 [jvm $version], 实际 [$out] (退出码 $LASTEXITCODE)"
+          }
+          Write-Host "安装器静默安装通过: $out ($dir)"

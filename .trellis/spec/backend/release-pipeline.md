@@ -90,3 +90,19 @@ checksum:
 - CHANGELOG section heading for a pre-release: `## [0.19.0-beta.1] - YYYY-MM-DD` (`scripts/gen-release-header.sh` looks up `## [<version>]`).
 
 **Validation**: `goreleaser check`; `make installer VERSION=0.19.0-beta.1` (NSIS accepts the suffix, verified 2026-12-05); tests `TestCompareReleaseVersions` (app), `TestStableVersion` (upgrade), `TestCheckPrereleaseCurrent` (updatecheck).
+
+## Pre-release verification and the stable gate (2026-12-06)
+
+**Contract**
+
+- Release order is pre-release first, stable second. `scripts/stable-gate.sh` runs in the `goreleaser` job right after the tag-shape check (`if: github.event_name == 'push' && !contains(github.ref_name, '-')`) and before any build. A stable tag is refused unless all three hold:
+  1. a `vX.Y.Z-*` tag exists; the highest one by `git tag --sort=-v:refname` is taken;
+  2. `git diff --name-only <pre-release> <stable>` only touches the docs allow-list `CHANGELOG.md`, `README*.md`, `LICENSE`, `AGENTS.md`, `docs/`, `.trellis/`. It is an allow-list on purpose: a build input that is not listed defaults to "cut a new pre-release";
+  3. the pre-release's `release.yml` run (`gh run list --branch <tag> --event push`, the entry whose `headSha` equals the tag's commit) has a job named exactly `预发布验证` with conclusion `success`. No such job — a pre-release published before the job existed, a renamed job, a failed or skipped run — counts as unverified. The gate fails closed.
+- The verification job is `prerelease-test` with `name: 预发布验证`, `needs: goreleaser`. The display name is what the gate matches on; rename both places together. It runs for pre-release tag pushes and for `workflow_dispatch` with `verify_tag` set (rehearsal first, then verification of an already published pre-release). Steps: `gh release download` the amd64 zip, `checksums.txt` and the amd64 setup.exe; check the zip with `sha256sum -c` against its line in `checksums.txt`; unzip to `dist/amd64/`; run `scripts/integration-test.sh` with `JVM_BIN` (the same script the weekly `ci.yml` run uses; only the binary under test differs); then silent-install the setup.exe (`/S`), read `HKCU\Software\jvm\InstallDir` and assert `jvm version` prints `jvm <tag without v>`.
+- Permissions: the workflow needs `actions: read` for the gate's `gh run list` / `gh run view`; `prerelease-test` narrows itself to `contents: read`. `setup.exe` is not in `checksums.txt` (`extra_files` are excluded), so it is not checksum-verified.
+- The Pre-release is published before it is verified: a failed verification only turns the run red. The pre-release is still not offered to `upgrade` / `install.ps1`, which only ever see stable releases.
+- Not covered: the ARM64 `jvm.exe` is never executed (amd64 runner; the integration script only exercises the ARM64 JDK download chain); `install.ps1` is not exercised; the real self-replace path of `jvm upgrade` is not exercised.
+- A step `name` must not contain an unquoted `: ` (PyYAML rejects it as a mapping). Quote the name or use a full-width colon.
+
+**Validation**: `bash -n scripts/stable-gate.sh`; parse the workflow with PyYAML (`yaml.safe_load`); `bash scripts/stable-gate.sh <stable tag> <ref>` against real tags exercises every rejection path — missing pre-release tag, code changed since the pre-release, pre-release without a passing `预发布验证` job. The pass path needs a pre-release that was verified by the job; `v0.19.0-beta.1` predates the job and is therefore rejected as unverified. To exercise the verification job itself without cutting a tag: `gh workflow run release.yml --ref main -f verify_tag=<published pre-release tag>`.
