@@ -4,6 +4,44 @@ description: jvm 各版本变更记录。
 layout: docs
 ---
 
+## [0.19.0] - 2026-12-06
+
+### 新增
+- **版本元数据统一走 foojay Disco API**：十家发行版的版本清单统一取自 foojay Disco API，取代按厂商 API 各写一套的 9 个下载源适配器；安装包与校验和仍来自各厂商官方来源，命令与已装目录命名不变。
+- **Corretto 支持安装历史版本**：不再局限于每个大版本的最新 patch。
+- **配置 `mirror = "none"`**：完全不走镜像，直连官方源。
+- **预发布版**：tag 带 beta / rc 后缀时发成 GitHub 的 Pre-release；`jvm upgrade` 与启动时的更新检查只认正式版，不会把预发布版推给用户。
+
+### 变更
+- **`jvm available` 列出全部大版本**：LTS 与非 LTS 一视同仁（如 zulu 22 行、liberica 18 行、corretto 15 行），ARM64 下只列有包的大版本，「最新版本 N/A」的行不再出现。
+- **dragonwell / kona / semeru 的版本名改写法**：统一取自发行包文件名（如 kona `17.0.4.1` → `17.0.4.b2`、dragonwell `21.0.13.1.14+2` → `21.0.13.1.14.2`）；已安装的旧写法目录在升级后首次运行时自动改名，`.jvmrc` 里留着旧写法会报错并提示新写法。
+- **没有官方校验和的包明示提示**：Corretto 历史版本与 Zulu 少量老版本安装时提示「没有官方校验和，跳过完整性校验（只核对了尺寸与 zip 结构）」，不再显示会让人以为校验过的「校验通过」。
+- **Temurin 镜像先探测再下载**：下载前探测镜像可用性，探测不通直接走官方源；镜像文件损坏或被换过时自动改从官方源重新下载，两边都不对才报错。
+
+### 修复
+- **版本比较修正**：先比版本段、再比 build 号。修复 `21.0.13+9` 与 `21.0.13.1+2` 混比导致 `jvm outdated` 误报「均为最新 patch」、`jvm update` 不升级、`jvm use <大版本>` 选到旧版本的问题；`available -a` / `--major` 的版本列表顺序同步归位。
+
+## [0.18.2] - 2026-12-03
+
+### 修复
+- **启动自举守卫补漏**：覆盖 `go run` 热构建缓存（`%LocalAppData%\go-build\<hash>-d`）与 `go env -w` 持久化配置，不再把易失目录写进用户 PATH 或 `$PROFILE` / `~/.bashrc`；`doctor --fix` 与 `init --install` 复用同一判定。
+
+## [0.18.1] - 2026-12-02
+
+### 变更
+- **`jvm list` 改为框线表格**：与 `available` 同款三列（发行版 / 版本 / 状态），在用版本在状态列标「当前」，取代行首 `→` 标记；`--json` 输出不变。
+- **`jvm help` 精简**：移除两段原理说明，各命令压缩为一行（细节见命令参考文档）。
+
+### 修复
+- **Microsoft 全部大版本无法安装**：Microsoft 于 2026-11-27 重发了 11 月 CPU 的 LTS 包，aka.ms 标签带重发序号而 zip 文件名不变，按文件名取旁路校验拿到的是原包 SHA256，`jvm install microsoft@21` 等一律报 `校验失败 (sha256)`；现按 aka.ms 版本标签取校验。装过原包的用 `jvm update microsoft@21` 升级到重发包。
+- **非默认发行版切换提示缺前缀**：装完 `microsoft@21` 后提示 `jvm use 21` 会切到 temurin，现提示 `jvm use microsoft@21`。
+
+## [0.18.0] - 2026-11-12
+
+### 新增
+- **三个新发行版**：`dragonwell`（Alibaba Dragonwell Standard）、`kona`（腾讯 KonaJDK）、`semeru`（IBM Semeru，OpenJ9 虚拟机）；三家官方均无 Windows ARM64 构建，ARM64 下会提示改用 temurin / microsoft。
+- **Kona 校验按官方供给取最强**：官方索引命中走 SHA256，索引滞后期的新版本走官方 `.md5` 旁路用 MD5。
+
 ## [0.17.0] - 2026-11-11
 
 ### 新增

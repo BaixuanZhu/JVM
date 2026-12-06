@@ -40,10 +40,11 @@ shell 集成 v3 在每次出提示符前检查当前目录链上的版本固定�
 
 ## 配置文件（可选）
 
-jvm 默认用清华镜像源下载 JDK，**目标架构跟随 jvm 二进制本身**（x64 版下 `x64` JDK，ARM64 版下 `aarch64` JDK），项目版本文件自动切换默认开启。如需更改，在 `~/.jvm/config.toml` 写：
+jvm 默认用清华镜像源下载 Temurin 安装包（版本元数据统一取自 foojay Disco API，安装包与校验和仍来自各厂商官方来源），**目标架构跟随 jvm 二进制本身**（x64 版下 `x64` JDK，ARM64 版下 `aarch64` JDK），项目版本文件自动切换默认开启。如需更改，在 `~/.jvm/config.toml` 写：
 
 ```toml
-# 下载镜像源（默认清华 TUNA，仅 Temurin 走镜像）。海外用户可改成官方或其他镜像。
+# 下载镜像源（默认清华 TUNA，仅 Temurin 走镜像）。海外用户可改成官方或其他镜像，
+# 或写 "none" 完全关闭镜像、直连官方源。
 mirror = "https://mirrors.tuna.tsinghua.edu.cn/Adoptium"
 
 # 目标架构（默认跟随 jvm 二进制架构；也接受别名 amd64 / arm64）。
@@ -62,13 +63,16 @@ install_dir = "D:\\jdks"
 
 | 发行版 | Windows ARM64 | 说明 |
 |--------|---------------|------|
-| Temurin | ⚠️ 部分版本 | Adoptium 官方覆盖不全（如 21 有、17/25 暂无），以实际查询为准 |
-| Temurin EA | ⚠️ 同 Temurin | 早期访问版走同一 Adoptium API，覆盖随上游滚动 |
-| Microsoft | ✅ 全部 LTS | 11 / 17 / 21 / 25 均有 ARM64 构建 |
-| Zulu | ✅ LTS | 11 / 17 / 21 / 25 均有 ARM64 构建 |
-| Liberica | ✅ 全部 LTS | 全架构覆盖 |
-| Corretto | ❌ 没有 | 官方未发布；`arch=aarch64` 时会明确报错并建议改用 Temurin / Microsoft / Zulu / Liberica |
+| Temurin | ⚠️ 部分版本 | 官方覆盖不全（当前如 21 / 23 有，17 / 25 暂无），以实际查询为准 |
+| Temurin EA | ⚠️ 同 Temurin | 早期访问版覆盖随上游滚动 |
+| Microsoft | ✅ 11 / 16 / 17 / 21 / 25 | 均有 ARM64 构建 |
+| Zulu | ✅ 部分版本 | 当前覆盖 16–19 / 21 / 25 / 27 |
+| Liberica | ✅ 覆盖 13 个大版本 | 含非 LTS，覆盖面最广 |
+| Corretto | ❌ 没有 | 官方未发布；`arch=aarch64` 时会明确报错并建议改用 Temurin / Microsoft |
 | GraalVM | ❌ 没有 | Oracle 官方无 Windows ARM64 构建；会明确报错并建议改用 Temurin / Microsoft |
+| Dragonwell | ❌ 没有 | 官方无 Windows ARM64 构建；会明确报错并建议改用 Temurin / Microsoft |
+| Kona | ❌ 没有 | 官方无 Windows ARM64 构建；会明确报错并建议改用 Temurin / Microsoft |
+| Semeru | ❌ 没有 | 官方无 Windows ARM64 构建；会明确报错并建议改用 Temurin / Microsoft |
 
 也可用环境变量临时覆盖（优先级高于配置文件）：
 
@@ -91,8 +95,9 @@ jvm install 21
 | 当前终端生效 | 启动时自动注入 shell wrapper 函数 | 子进程改不了父 shell 环境 |
 | 项目版本文件自动切换 | 包装 `prompt` (PS) / 挂 `PROMPT_COMMAND` (bash) + 双层缓存 | 出提示符前自然触发，目录与 rc 未变时零开销 |
 | PATH 持久化 | 注册表 `HKCU\Environment` + 广播 `WM_SETTINGCHANGE` | 不用 setx（会截断长 PATH） |
-| 下载源 | Temurin 清华镜像优先 → 官方 CDN 回退 | 国内快，且官方兜底 |
-| 安全校验 | 下载强制按官方哈希校验（SHA256 / SHA1） | 损坏/篡改即报错中止 |
+| 版本元数据 | foojay Disco API 单一数据源 | 各发行版统一查询层，减少厂商 API 差异 |
+| 下载源 | Temurin 清华镜像优先 → 官方 CDN 回退（先探测镜像，`mirror = "none"` 可关闭） | 国内快，且官方兜底 |
+| 安全校验 | 下载强制按官方哈希校验（SHA256 / SHA1 / MD5），无校验和的包明示警告 | 损坏/篡改即报错中止 |
 | 下载稳健性 | 断点续传 + 读停滞看门狗（30 秒无数据自动中断重试） | 半死连接不会无限挂起 |
 | JDK 存储 | `~/.jvm`（数据面可经 `install_dir` 重定向到其他盘） | 控制面与数据面分离，重定向不动注册表 |
 | 安装包缓存 | zip 留存 `cache/`，命中校验后复用 | 卸载重装免重新下载 |

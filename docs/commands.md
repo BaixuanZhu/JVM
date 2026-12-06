@@ -11,7 +11,10 @@ jvm install corretto@21     # 安装 corretto JDK 21 最新版
 jvm install microsoft@21    # 安装 microsoft JDK 21 最新版
 jvm install zulu@21         # 安装 zulu JDK 21 最新版
 jvm install liberica@21     # 安装 liberica JDK 21 最新版
-jvm install graalvm@21      # 安装 Oracle GraalVM 21（CPU LTS 线）
+jvm install graalvm@21      # 安装 Oracle GraalVM 21
+jvm install dragonwell@21   # 安装 Alibaba Dragonwell（Standard）21
+jvm install kona@21         # 安装 Tencent Kona 21
+jvm install semeru@21       # 安装 IBM Semeru（OpenJ9 虚拟机）21
 jvm install temurin-ea@28   # 安装 temurin 28 早期访问版（GA 前预览）
 jvm install 21.0.12+8       # 安装 temurin 精确版本（完整版本号，含 build 号）
 jvm install temurin@21.0.5+11 D:\jdk.zip   # 从本地 zip 安装（内网/手动下载，零网络）
@@ -22,6 +25,8 @@ jvm uninstall corretto@21 --all   # 批量卸载 corretto 21 组的全部已装 
 ```
 
 本地 zip 安装不访问网络、不做远程校验和校验（本地文件由你负责），安装后的目录命名与远程安装完全一致，`use` / `uninstall` / `outdated` 等命令照常工作。`--all` 只接受大版本号：先打印删除计划（标注在用版本）再一次确认，某目录被进程占用删不掉不阻断其余，末尾汇总、有失败时非零退出。
+
+Corretto 现在也能安装历史版本（不再限于每个大版本的最新 patch）。官方只给最新 patch 提供校验和，历史版本安装时会明示「没有官方校验和，跳过完整性校验（只核对了尺寸与 zip 结构）」；Zulu 的少量老版本同理。
 
 卸载删除版本目录后，若下载缓存里留有对应的安装包 zip，会**询问是否顺带删除**（单版本展示文件名与大小；`--all` 组卸载合并为一次询问，列出全部 zip 与合计大小）。答 N 或 `-y` 时保留，并提示缓存个数、大小与 `jvm cache clean` 清理出口。
 
@@ -72,8 +77,8 @@ jvm exec -- mvn test            # 无版本号：读 .jvmrc，再退到当前版
 ## 查询与诊断
 
 ```powershell
-jvm list                    # 已安装版本（→ 标记当前）
-jvm available               # 可安装的大版本（标记 LTS 与本地已装；结果缓存 10 分钟）
+jvm list                    # 已安装版本（ASCII 表格，状态列标「当前」）
+jvm available               # 全部可安装的大版本（LTS / 非 LTS 都列，标记类型与本地已装；缓存 10 分钟）
 jvm available corretto      # 查看 corretto 可安装版本
 jvm available -a            # 列出每个大版本的全部子版本
 jvm available --major 21    # 只看 JDK 21 的全部子版本
@@ -88,7 +93,7 @@ jvm cache clean             # 清空下载缓存（含中断残留的 .part 分�
 jvm cache clean --older-than 30d   # 只清修改于 30 天前的缓存文件
 ```
 
-`available` 的查询结果按条目本地缓存 10 分钟（`~/.jvm/available-cache.json`），二次查询不再实时打全部发行版 API；命中时输出会标注 `⚡ 缓存结果`。`outdated` / `update` 的最新 patch 查询复用**同一份缓存**（粒度细化到 `distro@大版本` 逐条），10 分钟内二次检查零网络请求。目标架构（`arch` 配置）变化时缓存自动整体失效；「已装」标记渲染时现算、不进缓存，安装/卸载后即时反映。
+`available` 的查询结果按条目本地缓存 10 分钟（`~/.jvm/available-cache.json`），二次查询不再实时查询各发行版元数据；命中时输出会标注「N 分钟内的缓存结果」。`outdated` / `update` 的最新 patch 查询复用**同一份缓存**（粒度细化到 `distro@大版本` 逐条），10 分钟内二次检查零网络请求。目标架构（`arch` 配置）变化时缓存自动整体失效；「已装」标记渲染时现算、不进缓存，安装/卸载后即时反映。
 
 ### 机器可读输出（--json）
 

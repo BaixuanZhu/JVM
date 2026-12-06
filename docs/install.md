@@ -52,6 +52,10 @@ iwr -useb "https://raw.githubusercontent.com/BaixuanZhu/JVM/main/install.ps1" -O
 
 > 自动集成是幂等的，重复运行不会堆积；不想用可手动删除 profile 里的 `jvm shell init` 标记块。
 
+## 预发布版
+
+Releases 页里带 beta / rc 后缀的版本标记为 Pre-release（GitHub 的 Pre-release）：`jvm upgrade`、启动时的更新检查与上面的一键安装命令都只取最新**正式版**。想尝鲜时从 [Releases]({{ site.github_releases }}) 页手动下载对应的安装包或便携 zip。
+
 ## 验证安装
 
 ```powershell

@@ -29,10 +29,14 @@ jvm update --all      # 或者一次升级全部落后的 (发行版, 大版本)
 
 ## 国内下载慢 / 失败？
 
-- Temurin 默认走清华镜像，失败会自动回退官方 CDN
+- Temurin 默认走清华镜像：下载前先探测镜像可用性，探测不通直接走官方源；镜像下来的文件损坏或被换过时，会自动改从官方源重新下载，两边都不对才报错。海外用户可在 config.toml 写 `mirror = "none"` 完全关闭镜像
 - 下载支持断点续传（3 次指数退避重试 + HTTP Range），中断后重跑 `jvm install` 会接着下；连接停滞（对端不再传数据）30 秒自动中断重试，不会无限挂起
 - 内网 / 代理环境可用本地包安装：`jvm install temurin@21.0.5+11 D:\jdk.zip`（手动下载后纳管，零网络）
 - 安装脚本本身拉不动 GitHub 时，设置 `$env:JVM_INSTALLER_MIRROR` 指向镜像前缀，或改用安装包 / 便携版
+
+## 安装时提示「没有官方校验和」是什么情况？
+
+个别包官方确实没有提供校验和：Corretto 的历史版本（Amazon 的校验和索引只收每个大版本的最新 patch）与 Zulu 的少量老版本（JDK 9 全部、6–8 的部分版本等）。这类包仍会安装，但会明示「没有官方校验和，跳过完整性校验（只核对了尺寸与 zip 结构）」——以字节数与 zip 结构防截断、防损坏，防不了篡改。其余发行版 / 版本一律强制校验，校验和来源取不到（网络故障等）会直接报错，不会降级安装。
 
 ## 和 nvm-windows / jabba 有什么区别？
 
@@ -48,7 +52,7 @@ jvm update --all      # 或者一次升级全部落后的 (发行版, 大版本)
 
 ## 支持 Windows on ARM 吗？
 
-**支持，且有 ARM64 原生版本。** ARM64 设备请下载 `jvm-windows-arm64-setup.exe`（或便携 zip；一键安装脚本会自动识别架构）。ARM64 版 jvm 默认下载 ARM64 原生 JDK：Microsoft / Zulu / Liberica 全部 LTS 都有 ARM64 构建，Temurin / Temurin EA 部分版本有（以实际查询为准），Corretto 与 GraalVM 官方未发布 Windows ARM64 构建（选择时会明确报错并给出替代建议）。
+**支持，且有 ARM64 原生版本。** ARM64 设备请下载 `jvm-windows-arm64-setup.exe`（或便携 zip；一键安装脚本会自动识别架构）。ARM64 版 jvm 默认下载 ARM64 原生 JDK：Microsoft 覆盖 11 / 16 / 17 / 21 / 25，Liberica 覆盖 13 个大版本，Zulu 覆盖 16–19 / 21 / 25 / 27，Temurin / Temurin EA 部分版本有（以实际查询为准）；Corretto、GraalVM、Dragonwell、Kona、Semeru 官方未发布 Windows ARM64 构建（选择时会明确报错并给出替代建议）。
 
 也可以在 `~/.jvm/config.toml` 里设 `arch = "aarch64"`，或用 `$env:JVM_ARCH` 临时指定。
 
@@ -58,4 +62,4 @@ jvm update --all      # 或者一次升级全部落后的 (发行版, 大版本)
 jvm upgrade
 ```
 
-从 GitHub Release 拉取最新便携包，替换自身前做 SHA256 校验。jvm 启动时也会静默检查新版本（24h 节流），有更新会提示。
+从 GitHub Release 拉取最新便携包，替换自身前做 SHA256 校验。jvm 启动时也会静默检查新版本（24h 节流），有更新会提示。两者都只认正式版：预发布版（beta / rc）不会推送给用户，需要尝鲜请从 [Releases]({{ site.github_releases }}) 页手动下载。

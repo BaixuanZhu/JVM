@@ -81,7 +81,7 @@ title: 首页
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">🌐</div>
         <h3>多发行版，一键安装</h3>
-        <p><code>jvm install 21</code> 安装最新 GA 版本；Temurin / Corretto / Microsoft / Zulu / Liberica / GraalVM 随心选，下载自动校验。</p>
+        <p><code>jvm install 21</code> 安装最新 GA 版本；Temurin / Corretto / Microsoft / Zulu / Liberica / GraalVM / Dragonwell / Kona / Semeru 十家随心选，下载自动校验。</p>
       </div>
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">🔄</div>
@@ -115,7 +115,7 @@ title: 首页
 <!-- ================= 发行版 ================= -->
 <section class="section">
   <div class="container">
-    <h2 class="section-title fade-in">七大发行版，一个命令</h2>
+    <h2 class="section-title fade-in">十大发行版，一个命令</h2>
     <p class="section-sub fade-in">省略前缀默认 Temurin，精确到小版本也没问题。</p>
 
     <div class="distro-grid">
@@ -126,28 +126,43 @@ title: 首页
       </div>
       <div class="distro-card fade-in">
         <h3>Corretto</h3>
-        <p class="vendor">Amazon · 含 SHA256 校验清单</p>
+        <p class="vendor">Amazon · 官方 SHA256 索引 · 支持历史版本</p>
         <code>jvm install corretto@21</code>
       </div>
       <div class="distro-card fade-in">
         <h3>Microsoft</h3>
-        <p class="vendor">Microsoft Build of OpenJDK · 仅 LTS</p>
+        <p class="vendor">Microsoft Build of OpenJDK · LTS 为主</p>
         <code>jvm install microsoft@21</code>
       </div>
       <div class="distro-card fade-in">
         <h3>Zulu</h3>
-        <p class="vendor">Azul · 覆盖最全的 LTS / 最新版</p>
+        <p class="vendor">Azul · 覆盖最全（含非 LTS）</p>
         <code>jvm install zulu@21</code>
       </div>
       <div class="distro-card fade-in">
         <h3>Liberica</h3>
-        <p class="vendor">BellSoft · 全架构 · 仅 LTS</p>
+        <p class="vendor">BellSoft · 全架构 · 覆盖 13 个大版本</p>
         <code>jvm install liberica@21</code>
       </div>
       <div class="distro-card fade-in">
         <h3>GraalVM</h3>
-        <p class="vendor">Oracle · CPU LTS 线（21/25）· 官方 CDN</p>
+        <p class="vendor">Oracle · Graal 编译器 / Native Image · 官方 CDN</p>
         <code>jvm install graalvm@21</code>
+      </div>
+      <div class="distro-card fade-in">
+        <h3>Dragonwell</h3>
+        <p class="vendor">Alibaba · Standard 版长期支持</p>
+        <code>jvm install dragonwell@21</code>
+      </div>
+      <div class="distro-card fade-in">
+        <h3>Kona</h3>
+        <p class="vendor">Tencent · 国内生产环境长期支持</p>
+        <code>jvm install kona@21</code>
+      </div>
+      <div class="distro-card fade-in">
+        <h3>Semeru</h3>
+        <p class="vendor">IBM · OpenJ9 虚拟机 · 低内存占用</p>
+        <code>jvm install semeru@21</code>
       </div>
       <div class="distro-card fade-in">
         <h3>Temurin EA</h3>
@@ -157,7 +172,7 @@ title: 首页
     </div>
 
     <p class="distro-note fade-in">精确版本同样支持：<code>jvm install 21.0.12+8</code>；内网环境可装本地 zip：<code>jvm install temurin@21.0.5+11 D:\jdk.zip</code><br>
-    ARM64 设备自动下载 ARM64 版 JDK（Temurin / Microsoft / Zulu / Liberica；Corretto 与 GraalVM 官方暂无 Windows ARM64 构建）。<br>
+    ARM64 设备自动下载 ARM64 版 JDK（Microsoft / Liberica / Zulu 覆盖较全，Temurin 部分版本；Corretto / GraalVM / Dragonwell / Kona / Semeru 官方暂无 Windows ARM64 构建）。<br>
     <a href="{{ '/docs/distros/' | relative_url }}">查看完整发行版与 ARM64 支持矩阵 →</a></p>
   </div>
 </section>
