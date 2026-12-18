@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/backend/release-pipeline.md", "reason": "核对发布资产名、checksums、zip 结构未变化，并验证 snapshot 与 NSIS 流程"}
+{"file": ".trellis/spec/backend/index.md", "reason": "核对文档/规范一致性"}
+{"file": ".trellis/spec/guides/index.md", "reason": "复核跨层影响与验收遗漏"}
