@@ -85,15 +85,17 @@ func Run(fix, assumeYes, jsonOut bool, installDir string) {
 		legacyVersions = filepath.Join(paths.Root, "versions")
 	}
 
+	sessionHome := strings.TrimSpace(os.Getenv("JVM_SESSION_HOME"))
+
 	checks := []check{
 		checkDirs(paths.Root, paths.VersionsDir, legacyVersions),
 		checkConfig(paths.Root),
 		checkJunction(paths.CurrentLink),
 		checkJavaHome(javaHome, paths.CurrentLink),
-		checkPathConflict(os.Getenv("PATH"), paths.CurrentLink),
+		checkPathConflict(os.Getenv("PATH"), paths.CurrentLink, sessionHome),
 		checkShellIntegration(profiles),
 		checkCompletion(profiles),
-		checkCurrentJava(paths.CurrentLink),
+		annotateSessionJava(checkCurrentJava(paths.CurrentLink), sessionHome),
 		checkJavaVersion(javaBin, runJavaVersion),
 		checkVersionsIntegrity(paths.VersionsDir),
 		checkTmpResidue(paths.Root),
@@ -373,9 +375,14 @@ func checkJavaHome(javaHome, currentLink string) check {
 }
 
 // checkPathConflict 检查 PATH 里是否有别的 java.exe 在 current/bin 之前。
-// pathEnv 是已读好的 PATH 值 (便于测试), currentLink 是 current 目录路径。
-func checkPathConflict(pathEnv, currentLink string) check {
-	binPath := filepath.Join(currentLink, "bin")
+// pathEnv 是已读好的 PATH 值 (便于测试), currentLink 是 current 目录路径,
+// sessionHome 为非空时表示当前终端启用了会话级覆盖 (其 bin/java.exe 不视为外部冲突)。
+func checkPathConflict(pathEnv, currentLink, sessionHome string) check {
+	binPath := filepath.Clean(filepath.Join(currentLink, "bin"))
+	sessionBin := ""
+	if sessionHome = strings.TrimSpace(sessionHome); sessionHome != "" {
+		sessionBin = filepath.Clean(filepath.Join(sessionHome, "bin"))
+	}
 	if pathEnv == "" {
 		return check{ok: true, name: "PATH 冲突", detail: "PATH 为空, 无冲突"}
 	}
@@ -384,8 +391,13 @@ func checkPathConflict(pathEnv, currentLink string) check {
 		if entry == "" {
 			continue
 		}
+		clean := filepath.Clean(entry)
+		// 会话级覆盖自身的 bin 允许排在 current/bin 之前, 不算外部冲突
+		if sessionBin != "" && strings.EqualFold(clean, sessionBin) {
+			continue
+		}
 		// 先遇到 current/bin, 之后有无冲突都不影响 (current 优先)
-		if strings.EqualFold(filepath.Clean(entry), filepath.Clean(binPath)) {
+		if strings.EqualFold(clean, binPath) {
 			return check{ok: true, name: "PATH 冲突", detail: "current/bin 在 PATH 中, 无抢先的 java"}
 		}
 		// 在遇到 current/bin 之前, 若某条目里有 java.exe, 就是抢先
@@ -452,6 +464,22 @@ func checkCurrentJava(currentLink string) check {
 		}
 	}
 	return check{ok: true, name: "current 的 java", detail: "java.exe 就绪"}
+}
+
+// annotateSessionJava 在不改变 check 数量、名称和 current ok 状态的前提下,
+// 把当前终端的 JVM_SESSION_HOME 状态附加进 "current 的 java" detail。
+func annotateSessionJava(c check, sessionHome string) check {
+	sessionHome = strings.TrimSpace(sessionHome)
+	if sessionHome == "" {
+		return c
+	}
+	name := filepath.Base(sessionHome)
+	if _, err := os.Stat(filepath.Join(sessionHome, "bin", "java.exe")); err != nil {
+		c.detail = fmt.Sprintf("%s (会话级 JVM_SESSION_HOME 失效/不存在: %s, 运行 jvm use --reset 恢复)", c.detail, name)
+		return c
+	}
+	c.detail = fmt.Sprintf("%s (当前终端正由会话级版本覆盖: %s)", c.detail, name)
+	return c
 }
 
 // versionRunner 执行 java -version 并返回输出 (stdout+stderr 合并)。

@@ -88,13 +88,17 @@ func resolveExecDir(specArgs []string) string {
 }
 
 // execSpecFromContext 返回无版本参数时的兜底 spec 与是否外来格式:
-// 先读版本固定文件 (从当前目录向上, .jvmrc 及兼容格式), 没有则用 current
-// 指向的版本。都没有返回空串。
+// 优先级: 版本固定文件 (.jvmrc 及兼容格式) > 会话级覆盖 (JVM_SESSION_HOME) > 全局 current。
+// 都没有返回空串。
 func execSpecFromContext() (string, bool) {
 	if cwd, err := os.Getwd(); err == nil {
 		if spec, src, _, found := pinrc.FindUp(cwd); found {
 			return spec, src != pinrc.SrcJVMRC
 		}
+	}
+	if sessionHome := strings.TrimSpace(os.Getenv("JVM_SESSION_HOME")); sessionHome != "" {
+		distro, ver := junction.SplitDistro(filepath.Base(sessionHome))
+		return distro + "@" + ver, false
 	}
 	if t := junction.ReadTarget(); t != "" {
 		distro, ver := junction.SplitDistro(filepath.Base(t))

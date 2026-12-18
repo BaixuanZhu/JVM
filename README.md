@@ -59,7 +59,7 @@ jvm install corretto@21     # 安装其他发行版，写成 distro@版本
 
 已经打开的终端靠 shell 集成更新：jvm 会在 PowerShell 的 `$PROFILE` 和 `~/.bashrc` 里加一个包装函数，执行 `jvm use` 后在当前会话里刷新 `JAVA_HOME` 和 `PATH`。
 
-> 注意：`jvm use` 与 `cd` 自动切换改的都是同一个**全局** `current` junction，因此会影响所有已打开终端以及已启动 IDE 后续新拉起的子进程。若只想单次使用某版本而不影响全局，请用 `jvm exec <版本> -- <命令>`；需要禁用 `cd` 自动切换可在配置中设 `autoswitch = false` 或设环境变量 `JVM_AUTOSWITCH=0`。
+> 注意：`jvm use` 与 `cd` 自动切换改的都是同一个**全局** `current` junction，因此会影响所有已打开终端以及已启动 IDE 后续新拉起的子进程。若只希望在**当前终端**临时切换，请用 `jvm use <版本> --session`（用 `jvm use --reset` 退出）；单条命令临时运行请用 `jvm exec <版本> -- <命令>`；需要禁用 `cd` 自动切换可在配置中设 `autoswitch = false` 或设环境变量 `JVM_AUTOSWITCH=0`。
 
 ## 支持的发行版
 

@@ -209,6 +209,53 @@ func Use(arg string) {
 	fmt.Println("   未集成或老终端: 新开一个窗口即可。")
 }
 
+// useSessionPlan 解析并校验 --session 切换: 须跑在 shell wrapper 内 (JVM_WRAPPED=1)
+// 且显式提供版本号, 解析出统一展示名但不触碰全局 junction / 注册表 / auto 状态。
+func useSessionPlan(arg, wrapped string) (string, error) {
+	if wrapped != "1" {
+		return "", errors.New("--session 需要 shell 集成 (PowerShell / Git Bash)；CMD 请用 jvm exec")
+	}
+	if strings.TrimSpace(arg) == "" {
+		return "", errors.New("--session 需要指定版本号 (例如: jvm use 17 --session)")
+	}
+	_, display, err := resolveUseTarget(arg)
+	if err != nil {
+		return "", err
+	}
+	return display, nil
+}
+
+// UseSession 处理 jvm use <[distro@]版本号> --session: 仅在当前终端临时切换版本,
+// 不改全局 current junction / 注册表 / 自动切换状态; 当前终端 JAVA_HOME / PATH
+// 与 JVM_SESSION_HOME 由外层 shell wrapper 在命令成功退出后刷新。
+func UseSession(arg string) {
+	display, err := useSessionPlan(arg, os.Getenv("JVM_WRAPPED"))
+	if err != nil {
+		app.Fail(err.Error())
+	}
+	fmt.Printf("已在当前终端临时切换到 %s (全局版本不变)\n", display)
+}
+
+func useResetMessage(wrapped, globalTarget string) (string, error) {
+	if wrapped != "1" {
+		return "", errors.New("--reset 需要 shell 集成 (PowerShell / Git Bash)；会话级覆盖仅存在于集成终端内")
+	}
+	if globalTarget != "" {
+		return fmt.Sprintf("已退出会话级切换, 恢复使用全局版本 %s", junction.DisplayName(filepath.Base(globalTarget))), nil
+	}
+	return "已退出会话级切换 (当前无激活的全局版本)", nil
+}
+
+// UseReset 处理 jvm use --reset: 退出当前终端的会话级覆盖, 恢复使用全局版本
+// (具体清 JVM_SESSION_HOME 与恢复 JAVA_HOME / PATH 由外层 shell wrapper 完成)。
+func UseReset() {
+	msg, err := useResetMessage(os.Getenv("JVM_WRAPPED"), junction.ReadTarget())
+	if err != nil {
+		app.Fail(err.Error())
+	}
+	fmt.Println(msg)
+}
+
 // Pin 处理 jvm pin [版本号]: 把版本号写入当前目录的 .jvmrc。
 // 无参数时用当前 current 指向的版本 (转成 distro@version 形式)。
 // 只写文件, 不切换版本; 想立即生效再 jvm use。
@@ -1262,17 +1309,73 @@ func homePath(args []string) (string, error) {
 	}
 }
 
+type currentTarget struct {
+	homeDir        string
+	displayDirName string
+	isSession      bool
+	sessionMissing bool
+	globalDirName  string
+}
+
+// resolveCurrentTarget 计算 current 的生效目标: 会话级 JVM_SESSION_HOME 优先于全局 junction。
+func resolveCurrentTarget(sessionHome, globalTarget string) currentTarget {
+	globalName := ""
+	if globalTarget != "" {
+		globalName = filepath.Base(globalTarget)
+	}
+	sessionHome = strings.TrimSpace(sessionHome)
+	if sessionHome != "" {
+		info, err := os.Stat(sessionHome)
+		missing := err != nil || !info.IsDir()
+		return currentTarget{
+			homeDir:        sessionHome,
+			displayDirName: filepath.Base(sessionHome),
+			isSession:      true,
+			sessionMissing: missing,
+			globalDirName:  globalName,
+		}
+	}
+	if globalTarget == "" {
+		return currentTarget{}
+	}
+	return currentTarget{
+		homeDir:        paths.CurrentLink,
+		displayDirName: globalName,
+		globalDirName:  globalName,
+	}
+}
+
 // Current 处理 jvm current: 显示当前版本并实际执行 java -version 验证。
+// 处于会话级覆盖 (JVM_SESSION_HOME) 时优先反映会话版本并标注全局版本。
 func Current() {
-	t := junction.ReadTarget()
-	if t == "" {
+	st := resolveCurrentTarget(os.Getenv("JVM_SESSION_HOME"), junction.ReadTarget())
+	if st.displayDirName == "" {
 		fmt.Println("当前没有选中任何版本。运行 jvm use <版本号> 来选择。")
 		return
 	}
-	fmt.Printf("当前版本: %s\n", filepath.Base(t))
-	javaBin := filepath.Join(paths.CurrentLink, "bin", "java.exe")
+	if st.isSession {
+		if st.sessionMissing {
+			fmt.Printf("当前版本 (会话级覆盖): %s (目录已不存在, 运行 jvm use --reset 恢复)\n", st.displayDirName)
+			if st.globalDirName != "" {
+				fmt.Printf("全局版本: %s\n", st.globalDirName)
+			}
+			return
+		}
+		fmt.Printf("当前版本 (会话级覆盖): %s\n", st.displayDirName)
+		if st.globalDirName != "" {
+			fmt.Printf("全局版本: %s\n", st.globalDirName)
+		}
+	} else {
+		fmt.Printf("当前版本: %s\n", st.displayDirName)
+	}
+
+	javaBin := filepath.Join(st.homeDir, "bin", "java.exe")
 	if info, _ := os.Stat(javaBin); info == nil {
-		fmt.Println("(current 链接存在, 但 java.exe 未找到)")
+		if st.isSession {
+			fmt.Println("(会话级版本目录存在, 但 java.exe 未找到)")
+		} else {
+			fmt.Println("(current 链接存在, 但 java.exe 未找到)")
+		}
 		return
 	}
 

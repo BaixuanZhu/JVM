@@ -119,14 +119,22 @@ func commandHandlers() map[string]commandHandler {
 			cmd.Install(args)
 		},
 		"use": func(args []string, cfg config.Config) {
+			arg, auto, session, reset, err := parseUseArgs(args)
+			if err != nil {
+				app.Fail(err.Error())
+			}
 			// --auto 由 shell 集成钩子调用 (cd 进/离开 .jvmrc 目录时), 用户不直接敲
-			if len(args) >= 1 && args[0] == "--auto" {
+			if auto {
 				cmd.UseAuto(cfg.AutoSwitch)
 				return
 			}
-			arg := ""
-			if len(args) >= 1 {
-				arg = args[0]
+			if reset {
+				cmd.UseReset()
+				return
+			}
+			if session {
+				cmd.UseSession(arg)
+				return
 			}
 			cmd.Use(arg)
 		},
@@ -201,6 +209,45 @@ func commandHandlers() map[string]commandHandler {
 			usage()
 		},
 	}
+}
+
+// parseUseArgs 解析 jvm use 的标志与版本参数: 支持 --auto / --session / --reset,
+// 拒绝三者互斥组合及未知选项。
+func parseUseArgs(args []string) (arg string, auto, session, reset bool, err error) {
+	for _, a := range args {
+		switch a {
+		case "--auto":
+			auto = true
+		case "--session":
+			session = true
+		case "--reset":
+			reset = true
+		default:
+			if strings.HasPrefix(a, "-") {
+				return "", false, false, false, fmt.Errorf("%s", app.CommandUsageError("use"))
+			}
+			if arg != "" {
+				return "", false, false, false, fmt.Errorf("%s", app.CommandUsageError("use"))
+			}
+			arg = a
+		}
+	}
+	flags := 0
+	for _, b := range []bool{auto, session, reset} {
+		if b {
+			flags++
+		}
+	}
+	if flags > 1 {
+		return "", false, false, false, fmt.Errorf("--auto / --session / --reset 不能同时使用")
+	}
+	if auto && arg != "" {
+		return "", false, false, false, fmt.Errorf("%s", app.CommandUsageError("use"))
+	}
+	if reset && arg != "" {
+		return "", false, false, false, fmt.Errorf("--reset 不接受版本号参数 (直接运行 jvm use --reset)")
+	}
+	return arg, auto, session, reset, nil
 }
 
 // usage 打印帮助信息

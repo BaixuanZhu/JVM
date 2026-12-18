@@ -45,6 +45,9 @@ func TestPsCompletionScript(t *testing.T) {
 		{"list/outdated --json 分支", "@('list','ls','outdated')"},
 		{"cache clean 后补 --older-than", "$cands = '--older-than'"},
 		{"init/completion 参数补全分支", "@('init','completion')"},
+		{"use 独立补全分支", "-eq 'use'"},
+		{"use 选项补全", "@('--session','--reset')"},
+		{"pin/uninstall 共享本地版本分支", "@('pin','uninstall','rm','remove')"},
 		{"install 限版本槽 (zip 槽走文件补全)", "$completingArg1"},
 		{"最长前缀匹配 (temurin-ea 不被 temurin 抢)", "$prefix.Length -gt $best.Length"},
 	}
@@ -92,7 +95,9 @@ func TestBashCompletionScript(t *testing.T) {
 		{"init/completion 分支", "init|completion)"},
 		{"shell 参数补全", "powershell bash"},
 		{"install 限版本槽 (zip 槽走文件补全)", "arg1"},
-		{"use 分支", "use|pin|uninstall|rm|remove)"},
+		{"use 分支", "use)"},
+		{"use --session/--reset 选项", "--session --reset $(_jvm_local_versions)"},
+		{"pin/uninstall 分支", "pin|uninstall|rm|remove)"},
 		{"最长前缀匹配 (temurin-ea 不被 temurin 抢)", "[ \"${#prefix}\" -gt \"${#best}\" ]"},
 	}
 	for _, c := range checks {

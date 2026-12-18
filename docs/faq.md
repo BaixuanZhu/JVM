@@ -24,10 +24,11 @@ jvm home
 
 Both `jvm use` and `cd` auto-switching re-point the single global `~/.jvm/current` junction. Every terminal and **newly spawned child processes from running IDEs** pick up that switched version (already-running Java processes stay untouched, but any new build/subprocess launched afterwards uses the new version).
 
-If you only want a temporary version for one command without affecting anything else:
+If you only want a temporary version in one terminal or for one command without affecting anything else:
 
 ```bash
-jvm exec 17 -- mvn test          # injects JDK 17 only into this child process
+jvm use 17 --session             # overrides JAVA_HOME / PATH for this PowerShell / Git Bash session only (jvm use --reset to revert)
+jvm exec 17 -- mvn test          # injects JDK 17 only into this child process (also works in CMD)
 ```
 
 If you want to prevent `cd` from switching the global version automatically:

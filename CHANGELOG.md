@@ -9,6 +9,13 @@
 
 ### 新增
 
+- `use` 新增终端会话级切换：`jvm use <版本> --session` 仅在当前 PowerShell / Git Bash 会话临时切换
+  `JAVA_HOME` / `PATH`（经环境变量 `JVM_SESSION_HOME` 传递，子进程可继承，不改全局 `current` junction
+  与注册表）；`jvm use --reset` 退出覆盖并恢复全局版本。`current`、`exec`（无参兜底按 `.jvmrc` >
+  `JVM_SESSION_HOME` > `current`）与 `doctor` 均已适配，Shell 集成升级至 v4，补全升级至 v11；CMD 下用
+  `--session` 会引导使用 `jvm exec`。
+- `home` 支持可选版本号参数（`jvm home <[distro@]版本>`）：按 `use` 同款规则返回已安装版本的真实根目录，
+  供脚本与 shell 集成引用且不动全局状态。
 - `install` / `use` / `exec` 新增**点分数字前缀匹配**（如 `21.0`、`21.0.13`）：精确与宽松写法
   落空后按段边界取语义最新版本，`uninstall`、`update` 与本地 zip 安装仍要求精确或大版本。
 - `install` 新增 `lts` 与 `latest` 关键字（如 `jvm install lts`、`jvm install corretto@lts`），

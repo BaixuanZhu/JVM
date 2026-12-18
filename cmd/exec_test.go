@@ -8,6 +8,9 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"jvm/internal/junction"
+	"jvm/internal/paths"
 )
 
 // captureStdout 在 fn 执行期间捕获 os.Stdout (execWith 直通 os.Stdout, 测试用管道截获)
@@ -169,4 +172,42 @@ func TestLookPathInFallsBackToSystemPath(t *testing.T) {
 	if !strings.EqualFold(filepath.Base(got), "cmd.exe") {
 		t.Errorf("解析到 %q", got)
 	}
+}
+
+func TestExecSpecFromContextSessionPriority(t *testing.T) {
+	root := withTempVersions(t)
+	v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	for _, d := range []string{v17, v21} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	// 脱离含 .jvmrc 的上层目录, 隔离工作区干扰; 用 t.Chdir 在本层清理前先切回原目录
+	t.Chdir(t.TempDir())
+
+	t.Run("无 .jvmrc 时 JVM_SESSION_HOME 优先于全局 current", func(t *testing.T) {
+		t.Setenv("JVM_SESSION_HOME", v17)
+		spec, loose := execSpecFromContext()
+		if spec != "temurin@17.0.15+6" || loose {
+			t.Errorf("got (%q, %v), want (temurin@17.0.15+6, false)", spec, loose)
+		}
+	})
+
+	t.Run(".jvmrc 优先于 JVM_SESSION_HOME", func(t *testing.T) {
+		rcDir := t.TempDir()
+		if err := os.WriteFile(filepath.Join(rcDir, ".jvmrc"), []byte("11\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		t.Chdir(rcDir)
+		t.Setenv("JVM_SESSION_HOME", v17)
+		spec, _ := execSpecFromContext()
+		if spec != "11" {
+			t.Errorf(".jvmrc 应优先: got %q, want 11", spec)
+		}
+	})
 }

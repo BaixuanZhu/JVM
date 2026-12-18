@@ -237,12 +237,59 @@ func TestCheckPathConflict(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			c := checkPathConflict(tt.pathEnv, currentLink)
+			c := checkPathConflict(tt.pathEnv, currentLink, "")
 			if c.ok != tt.wantOK {
 				t.Errorf("checkPathConflict ok=%v, want %v (detail=%q)",
 					c.ok, tt.wantOK, c.detail)
 			}
 		})
+	}
+
+	// 会话级覆盖: JVM_SESSION_HOME\bin 在 current\bin 之前不报冲突; 仍有外部 java 仍报冲突
+	sessionHome := t.TempDir()
+	sessionBin := filepath.Join(sessionHome, "bin")
+	if err := os.MkdirAll(sessionBin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sessionBin, "java.exe"), []byte("fake"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Run("会话 bin 在 current 之前不误报冲突", func(t *testing.T) {
+		c := checkPathConflict(sessionBin+sep+binPath, currentLink, sessionHome)
+		if !c.ok {
+			t.Errorf("会话 bin 不应误报冲突: detail=%q", c.detail)
+		}
+	})
+	t.Run("会话 bin 之后仍有外部 java 在 current 之前照常报冲突", func(t *testing.T) {
+		c := checkPathConflict(sessionBin+sep+conflictDir+sep+binPath, currentLink, sessionHome)
+		if c.ok {
+			t.Errorf("外部冲突应被检出: detail=%q", c.detail)
+		}
+	})
+}
+
+func TestAnnotateSessionJava(t *testing.T) {
+	base := check{ok: true, name: "current 的 java", detail: "java.exe 就绪"}
+	if got := annotateSessionJava(base, ""); got != base {
+		t.Errorf("无会话时应原样返回: %+v", got)
+	}
+
+	sessionDir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(sessionDir, "bin"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sessionDir, "bin", "java.exe"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gotOK := annotateSessionJava(base, sessionDir)
+	if !gotOK.ok || !strings.Contains(gotOK.detail, "会话级版本覆盖") {
+		t.Errorf("有效会话注解异常: %+v", gotOK)
+	}
+
+	missingDir := filepath.Join(t.TempDir(), "temurin-99")
+	gotMissing := annotateSessionJava(base, missingDir)
+	if gotMissing.ok != base.ok || !strings.Contains(gotMissing.detail, "失效") {
+		t.Errorf("失效会话注解异常 (ok 应不变): %+v", gotMissing)
 	}
 }
 

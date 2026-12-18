@@ -57,15 +57,24 @@ var commandRegistry = []CommandDef{
 		Summary: "切换到指定版本 (无参读 .jvmrc)",
 		UsageLines: []string{
 			"jvm use [<[distro@]版本号>]",
+			"jvm use <[distro@]版本号> --session",
+			"jvm use --reset",
+		},
+		Options: []OptionDef{
+			{Flags: "--session", Desc: "仅在当前终端临时切换版本 (需 shell 集成, 不改全局)"},
+			{Flags: "--reset", Desc: "退出会话级切换, 恢复使用全局版本"},
 		},
 		Notes: []string{
 			"支持纯大版本 (21)、点分前缀 (21.0) 与完整版本号 (不支持 lts / latest)",
 			"无参数时从当前目录向上查找 .jvmrc (兼容 .java-version / .tool-versions / .sdkmanrc)",
+			"--session / --reset 需要 PowerShell 或 Git Bash 集成环境; CMD 请用 jvm exec",
 		},
 		Examples: []ExampleDef{
 			{"jvm use 21", "切换到已装的 Temurin 21 最新版"},
 			{"jvm use corretto@21", "切换到 Corretto 21"},
 			{"jvm use", "读取版本固定文件并切换"},
+			{"jvm use 17 --session", "仅在当前终端临时切换到 JDK 17"},
+			{"jvm use --reset", "退出会话级切换并恢复全局版本"},
 		},
 	},
 	{
@@ -216,7 +225,7 @@ var commandRegistry = []CommandDef{
 			"jvm exec [<[distro@]版本>] -- <命令> [参数...]",
 		},
 		Notes: []string{
-			"只在子进程环境注入 JAVA_HOME/PATH, 不改全局; 无版本号时依次读 .jvmrc 或当前版本",
+			"只在子进程环境注入 JAVA_HOME/PATH, 不改全局; 无版本号时依次读 .jvmrc > 会话级覆盖 > 当前版本",
 		},
 		Examples: []ExampleDef{
 			{"jvm exec 17 -- mvn test", "用 JDK 17 跑测试 (不动全局版本)"},

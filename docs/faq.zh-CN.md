@@ -24,10 +24,11 @@ jvm home
 
 `jvm use` 和 `cd` 自动切换修改的是全局的 `~/.jvm/current` junction，所有终端和已启动 IDE **新拉起的构建/子进程** 都会读到切过去后的版本。
 
-如果你只想临时用某个版本，不想影响别的窗口与 IDE：
+如果你只想在单个终端或单条命令里临时用某个版本，不影响别的窗口与 IDE：
 
 ```bash
-jvm exec 17 -- mvn test          # 只在当前子进程注入 JDK 17，不动全局
+jvm use 17 --session             # 仅在当前 PowerShell / Git Bash 会话生效，不动全局（jvm use --reset 退出）
+jvm exec 17 -- mvn test          # 只在当前子进程注入 JDK 17，同样适合 CMD
 ```
 
 若不想 `cd` 进目录时自动切换全局版本，可以关闭自动切换：

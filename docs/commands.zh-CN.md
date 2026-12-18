@@ -28,6 +28,8 @@ jvm use 21                      # 切到 21（该大版本下的最新 patch；�
 jvm use 21.0                    # 点分前缀匹配：切到已安装的 21.0.x 最新版
 jvm use corretto@21             # 切到 Corretto 21
 jvm use                         # 无参数：读当前目录的 .jvmrc
+jvm use 17 --session            # 仅在当前终端临时切换到 JDK 17（需 shell 集成，不动全局）
+jvm use --reset                 # 退出会话级切换，恢复使用全局版本
 
 jvm pin corretto@21             # 固定此目录用 Corretto 21（写入 .jvmrc）
 jvm pin                         # 把当前生效的版本写入 .jvmrc
@@ -50,8 +52,9 @@ jvm available corretto      # Corretto 可安装的版本
 jvm available -a            # 列出每个大版本的全部子版本
 jvm available --major 21    # 只看 JDK 21 的全部子版本
 jvm available -r            # 绕过缓存，直查上游
-jvm current                 # 当前版本（会实际执行 java -version）
-jvm home                    # 打印 JAVA_HOME，供脚本与 IDE 引用
+jvm current                 # 当前版本（会实际执行 java -version；有会话覆盖时优先反映并标注全局版本）
+jvm home                    # 打印当前 JAVA_HOME，供脚本与 IDE 引用
+jvm home 17                 # 打印已安装 JDK 17 的真实安装目录（不动全局）
 jvm outdated                # 已装版本里哪些有新 patch
 jvm cache                   # 下载缓存，附文件日期
 jvm cache clean             # 清空下载缓存
@@ -117,7 +120,7 @@ sdkman 的标识自动映射：`-tem` → temurin、`-amzn` → corretto、`-ms`
 
 ## cd 自动切换
 
-装了新版集成脚本后（升级 jvm 时自动重写 profile 获得），进入含 `.jvmrc` 或上述兼容文件的目录会自动切换**全局** `current` 到该版本（会影响其他终端与 IDE 后续子进程；不想受影响可用 `jvm exec <版本> -- <命令>` 或关闭自动切换），离开则恢复你手动选定的版本。
+装了新版集成脚本后（升级 jvm 时自动重写 profile 获得），进入含 `.jvmrc` 或上述兼容文件的目录会自动切换**全局** `current` 到该版本（会影响其他终端与 IDE 后续子进程；不想受影响可用 `jvm use <版本> --session`、`jvm exec <版本> -- <命令>` 或关闭自动切换），离开则恢复你手动选定的版本。
 
 ```bash
 jvm use 21          # 手动选定 21
@@ -128,7 +131,27 @@ cd ~                # 离开项目 → 恢复 21
 - 目录与 rc 文件都没变时零开销（双层缓存，不会每次按回车都拉起 jvm）
 - 固定版本未安装时只提示一行 `jvm install` 建议，不刷屏
 - 手动 `jvm use` 永远优先，显式切换后即成为新的恢复基线
+- 处于 `use --session` 会话级覆盖时，`cd` 自动切换不会覆盖当前终端的 `JAVA_HOME`/`PATH`
 - 关闭方式：`~/.jvm/config.toml` 里设 `autoswitch = false`，或临时 `JVM_AUTOSWITCH=0`
+
+## 会话级切换
+
+需要在单个 PowerShell / Git Bash 终端里临时换用另一个 JDK，同时不动全局 `~/.jvm/current`（不影响其他终端与 IDE）：
+
+```bash
+jvm use 17 --session   # 仅当前终端及从中启动的子进程使用 JDK 17
+jvm use --reset        # 退出会话级覆盖，恢复全局版本
+```
+
+| 方式 | 作用范围 | 是否改全局 junction / 注册表 | 适用场景 |
+|---|---|---|---|
+| `jvm use <版本>` | 全局所有终端与 IDE | 是 | 日常主版本切换 |
+| `jvm use <版本> --session` | 当前终端及子进程 | 否 | 某一个终端临时调试/构建（PowerShell / Git Bash） |
+| `jvm exec <版本> -- <命令>` | 单条命令子进程 | 否 | 单条命令测试、CMD 或脚本调用 |
+
+- 需使用 v4 或以上版本 shell 集成块（重开终端自动更新，或运行 `jvm init <shell> --install`）
+- 显式全局切换（如再运行 `jvm use 21`）会自动清掉当前终端的会话级覆盖
+- `cmd.exe` 没有可变的函数包装层，`--session` 会明确提示请改用 `jvm exec <版本> -- <命令>`
 
 ## Shell 集成
 

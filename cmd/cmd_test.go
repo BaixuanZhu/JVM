@@ -951,3 +951,101 @@ func TestResolveRemoteInstall(t *testing.T) {
 		}
 	})
 }
+
+func TestUseSessionAndReset(t *testing.T) {
+	root := withTempVersions(t)
+	v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	for _, d := range []string{v17, v21} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("无 wrapper 拒绝 --session 并引导 jvm exec", func(t *testing.T) {
+		_, err := useSessionPlan("17", "")
+		if err == nil || !strings.Contains(err.Error(), "CMD 请用 jvm exec") {
+			t.Errorf("got err=%v", err)
+		}
+	})
+
+	t.Run("缺版本号明确报错且不读 .jvmrc", func(t *testing.T) {
+		_, err := useSessionPlan("", "1")
+		if err == nil || !strings.Contains(err.Error(), "需要指定版本号") {
+			t.Errorf("got err=%v", err)
+		}
+	})
+
+	t.Run("已包装环境可临时切换且不动全局 junction", func(t *testing.T) {
+		t.Setenv("JVM_WRAPPED", "1")
+		out := captureStdout(t, func() { UseSession("17") })
+		if !strings.Contains(out, "全局版本不变") || !strings.Contains(out, "17.0.15+6") {
+			t.Errorf("输出异常: %q", out)
+		}
+		if cur := junction.ReadTarget(); cur != v21 {
+			t.Errorf("全局 junction 不应被改: got %q, want %q", cur, v21)
+		}
+	})
+
+	t.Run("未装版本报错", func(t *testing.T) {
+		if _, err := useSessionPlan("11", "1"); err == nil {
+			t.Error("未装版本应报错")
+		}
+	})
+
+	t.Run("--reset 在有/无 wrapper 与全局版本下的提示", func(t *testing.T) {
+		if _, err := useResetMessage("", v21); err == nil {
+			t.Error("无 wrapper 应报错")
+		}
+		msg, err := useResetMessage("1", v21)
+		if err != nil || !strings.Contains(msg, "21.0.8+7") {
+			t.Errorf("got (%q, %v)", msg, err)
+		}
+		msgEmpty, err := useResetMessage("1", "")
+		if err != nil || !strings.Contains(msgEmpty, "无激活的全局版本") {
+			t.Errorf("got (%q, %v)", msgEmpty, err)
+		}
+	})
+}
+
+func TestCurrentSessionDisplay(t *testing.T) {
+	root := withTempVersions(t)
+	v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	for _, d := range []string{v17, v21} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("无会话覆盖维持原有输出", func(t *testing.T) {
+		t.Setenv("JVM_SESSION_HOME", "")
+		out := captureStdout(t, Current)
+		if !strings.Contains(out, "当前版本: temurin-21.0.8+7") || strings.Contains(out, "会话级") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+
+	t.Run("会话覆盖激活时显示会话与全局版本", func(t *testing.T) {
+		t.Setenv("JVM_SESSION_HOME", v17)
+		out := captureStdout(t, Current)
+		if !strings.Contains(out, "会话级覆盖") || !strings.Contains(out, "temurin-17.0.15+6") || !strings.Contains(out, "全局版本: temurin-21.0.8+7") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+
+	t.Run("会话目录已被卸载删除时给出重置提示", func(t *testing.T) {
+		gone := filepath.Join(root, "versions", "temurin-11.0.25+9")
+		t.Setenv("JVM_SESSION_HOME", gone)
+		out := captureStdout(t, Current)
+		if !strings.Contains(out, "已不存在") || !strings.Contains(out, "jvm use --reset") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+}

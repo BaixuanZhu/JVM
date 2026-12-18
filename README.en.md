@@ -59,7 +59,7 @@ Full command reference, `--json` output and configuration: [docs/commands.md](do
 
 Open terminals are handled by the shell integration: jvm adds a wrapper function to the PowerShell `$PROFILE` and to `~/.bashrc`, and it refreshes `JAVA_HOME` and `PATH` in the current session after `jvm use`.
 
-> Note: both `jvm use` and `cd` auto-switching re-point the single **global** `current` junction, affecting other open terminals and any new child processes started by already-open IDEs. To run a single command with another JDK without touching global state, use `jvm exec <version> -- <command>`; to turn off `cd` auto-switching, set `autoswitch = false` or `JVM_AUTOSWITCH=0`.
+> Note: both `jvm use` and `cd` auto-switching re-point the single **global** `current` junction, affecting other open terminals and any new child processes started by already-open IDEs. To switch only in the **current terminal**, use `jvm use <version> --session` (`jvm use --reset` to revert); to run a single command with another JDK, use `jvm exec <version> -- <command>`; to turn off `cd` auto-switching, set `autoswitch = false` or `JVM_AUTOSWITCH=0`.
 
 ## Supported distributions
 

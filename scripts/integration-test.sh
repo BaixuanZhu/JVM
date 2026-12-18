@@ -321,6 +321,64 @@ expect "exec 解析到 .jvmrc 的 corretto 版本" "corretto"
 run_fail "13. exec: 未安装版本 fail-fast" exec zulu@99 -- java -version
 expect "提示先安装" "先安装"
 
+# --- home <ver> 与 use --session / --reset (Bash wrapper v4 会话级切换闭环) ---
+run "13a. home 指定已装版本输出真实目录" home corretto@21
+expect "home 输出含 corretto 目录名" "corretto-"
+
+echo "### 13b. use --session / --reset (Git Bash wrapper 会话隔离、子进程继承与恢复) ###"
+# 测试在当前已由 run 选中的 temurin@21 全局状态下, 在独立子 bash 内加载 init bash 并切到 corretto@21:
+# 1) 本终端及孙子进程 JAVA_HOME/JVM_SESSION_HOME/which java 指向 corretto@21, 且 use --auto 不冲掉它
+# 2) 全局 jvm current (剥掉 JVM_SESSION_HOME 后) 仍为 temurin
+# 3) jvm use --reset 清掉 JVM_SESSION_HOME 回到 current
+SESSION_SCRIPT="$(mktemp)"
+cat >"$SESSION_SCRIPT" <<'EOF'
+set -euo pipefail
+eval "$("$JVM" init bash)"
+jvm use corretto@21 --session
+case "${JVM_SESSION_HOME:-}" in
+    *corretto-*) ;;
+    *) echo "FAIL: JVM_SESSION_HOME=${JVM_SESSION_HOME:-}" >&2; exit 1 ;;
+esac
+case "${JAVA_HOME:-}" in
+    *corretto-*) ;;
+    *) echo "FAIL: JAVA_HOME=${JAVA_HOME:-}" >&2; exit 1 ;;
+esac
+JAVA_PATH="$(command -v java || true)"
+case "$JAVA_PATH" in
+    *corretto-*) ;;
+    *) echo "FAIL: command -v java=$JAVA_PATH" >&2; exit 1 ;;
+esac
+SUB_JH="$(bash -c 'printf "%s" "$JAVA_HOME"')"
+case "$SUB_JH" in
+    *corretto-*) ;;
+    *) echo "FAIL: child subshell JAVA_HOME=$SUB_JH" >&2; exit 1 ;;
+esac
+CUR_IN_SESSION="$("$JVM" current)"
+printf '%s' "$CUR_IN_SESSION" | grep -q "会话级覆盖"
+# 模拟 cd 钩子触发 --auto: 不应清掉当前会话覆盖
+jvm use --auto >/dev/null 2>&1 || true
+[ -n "${JVM_SESSION_HOME:-}" ] || { echo "FAIL: use --auto cleared JVM_SESSION_HOME" >&2; exit 1; }
+# 全局 current 依然 untouched
+GLOBAL_CUR="$(env -u JVM_SESSION_HOME "$JVM" current)"
+printf '%s' "$GLOBAL_CUR" | grep -q "temurin-"
+# --reset 恢复到 current
+jvm use --reset
+[ -z "${JVM_SESSION_HOME:-}" ] || { echo "FAIL: use --reset left JVM_SESSION_HOME" >&2; exit 1; }
+case "${JAVA_HOME:-}" in
+    *current) ;;
+    *) echo "FAIL: after reset JAVA_HOME=${JAVA_HOME:-}" >&2; exit 1 ;;
+esac
+echo "SESSION_WRAPPER_OK"
+EOF
+LAST_OUT="$(JVM="$JVM" bash "$SESSION_SCRIPT" 2>&1)" || {
+    echo "  ✗ 会话级切换闭环失败" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    rm -f "$SESSION_SCRIPT"
+    exit 1
+}
+rm -f "$SESSION_SCRIPT"
+expect "Git Bash wrapper v4 会话切换通过" "SESSION_WRAPPER_OK"
+
 # --- available / outdated: 真实 API 查询 ---
 # available 打 foojay 的列表接口并取各大版本的最新版本 (install 只覆盖 Resolve, outdated 只覆盖
 # LatestPatch), 与 outdated 一样只断言稳定表头防上游抖动。

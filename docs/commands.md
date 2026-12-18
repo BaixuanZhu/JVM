@@ -28,6 +28,8 @@ jvm use 21                      # switch to 21 (latest patch in that major; glob
 jvm use 21.0                    # dotted prefix: switch to newest installed 21.0.x
 jvm use corretto@21             # switch to Corretto 21
 jvm use                         # no argument: read .jvmrc from the current directory
+jvm use 17 --session            # switch in the current shell session only (shell integration required, keeps global untouched)
+jvm use --reset                 # clear the session override and return to the global version
 
 jvm pin corretto@21             # pin this directory to Corretto 21 (writes .jvmrc)
 jvm pin                         # write the currently active version to .jvmrc
@@ -50,8 +52,9 @@ jvm available corretto      # versions available for Corretto
 jvm available -a            # every sub-version of every major
 jvm available --major 21    # every sub-version of JDK 21
 jvm available -r            # bypass the cache and query live
-jvm current                 # active version (runs java -version for real)
-jvm home                    # print JAVA_HOME, for scripts and IDE configuration
+jvm current                 # active version (runs java -version; reflects active session override and notes global version)
+jvm home                    # print current JAVA_HOME, for scripts and IDE configuration
+jvm home 17                 # print the installation root of JDK 17 (without switching global state)
 jvm outdated                # which installed versions have a newer patch
 jvm cache                   # download cache with file dates
 jvm cache clean             # empty the cache
@@ -117,7 +120,7 @@ These ecosystems usually omit the build number, so jvm falls back to the newest 
 
 ## Automatic switching on cd
 
-With a current integration script (rewritten automatically when jvm updates), entering a directory that has a `.jvmrc` or one of the compatible files switches the **global** `current` junction to that version (affecting other terminals and new IDE child processes; use `jvm exec <version> -- <command>` or disable auto-switching to avoid side effects), and leaving restores what you had selected by hand.
+With a current integration script (rewritten automatically when jvm updates), entering a directory that has a `.jvmrc` or one of the compatible files switches the **global** `current` junction to that version (affecting other terminals and new IDE child processes; use `jvm use <version> --session`, `jvm exec <version> -- <command>` or disable auto-switching to avoid side effects), and leaving restores what you had selected by hand.
 
 ```bash
 jvm use 21          # manual selection: 21
@@ -128,7 +131,27 @@ cd ~                # leaving the project → back to 21
 - No cost when neither the directory nor the rc file changed (two-layer cache, the shell does not spawn jvm on every prompt)
 - If the pinned version is not installed, one line suggests `jvm install` instead of spamming
 - A manual `jvm use` always wins and becomes the new restore baseline
+- While a `use --session` override is active, `cd` auto-switching leaves this terminal's session `JAVA_HOME`/`PATH` intact
 - Disable it with `autoswitch = false` in `~/.jvm/config.toml`, or `JVM_AUTOSWITCH=0` for one session
+
+## Per-terminal switching (`--session`)
+
+To temporarily switch JDKs inside one PowerShell or Git Bash terminal without changing the global `~/.jvm/current` (leaving other terminals and IDEs untouched):
+
+```bash
+jvm use 17 --session   # apply JDK 17 only in this terminal and its child processes
+jvm use --reset        # exit session override and restore the global version
+```
+
+| Mode | Scope | Modifies global junction / registry | Best for |
+|---|---|---|---|
+| `jvm use <version>` | All terminals and IDEs | Yes | Switching your everyday default JDK |
+| `jvm use <version> --session` | Current terminal & children | No | Temporary per-terminal testing/building (PowerShell / Git Bash) |
+| `jvm exec <version> -- <cmd>` | Single child command | No | One-off runs, CMD, or scripts |
+
+- Requires v4+ of the shell integration block (updated automatically when opening a terminal, or run `jvm init <shell> --install`)
+- Running an explicit global switch (e.g. `jvm use 21`) clears any active session override in the current terminal
+- `cmd.exe` has no mutable wrapper layer, so `jvm use --session` errors there and directs you to `jvm exec <version> -- <command>`
 
 ## Shell integration
 

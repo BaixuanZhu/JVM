@@ -29,7 +29,9 @@ const profileMarker = "# >>> jvm shell init >>>"
 // v3: rc 检测从单一 .jvmrc 扩展为多候选 (.jvmrc/.java-version/.tool-versions/
 // .sdkmanrc, 与 pinrc.CandidateFiles 同源), 缓存 key 从 rc 所在目录改为命中的
 // rc 文件完整路径。
-const integrationVersionToken = "# jvm-integration: v3"
+// v4: 支持 `jvm use <ver> --session` / `--reset` 会话级临时切换 (注入 JVM_WRAPPED=1,
+// 维护 JVM_SESSION_HOME/JAVA_HOME/PATH, --auto 不冲掉已有会话覆盖, 支持 JVM_HOME)。
+const integrationVersionToken = "# jvm-integration: v4"
 
 // EnsureIntegration 静默确保 shell 集成与 Tab 补全已安装到 PowerShell 和 bash 的 profile。
 // 幂等 (已是当前版本跳过)、静默 (正常无输出)、容错 (失败不中断)。
@@ -133,7 +135,7 @@ func InitCompletionDispatch(args []string) {
 		return
 	}
 	fmt.Println(script)
-	fmt.Printf("\n自动安装到 profile: jvm completion %s --install\n", sh)
+	fmt.Fprintf(os.Stderr, "\n自动安装到 profile: jvm completion %s --install\n", sh)
 }
 
 // completionScriptFor 返回某个 shell 的补全脚本和对应 profile 路径
@@ -170,8 +172,8 @@ func cmdInit(shell string, doInstall bool) {
 	}
 
 	fmt.Println(script)
-	fmt.Println(profileMarker + " (以上为自动生成, 不要手改)")
-	fmt.Printf("\n自动安装到 profile: jvm init %s --install\n", shell)
+	fmt.Fprintln(os.Stderr, profileMarker+" (以上为自动生成, 不要手改)")
+	fmt.Fprintf(os.Stderr, "\n自动安装到 profile: jvm init %s --install\n", shell)
 }
 
 // shellIntegration 返回某个 shell 的集成脚本和对应 profile 路径
@@ -288,16 +290,51 @@ func profileHasIntegration(profilePath string) bool {
 func psScript(exePath string) string {
 	cands := strings.Join(pinrc.CandidateFiles, "','")
 	return profileMarker + `
-# jvm-integration: v3
+# jvm-integration: v4
 # jvm shell integration: make ` + "`jvm use`" + ` take effect in the current terminal
 function jvm {
-    & '` + exePath + `' @args
-    # after ` + "`use`" + `, refresh JAVA_HOME / PATH in the current session
-    if ($args.Count -gt 0 -and $args[0] -eq 'use') {
-        $env:JAVA_HOME = Join-Path $env:USERPROFILE ".jvm\current"
-        $bin = Join-Path $env:JAVA_HOME "bin"
-        $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -and $_ -ne $bin }) -join ';'
-        $env:PATH = "$bin;$env:PATH"
+    $prevWrapped = $env:JVM_WRAPPED
+    $env:JVM_WRAPPED = '1'
+    $rc = 0
+    try {
+        & '` + exePath + `' @args
+        $rc = $LASTEXITCODE
+    } finally {
+        if ($null -eq $prevWrapped) { Remove-Item Env:JVM_WRAPPED -ErrorAction SilentlyContinue }
+        else { $env:JVM_WRAPPED = $prevWrapped }
+    }
+    # after ` + "`use`" + ` succeeds, refresh JAVA_HOME / PATH / JVM_SESSION_HOME in the current session
+    if ($rc -eq 0 -and $args.Count -gt 0 -and $args[0] -eq 'use' -and -not ($args -contains '-h' -or $args -contains '--help')) {
+        $isAuto = $args -contains '--auto'
+        $isSession = $args -contains '--session'
+        $isReset = $args -contains '--reset'
+        $jvmRoot = if ($env:JVM_HOME) { $env:JVM_HOME } else { Join-Path $env:USERPROFILE ".jvm" }
+        $curHome = Join-Path $jvmRoot "current"
+        $curBin = Join-Path $curHome "bin"
+        $oldBin = if ($env:JVM_SESSION_HOME) { Join-Path $env:JVM_SESSION_HOME "bin" } else { $null }
+        if ($isSession) {
+            $ver = $null
+            for ($i = 1; $i -lt $args.Count; $i++) {
+                if (-not ($args[$i] -like '-*')) { $ver = $args[$i]; break }
+            }
+            if ($ver) {
+                $dir = (& '` + exePath + `' home $ver 2>$null | Out-String).Trim()
+                if ($LASTEXITCODE -eq 0 -and $dir) {
+                    $env:JVM_SESSION_HOME = $dir
+                    $env:JAVA_HOME = $dir
+                    $newBin = Join-Path $dir "bin"
+                    $env:PATH = (@($newBin) + ($env:PATH -split ';' | Where-Object { $_ -and $_ -ne $oldBin -and $_ -ne $curBin -and $_ -ne $newBin })) -join ';'
+                }
+            }
+        } elseif ($isReset) {
+            Remove-Item Env:JVM_SESSION_HOME -ErrorAction SilentlyContinue
+            $env:JAVA_HOME = $curHome
+            $env:PATH = (@($curBin) + ($env:PATH -split ';' | Where-Object { $_ -and $_ -ne $oldBin -and $_ -ne $curBin })) -join ';'
+        } elseif (-not ($isAuto -and $env:JVM_SESSION_HOME)) {
+            Remove-Item Env:JVM_SESSION_HOME -ErrorAction SilentlyContinue
+            $env:JAVA_HOME = $curHome
+            $env:PATH = (@($curBin) + ($env:PATH -split ';' | Where-Object { $_ -and $_ -ne $oldBin -and $_ -ne $curBin })) -join ';'
+        }
     }
 }
 # auto-switch: when the rc file (.jvmrc/.java-version/.tool-versions/.sdkmanrc)
@@ -337,6 +374,8 @@ function global:prompt {
 // bashScript 返回 bash 集成脚本, exePath 硬编码 (转 MSYS 路径)。
 // v2 起含 .jvmrc 自动切换; v3 起兼容多候选 rc 文件 (检测清单由
 // pinrc.CandidateFiles 注入, 与 Go 侧 pinrc.FindUp 单一事实源):
+// v4 起支持 `jvm use <ver> --session` / `--reset`, 并改用纯 bash `_jvm_set_path`
+// 清理旧会话 bin 与 current/bin, 避开 grep -v 在 set -euo pipefail 下与正则元字符坑。
 // PROMPT_COMMAND 钩子 (前插, case 守卫防重复追加, 不覆盖 git-prompt 等
 // 已有钩子), cwd 变化时向上找 rc 文件 (每层按优先级取第一个存在的),
 // 命中的 rc 文件变化时调 `jvm use --auto` (走上面的 wrapper, 会话 env
@@ -345,15 +384,79 @@ func bashScript(exePath string) string {
 	bashPath := toMSYSPath(exePath)
 	cands := strings.Join(pinrc.CandidateFiles, " ")
 	return profileMarker + `
-# jvm-integration: v3
+# jvm-integration: v4
 # jvm shell integration: make ` + "`jvm use`" + ` take effect in the current terminal
+_jvm_set_path() {
+    local add="$1" rm1="$2" rm2="$3" out="" entry IFS=':'
+    local -a parts=()
+    read -ra parts <<< "${PATH:-}" || true
+    for entry in ${parts[@]+"${parts[@]}"}; do
+        [ -z "$entry" ] && continue
+        [ "$entry" = "$add" ] && continue
+        [ -n "$rm1" ] && [ "$entry" = "$rm1" ] && continue
+        [ -n "$rm2" ] && [ "$entry" = "$rm2" ] && continue
+        out="${out:+$out:}$entry"
+    done
+    export PATH="${add}${out:+:$out}"
+}
 jvm() {
-    command "` + bashPath + `" "$@"
-    if [ "$1" = "use" ]; then
-        export JAVA_HOME="$HOME/.jvm/current"
-        local bin="$JAVA_HOME/bin"
-        export PATH="$bin:$(echo "$PATH" | tr ':' '\n' | grep -v "^${bin}$" | tr '\n' ':' | sed 's/:$//')"
+    local prev_wrapped="${JVM_WRAPPED:-}" rc=0
+    export JVM_WRAPPED=1
+    command "` + bashPath + `" "$@" || rc=$?
+    if [ -n "$prev_wrapped" ]; then
+        export JVM_WRAPPED="$prev_wrapped"
+    else
+        unset JVM_WRAPPED
     fi
+    if [ "$rc" -eq 0 ] && [ "${1:-}" = "use" ]; then
+        local a has_help=0 is_auto=0 is_session=0 is_reset=0 ver=""
+        for a in "${@:2}"; do
+            case "$a" in
+                -h|--help) has_help=1 ;;
+                --auto) is_auto=1 ;;
+                --session) is_session=1 ;;
+                --reset) is_reset=1 ;;
+                -*) ;;
+                *) [ -z "$ver" ] && ver="$a" ;;
+            esac
+        done
+        if [ "$has_help" -eq 0 ]; then
+            local cur_home="${JVM_HOME:-$HOME/.jvm}/current" cur_bin old_bin=""
+            if command -v cygpath >/dev/null 2>&1; then
+                cur_home="$(cygpath -w "$cur_home" 2>/dev/null || printf '%s' "$cur_home")"
+                cur_bin="$(cygpath -u "$cur_home" 2>/dev/null || printf '%s' "$cur_home")/bin"
+                [ -n "${JVM_SESSION_HOME:-}" ] && old_bin="$(cygpath -u "$JVM_SESSION_HOME" 2>/dev/null || printf '%s' "$JVM_SESSION_HOME")/bin"
+            else
+                cur_bin="$cur_home/bin"
+                [ -n "${JVM_SESSION_HOME:-}" ] && old_bin="$JVM_SESSION_HOME/bin"
+            fi
+            if [ "$is_session" -eq 1 ]; then
+                if [ -n "$ver" ]; then
+                    local dir new_bin
+                    dir="$(command "` + bashPath + `" home "$ver" 2>/dev/null | tr -d '\r')" || dir=""
+                    if [ -n "$dir" ]; then
+                        export JVM_SESSION_HOME="$dir"
+                        export JAVA_HOME="$dir"
+                        if command -v cygpath >/dev/null 2>&1; then
+                            new_bin="$(cygpath -u "$dir" 2>/dev/null || printf '%s' "$dir")/bin"
+                        else
+                            new_bin="$dir/bin"
+                        fi
+                        _jvm_set_path "$new_bin" "$old_bin" "$cur_bin"
+                    fi
+                fi
+            elif [ "$is_reset" -eq 1 ]; then
+                unset JVM_SESSION_HOME
+                export JAVA_HOME="$cur_home"
+                _jvm_set_path "$cur_bin" "$old_bin" ""
+            elif [ "$is_auto" -eq 0 ] || [ -z "${JVM_SESSION_HOME:-}" ]; then
+                unset JVM_SESSION_HOME
+                export JAVA_HOME="$cur_home"
+                _jvm_set_path "$cur_bin" "$old_bin" ""
+            fi
+        fi
+    fi
+    return "$rc"
 }
 # auto-switch: when the rc file (.jvmrc/.java-version/.tool-versions/.sdkmanrc)
 # found upward from cwd changes, run ` + "`jvm use --auto`" + `

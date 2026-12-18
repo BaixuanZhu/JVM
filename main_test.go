@@ -498,6 +498,60 @@ func TestSubcommandHelp_CLI(t *testing.T) {
 			t.Errorf("use --auto (无 rc 静默) 异常: code=%d stdout=%q stderr=%q", code, stdout, stderr)
 		}
 	})
+
+	t.Run("use --session 无集成环境给出 CMD 引导报错", func(t *testing.T) {
+		code, _, stderr := runZeroNet(t, false, "use", "17", "--session")
+		if code == 0 || !strings.Contains(stderr, "CMD 请用 jvm exec") {
+			t.Errorf("应报错引导 jvm exec: code=%d stderr=%q", code, stderr)
+		}
+		code, _, stderr = runZeroNet(t, false, "use", "--reset")
+		if code == 0 || !strings.Contains(stderr, "shell 集成") {
+			t.Errorf("use --reset 无集成应报错: code=%d stderr=%q", code, stderr)
+		}
+	})
+}
+
+func TestParseUseArgs(t *testing.T) {
+	tests := []struct {
+		name        string
+		args        []string
+		wantArg     string
+		wantAuto    bool
+		wantSession bool
+		wantReset   bool
+		wantErr     bool
+	}{
+		{"无参读 rc", nil, "", false, false, false, false},
+		{"单版本", []string{"21"}, "21", false, false, false, false},
+		{"auto", []string{"--auto"}, "", true, false, false, false},
+		{"session 后置", []string{"17", "--session"}, "17", false, true, false, false},
+		{"session 前置", []string{"--session", "17"}, "17", false, true, false, false},
+		{"session 缺版本交由下游报错", []string{"--session"}, "", false, true, false, false},
+		{"reset", []string{"--reset"}, "", false, false, true, false},
+		{"reset 带版本报错", []string{"--reset", "17"}, "", false, false, false, true},
+		{"互斥报错", []string{"--session", "--reset"}, "", false, false, false, true},
+		{"auto 与 session 互斥", []string{"--auto", "--session"}, "", false, false, false, true},
+		{"未知选项", []string{"--foo"}, "", false, false, false, true},
+		{"多位置参数", []string{"17", "21"}, "", false, false, false, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			arg, auto, session, reset, err := parseUseArgs(tt.args)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("期望报错, got (%q, %v, %v, %v)", arg, auto, session, reset)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外报错: %v", err)
+			}
+			if arg != tt.wantArg || auto != tt.wantAuto || session != tt.wantSession || reset != tt.wantReset {
+				t.Errorf("got (%q,%v,%v,%v), want (%q,%v,%v,%v)",
+					arg, auto, session, reset, tt.wantArg, tt.wantAuto, tt.wantSession, tt.wantReset)
+			}
+		})
+	}
 }
 
 func withTestEnv(base []string, overrides map[string]string) []string {
