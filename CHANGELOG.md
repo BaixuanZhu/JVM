@@ -9,6 +9,8 @@
 
 ### 新增
 
+- 所有子命令支持 `-h` / `--help` 与 `jvm help <命令>` 查看各自的语法、选项与示例（`--` 之后参数如
+  `jvm exec 17 -- java --help` 不拦截）；帮助路径不触发网络请求与任何本地状态变更。
 - `uninstall` 新增 `remove` 别名（与既有 `rm` 并列）；`jvm help` 正式列出 `ls`、`rm`、`remove` 别名，
   Tab 补全（v10）命令列表改为与路由同源生成。
 - 未知子命令（如 `jvm instal`、`jvm lst`）不再打印整屏帮助，而是在标准错误（stderr）按编辑距离与

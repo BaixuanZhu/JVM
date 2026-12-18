@@ -26,9 +26,9 @@ func versionFromPinrc() (string, bool) {
 	}
 	spec, src, foundPath, found := pinrc.FindUp(cwd)
 	if !found {
-		app.Fail("用法: jvm use <[distro@]版本号>\n" +
-			"  或在当前目录 (或上层) 创建 .jvmrc: 运行 jvm pin <版本号>\n" +
-			"  (也兼容读取 .java-version / .tool-versions / .sdkmanrc)")
+		app.Fail(app.CommandUsageError("use") +
+			"\n  或在当前目录 (或上层) 创建 .jvmrc: 运行 jvm pin <版本号>" +
+			"\n  (也兼容读取 .java-version / .tool-versions / .sdkmanrc)")
 	}
 	fmt.Printf("读取 %s: %s\n", foundPath, spec)
 	return spec, src != pinrc.SrcJVMRC

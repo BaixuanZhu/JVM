@@ -94,11 +94,7 @@ func CompletionHasIntegration(profilePath string) bool {
 // 用法: jvm init <powershell|bash> [--install]
 func InitDispatch(args []string) {
 	if len(args) < 1 {
-		app.Fail("用法: jvm init <powershell|bash> [--install]\n" +
-			"  示例:\n" +
-			"    jvm init powershell            打印脚本到屏幕\n" +
-			"    jvm init powershell --install  自动写入 $PROFILE\n" +
-			"    jvm init bash --install        自动写入 ~/.bashrc")
+		app.Fail(app.CommandUsageError("init"))
 	}
 	shell := args[0]
 	doInstall := false
@@ -114,11 +110,7 @@ func InitDispatch(args []string) {
 // 用法: jvm completion <powershell|bash> [--install]
 func InitCompletionDispatch(args []string) {
 	if len(args) < 1 {
-		app.Fail("用法: jvm completion <powershell|bash> [--install]\n" +
-			"  示例:\n" +
-			"    jvm completion powershell            打印补全脚本到屏幕\n" +
-			"    jvm completion powershell --install  自动写入 $PROFILE\n" +
-			"    jvm completion bash --install        自动写入 ~/.bashrc")
+		app.Fail(app.CommandUsageError("completion"))
 	}
 	sh := args[0]
 	doInstall := false

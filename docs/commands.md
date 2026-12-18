@@ -4,6 +4,8 @@ English | [简体中文](commands.zh-CN.md)
 
 Back to [README](../README.en.md)
 
+Every subcommand accepts `-h` / `--help` (or `jvm help <command>`) to print its usage, options and examples.
+
 ## Version management
 
 ```bash

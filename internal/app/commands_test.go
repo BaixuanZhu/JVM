@@ -129,3 +129,86 @@ func TestCommandsRegistryIntegrity(t *testing.T) {
 		}
 	}
 }
+
+func TestHasHelpFlag(t *testing.T) {
+	tests := []struct {
+		name string
+		args []string
+		want bool
+	}{
+		{"--help", []string{"--help"}, true},
+		{"-h", []string{"-h"}, true},
+		{"参数后跟 --help", []string{"21", "--help"}, true},
+		{"exec 的 -- 之前有 -h", []string{"17", "-h", "--", "java"}, true},
+		{"exec 的 -- 之后有 --help 不拦截", []string{"17", "--", "java", "--help"}, false},
+		{"-- 在最前也不拦截后续 -h", []string{"--", "-h"}, false},
+		{"普通参数", []string{"21", "-y"}, false},
+		{"空参数", nil, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := HasHelpFlag(tt.args); got != tt.want {
+				t.Errorf("HasHelpFlag(%v) = %v, want %v", tt.args, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestDecideHelp(t *testing.T) {
+	tests := []struct {
+		name     string
+		args     []string
+		wantKind HelpKind
+		wantCmd  string
+	}{
+		{"无参", nil, HelpTop, ""},
+		{"顶层 -h", []string{"-h"}, HelpTop, ""},
+		{"顶层 --help", []string{"--help"}, HelpTop, ""},
+		{"顶层 help", []string{"help"}, HelpTop, ""},
+		{"help install", []string{"help", "install"}, HelpCommand, "install"},
+		{"help 别名 ls", []string{"help", "ls"}, HelpCommand, "list"},
+		{"help 别名 remove", []string{"help", "remove"}, HelpCommand, "uninstall"},
+		{"help --help", []string{"help", "--help"}, HelpCommand, "help"},
+		{"help 未知命令", []string{"help", "instal"}, HelpUnknown, "instal"},
+		{"install --help", []string{"install", "--help"}, HelpCommand, "install"},
+		{"use -h", []string{"use", "-h"}, HelpCommand, "use"},
+		{"未知命令 --help", []string{"instal", "--help"}, HelpUnknown, "instal"},
+		{"exec -- 之后 --help 透传", []string{"exec", "17", "--", "java", "--help"}, HelpNone, ""},
+		{"use --auto 正常走执行", []string{"use", "--auto"}, HelpNone, ""},
+		{"doctor -j 正常走执行", []string{"doctor", "-j"}, HelpNone, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := DecideHelp(tt.args)
+			if got.Kind != tt.wantKind {
+				t.Fatalf("DecideHelp(%v).Kind = %v, want %v", tt.args, got.Kind, tt.wantKind)
+			}
+			switch tt.wantKind {
+			case HelpCommand:
+				if got.Command.Name != tt.wantCmd {
+					t.Errorf("DecideHelp(%v).Command = %q, want %q", tt.args, got.Command.Name, tt.wantCmd)
+				}
+			case HelpUnknown:
+				if got.RawCommand != tt.wantCmd {
+					t.Errorf("DecideHelp(%v).RawCommand = %q, want %q", tt.args, got.RawCommand, tt.wantCmd)
+				}
+			}
+		})
+	}
+}
+
+func TestFormatCommandHelpAllCommands(t *testing.T) {
+	cmds := Commands()
+	for _, c := range cmds {
+		text := FormatCommandHelp(c)
+		for _, want := range []string{"jvm " + c.Name, "用法:", "-h, --help", "示例:", "docs/commands.zh-CN.md"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("命令 %q 的帮助文本缺少 %q:\n%s", c.Name, want, text)
+			}
+		}
+		errUsage := CommandUsageError(c.Name)
+		if !strings.Contains(errUsage, "用法:") || !strings.Contains(errUsage, "--help") {
+			t.Errorf("CommandUsageError(%q) 应含用法与 --help 引导:\n%s", c.Name, errUsage)
+		}
+	}
+}

@@ -36,8 +36,15 @@ func (rt githubRewriteTransport) RoundTrip(req *http.Request) (*http.Response, e
 	return rt.base.RoundTrip(cloned)
 }
 
-// TestHelperUpdateNoticeMain 是供 TestUpdateNotice_DoesNotPolluteStdout 调起的
-// 子进程入口: 在独立进程内运行真实的 main(), 避免包级变量 (paths.Root 等) 串扰。
+type failAllTransport struct{}
+
+func (failAllTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	fmt.Fprintf(os.Stderr, "OFFLINE_VIOLATION: %s\n", req.URL.String())
+	return nil, fmt.Errorf("严禁联网: %s", req.URL.String())
+}
+
+// TestHelperUpdateNoticeMain 是供包 main 端到端测试调起的子进程入口:
+// 在独立进程内运行真实的 main(), 避免包级变量 (paths.Root 等) 串扰。
 func TestHelperUpdateNoticeMain(t *testing.T) {
 	if os.Getenv("GO_WANT_UPDATE_NOTICE_HELPER") != "1" {
 		return
@@ -52,6 +59,14 @@ func TestHelperUpdateNoticeMain(t *testing.T) {
 	}
 	if sep < 0 {
 		t.Fatalf("缺少参数分隔符 --: %v", os.Args)
+	}
+
+	if os.Getenv("GO_WANT_ZERO_NETWORK") == "1" {
+		app.HTTPClient = &http.Client{Transport: failAllTransport{}}
+		app.Version = "0.18.0"
+		os.Args = append([]string{"jvm"}, os.Args[sep+1:]...)
+		main()
+		os.Exit(0)
 	}
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -388,6 +403,99 @@ func TestUnknownCommand_CLI(t *testing.T) {
 		code, _, stderr = runCLI(t, "remove")
 		if code != 1 || strings.Contains(stderr, "未知命令") {
 			t.Errorf("remove 别名未被识别为 uninstall: code=%d stderr=%q", code, stderr)
+		}
+	})
+}
+
+// TestSubcommandHelp_CLI 验证所有子命令 -h/--help 与 jvm help <命令> 输出各自用法、
+// 退出码 0、零网络 (连带绕过过期的更新检查), 且不破坏 -- 之后参数与既有标志。
+func TestSubcommandHelp_CLI(t *testing.T) {
+	runZeroNet := func(t *testing.T, expiredCheck bool, args ...string) (code int, stdout, stderr string) {
+		t.Helper()
+		home := prepareIsolatedHome(t)
+		ts := time.Now().UTC().Format(time.RFC3339)
+		if expiredCheck {
+			ts = "2020-01-01T00:00:00Z"
+		}
+		if err := os.WriteFile(filepath.Join(home, "update-check.json"), []byte(fmt.Sprintf(`{"last":%q}`, ts)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		cmdArgs := append([]string{"-test.run=^TestHelperUpdateNoticeMain$", "--"}, args...)
+		cmd := exec.Command(os.Args[0], cmdArgs...)
+		cmd.Env = withTestEnv(os.Environ(), map[string]string{
+			"JVM_HOME":                     home,
+			"JVM_NO_BOOTSTRAP":             "1",
+			"JVM_ARCH":                     "x64",
+			"GO_WANT_UPDATE_NOTICE_HELPER": "1",
+			"GO_WANT_ZERO_NETWORK":         "1",
+		})
+		var outBuf, errBuf bytes.Buffer
+		cmd.Stdout = &outBuf
+		cmd.Stderr = &errBuf
+		err := cmd.Run()
+		if err != nil {
+			var exitErr *exec.ExitError
+			if !errors.As(err, &exitErr) {
+				t.Fatalf("子进程异常错误: %v", err)
+			}
+			code = exitErr.ExitCode()
+		}
+		return code, outBuf.String(), errBuf.String()
+	}
+
+	t.Run("遍历全部子命令 -h / --help / help", func(t *testing.T) {
+		for _, c := range app.Commands() {
+			for _, args := range [][]string{
+				{c.Name, "-h"},
+				{c.Name, "--help"},
+				{"help", c.Name},
+			} {
+				// 即便 update-check.json 已过期也绝不发更新检查请求
+				code, stdout, stderr := runZeroNet(t, true, args...)
+				if code != 0 {
+					t.Errorf("args=%v exit=%d stderr=%q", args, code, stderr)
+				}
+				if stderr != "" {
+					t.Errorf("args=%v 不应产生任何 stderr (含更新检查/联网错误), got %q", args, stderr)
+				}
+				if !strings.Contains(stdout, "jvm "+c.Name) || !strings.Contains(stdout, "用法:") {
+					t.Errorf("args=%v stdout 未包含命令 %q 用法:\n%s", args, c.Name, stdout)
+				}
+			}
+		}
+	})
+
+	t.Run("help 未知命令走建议路径退出 1", func(t *testing.T) {
+		for _, args := range [][]string{{"help", "instal"}, {"instal", "--help"}} {
+			code, stdout, stderr := runZeroNet(t, true, args...)
+			if code != 1 || stdout != "" {
+				t.Errorf("args=%v code=%d stdout=%q, want code=1 empty stdout", args, code, stdout)
+			}
+			if !strings.Contains(stderr, "你是不是想: jvm install") {
+				t.Errorf("args=%v stderr 应含建议: %q", args, stderr)
+			}
+		}
+	})
+
+	t.Run("exec 的 -- 之后 --help 透传给子命令", func(t *testing.T) {
+		code, stdout, stderr := runZeroNet(t, false, "exec", "21", "--", "cmd", "/c", "echo", "--help")
+		if code != 0 {
+			t.Fatalf("exec exit=%d stderr=%q stdout=%q", code, stderr, stdout)
+		}
+		if strings.TrimSpace(stdout) != "--help" {
+			t.Errorf("exec 透传输出 = %q, want --help", stdout)
+		}
+	})
+
+	t.Run("既有标志 doctor -j 与 use --auto 不受影响", func(t *testing.T) {
+		code, stdout, stderr := runZeroNet(t, false, "doctor", "-j")
+		if code != 0 || !strings.Contains(stdout, `"checks"`) || stderr != "" {
+			t.Errorf("doctor -j 异常: code=%d stdout=%q stderr=%q", code, stdout, stderr)
+		}
+		code, stdout, stderr = runZeroNet(t, false, "use", "--auto")
+		if code != 0 || stdout != "" || stderr != "" {
+			t.Errorf("use --auto (无 rc 静默) 异常: code=%d stdout=%q stderr=%q", code, stdout, stderr)
 		}
 	})
 }

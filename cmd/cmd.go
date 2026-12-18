@@ -7,6 +7,7 @@ package cmd
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -38,9 +39,7 @@ func Install(args []string) {
 	case 2:
 		installFromZip(args[0], args[1])
 	default:
-		app.Fail("用法: jvm install <[distro@]版本号> [zip文件]\n" +
-			"  远程安装: jvm install 21  或  jvm install corretto@21\n" +
-			"  本地包:   jvm install temurin@21.0.5+11 D:\\downloads\\jdk.zip")
+		app.Fail(app.CommandUsageError("install"))
 	}
 }
 
@@ -1057,7 +1056,7 @@ func parseUninstallArgs(args []string) (versionArg string, all, assumeYes bool, 
 		}
 	}
 	if versionArg == "" {
-		return "", false, false, fmt.Errorf("用法: jvm uninstall <[distro@]版本号> [-a|--all] [-y|--yes]")
+		return "", false, false, errors.New(app.CommandUsageError("uninstall"))
 	}
 	return versionArg, all, assumeYes, nil
 }

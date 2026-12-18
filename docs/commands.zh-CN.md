@@ -4,6 +4,8 @@
 
 返回 [README](../README.md)
 
+每个命令都支持 `-h` / `--help` 或 `jvm help <命令>` 查看详细用法与选项。
+
 ## 版本管理
 
 ```bash

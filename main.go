@@ -30,6 +30,12 @@ import (
 )
 
 func main() {
+	// 帮助请求 (-h/--help/help/无参) 在加载配置、自举与更新检查之前直接处理,
+	// 保证零网络请求、不读本地状态、不触发任何环境副作用。
+	if handleHelpDecision(app.DecideHelp(os.Args[1:])) {
+		return
+	}
+
 	// 加载用户配置 (~/.jvm/config.toml 或环境变量), 把目标架构/镜像分发给
 	// 所有实现了 provider.Configurable 的适配器 (temurin/corretto/microsoft/zulu/liberica/graalvm/dragonwell/kona/semeru)。
 	// 必须在任何网络请求前完成, 故置于自举链路最前面。
@@ -83,6 +89,24 @@ func main() {
 	handler(args, cfg)
 }
 
+// handleHelpDecision 执行帮助拦截决定; 返回 true 表示已处理并输出, main 应直接结束。
+func handleHelpDecision(d app.HelpDecision) bool {
+	switch d.Kind {
+	case app.HelpTop:
+		usage()
+		return true
+	case app.HelpCommand:
+		fmt.Print(app.FormatCommandHelp(d.Command))
+		return true
+	case app.HelpUnknown:
+		fmt.Fprintln(os.Stderr, app.FormatUnknownCommand(d.RawCommand))
+		os.Exit(1)
+		return true
+	default:
+		return false
+	}
+}
+
 type commandHandler func(args []string, cfg config.Config)
 
 // commandHandlers 返回权威命令名到执行函数的映射 (与 app.Commands() 一一对应)。
@@ -90,9 +114,7 @@ func commandHandlers() map[string]commandHandler {
 	return map[string]commandHandler{
 		"install": func(args []string, _ config.Config) {
 			if len(args) < 1 {
-				app.Fail("用法: jvm install <[distro@]版本号> [zip文件]\n" +
-					"  远程安装: jvm install 21  或  jvm install corretto@21\n" +
-					"  本地包:   jvm install temurin@21.0.5+11 D:\\downloads\\jdk.zip")
+				app.Fail(app.CommandUsageError("install"))
 			}
 			cmd.Install(args)
 		},

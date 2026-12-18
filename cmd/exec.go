@@ -33,11 +33,7 @@ func Exec(args []string) {
 		}
 	}
 	if sep < 0 {
-		app.Fail("用法: jvm exec <[distro@]版本> -- <命令> [参数...]\n" +
-			"  示例:\n" +
-			"    jvm exec 17 -- mvn test            用 JDK 17 跑测试 (不动全局版本)\n" +
-			"    jvm exec corretto@21 -- java -version\n" +
-			"    jvm exec -- mvn test                无版本号: 读 .jvmrc, 再退到当前版本")
+		app.Fail(app.CommandUsageError("exec"))
 	}
 	specArgs, cmdArgs := args[:sep], args[sep+1:]
 	if len(cmdArgs) == 0 {

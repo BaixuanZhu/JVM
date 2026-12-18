@@ -29,7 +29,7 @@ func Cache(args []string) {
 		}
 		cleanCache(maxAge, filtered)
 	default:
-		app.Fail("用法: jvm cache [clean [--older-than <Nd>]]")
+		app.Fail(app.CommandUsageError("cache"))
 	}
 }
 
