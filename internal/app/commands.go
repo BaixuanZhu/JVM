@@ -36,8 +36,11 @@ var commandRegistry = []CommandDef{
 		Args:    "<[distro@]版本>",
 		Summary: "安装 JDK (大版本号取最新; 也可指定本地 zip 离线安装)",
 		UsageLines: []string{
-			"jvm install <[distro@]版本号>",
-			"jvm install <[distro@]版本号> <zip文件>",
+			"jvm install <[distro@]版本号> [--use]",
+			"jvm install <[distro@]版本号> <zip文件> [--use]",
+		},
+		Options: []OptionDef{
+			{"-u, --use", "安装 (或命中已装版本) 后立即全局切换到该版本"},
 		},
 		Notes: []string{
 			"版本支持纯大版本 (21)、点分前缀 (21.0 / 21.0.13)、完整版本号及 lts / latest 关键字",
@@ -45,6 +48,7 @@ var commandRegistry = []CommandDef{
 		},
 		Examples: []ExampleDef{
 			{"jvm install 21", "安装 Temurin JDK 21 最新版"},
+			{"jvm install 21 --use", "安装 JDK 21 并立即全局切换到它"},
 			{"jvm install 21.0", "安装 21.0.x 最新 patch (点分前缀)"},
 			{"jvm install lts", "安装默认发行版最新 LTS 大版本"},
 			{"jvm install corretto@21", "安装 Amazon Corretto 21"},
@@ -95,16 +99,18 @@ var commandRegistry = []CommandDef{
 	{
 		Name:    "list",
 		Aliases: []string{"ls"},
-		Args:    "[--json]",
+		Args:    "[--size] [--json]",
 		Summary: "列出本地已安装的版本",
 		UsageLines: []string{
-			"jvm list [--json]",
+			"jvm list [--size] [--json]",
 		},
 		Options: []OptionDef{
+			{"--size", "统计并显示各版本目录磁盘占用大小 (JSON 输出追加 size_bytes)"},
 			{"-j, --json", "以机器可读 JSON 输出"},
 		},
 		Examples: []ExampleDef{
 			{"jvm list", "表格列出所有已安装版本"},
+			{"jvm list --size", "列出已安装版本并显示各目录磁盘占用"},
 			{"jvm ls --json", "以 JSON 格式列出已安装版本"},
 		},
 	},

@@ -10,6 +10,7 @@
 
 ```bash
 jvm install 21                  # 安装 Temurin JDK 21 最新版（默认发行版）
+jvm install 21 --use            # 安装后立即全局切换到该版本（简写 -u）
 jvm install 21.0                # 点分前缀匹配：安装 21.0.x 最新 patch 并回显结果
 jvm install lts                 # 安装默认发行版最新 LTS 大版本（latest 取最新 GA）
 jvm install corretto@21         # Amazon Corretto 21
@@ -47,6 +48,7 @@ jvm update --all -y             # 批量升级全部落后版本组，一次确�
 
 ```bash
 jvm list                    # 已安装版本（表格：发行版 / 版本 / 状态；别名 ls）
+jvm list --size             # 统计并列出各已安装版本的磁盘占用与合计体积
 jvm available               # 可安装的大版本，标记 LTS，结果缓存 10 分钟
 jvm available corretto      # Corretto 可安装的版本
 jvm available -a            # 列出每个大版本的全部子版本

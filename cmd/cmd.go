@@ -9,6 +9,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -28,34 +29,79 @@ import (
 
 // Install 处理 jvm install 的两种形态:
 //
-//	jvm install <[distro@]版本>           远程下载安装 (查询 provider 后下载)
-//	jvm install <[distro@]版本> <zip文件>  从本地 zip 安装 (内网/手动下载场景)
+//	jvm install <[distro@]版本> [--use]           远程下载安装
+//	jvm install <[distro@]版本> <zip文件> [--use]  从本地 zip 安装 (内网/手动下载场景)
 //
-// 版本号支持: 21 (大版本取最新) / 21.0.12+8 (完整版本精确) / corretto@21 (指定发行版)
+// 传 -u / --use 时在安装 (或命中已装版本) 成功后立即切换为全局版本。
 func Install(args []string) {
-	switch len(args) {
+	versionArg, zipPath, useAfter, err := parseInstallArgs(args)
+	if err != nil {
+		app.Fail(err.Error())
+	}
+	runInstall(versionArg, zipPath, useAfter, installRemote, installFromZip, Use)
+}
+
+// parseInstallArgs 解析 jvm install 参数: 提取位置参数 (<版本> [zip路径]) 与 -u / --use。
+func parseInstallArgs(args []string) (versionArg, zipPath string, useAfter bool, err error) {
+	var pos []string
+	for _, a := range args {
+		switch a {
+		case "--use", "-u":
+			useAfter = true
+		default:
+			if strings.HasPrefix(a, "-") {
+				return "", "", false, errors.New(app.CommandUsageError("install"))
+			}
+			pos = append(pos, a)
+		}
+	}
+	switch len(pos) {
 	case 1:
-		installRemote(args[0])
+		return pos[0], "", useAfter, nil
 	case 2:
-		installFromZip(args[0], args[1])
+		return pos[0], pos[1], useAfter, nil
 	default:
-		app.Fail(app.CommandUsageError("install"))
+		return "", "", false, errors.New(app.CommandUsageError("install"))
 	}
 }
 
-// installRemote 走 provider 查询 + 下载的常规安装链路。
-// 支持纯大版本、完整版本、点分数字前缀与 lts/latest 关键字。
-func installRemote(arg string) {
-	p, asset, echo, err := resolveRemoteInstall(arg)
+func runInstall(
+	versionArg, zipPath string,
+	useAfter bool,
+	remoteFn func(string) (string, error),
+	localFn func(string, string) (string, error),
+	useFn func(string),
+) {
+	var switchSpec string
+	var err error
+	if zipPath == "" {
+		switchSpec, err = remoteFn(versionArg)
+	} else {
+		switchSpec, err = localFn(versionArg, zipPath)
+	}
 	if err != nil {
 		app.Fail(err.Error())
+	}
+	if useAfter && switchSpec != "" {
+		fmt.Println()
+		useFn(switchSpec)
+	}
+}
+
+// installRemote 走 provider 查询 + 下载的常规安装链路, 返回完整精确 spec (<distro>@<version>)。
+// 支持纯大版本、完整版本、点分数字前缀与 lts/latest 关键字。
+func installRemote(arg string) (string, error) {
+	p, asset, echo, err := resolveRemoteInstall(arg)
+	if err != nil {
+		return "", err
 	}
 	if echo != "" {
 		fmt.Println(echo)
 	}
 	if err := jdk.Install(asset, p.Name()); err != nil {
-		app.Fail(err.Error())
+		return "", err
 	}
+	return p.Name() + "@" + asset.ReleaseName, nil
 }
 
 // resolveRemoteInstall 完成 install 的输入解析、关键字替换 (经 available-cache.json 复用
@@ -124,23 +170,24 @@ func pickKeyword(distro, kw string, releases []app.Release) (int, error) {
 
 // installFromZip 从本地 zip 安装: distro 仍须是已注册发行版 (保持目录命名与
 // use/uninstall 匹配的一致性), 版本串原样用作目录名 (完整版本号, 不做解析)。
-func installFromZip(versionArg, zipPath string) {
+func installFromZip(versionArg, zipPath string) (string, error) {
 	spec, err := app.ParseVersionSpec(versionArg)
 	if err != nil {
-		app.Fail(err.Error())
+		return "", err
 	}
 	if _, err := provider.Get(spec.Distro); err != nil {
-		app.Fail(err.Error())
+		return "", err
 	}
 	if strings.ToLower(filepath.Ext(zipPath)) != ".zip" {
-		app.Fail("仅支持 zip 包: " + zipPath)
+		return "", fmt.Errorf("仅支持 zip 包: %s", zipPath)
 	}
 	if info, err := os.Stat(zipPath); err != nil || info.IsDir() {
-		app.Fail("zip 文件不存在: " + zipPath)
+		return "", fmt.Errorf("zip 文件不存在: %s", zipPath)
 	}
 	if err := jdk.InstallLocal(zipPath, spec); err != nil {
-		app.Fail(err.Error())
+		return "", err
 	}
+	return spec.Distro + "@" + spec.Version, nil
 }
 
 // installCmd 拼出完整可复制的安装命令 ("jvm install <spec>"), spec 为完整的
@@ -332,14 +379,61 @@ func parseJSONFlag(args []string) (jsonOut bool, err error) {
 	return jsonOut, nil
 }
 
+// parseListArgs 解析 jvm list 参数: 支持 --json / -j 与 --size。
+func parseListArgs(args []string) (jsonOut, showSize bool, err error) {
+	for _, a := range args {
+		switch a {
+		case "--json", "-j":
+			jsonOut = true
+		case "--size":
+			showSize = true
+		default:
+			return false, false, fmt.Errorf("未识别的参数: %s (可用: --size, --json)", a)
+		}
+	}
+	return jsonOut, showSize, nil
+}
+
+// dirSize 递归统计目录内所有常规文件的字节总和, 不穿透 junction 或符号链接
+// (用 d.Type() 与 os.Lstat 双重检查 fs.ModeSymlink, 遇到重解析目录 SkipDir)。
+func dirSize(root string) int64 {
+	var total int64
+	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if d.Type()&fs.ModeSymlink != 0 {
+			if d.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if info, lerr := os.Lstat(path); lerr == nil && info.Mode()&fs.ModeSymlink != 0 {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if d.IsDir() {
+			return nil
+		}
+		if info, ierr := d.Info(); ierr == nil {
+			total += info.Size()
+		}
+		return nil
+	})
+	return total
+}
+
 // listEntry 是 jvm list --json 输出的一条已装版本 (字段导出供 encoding/json
 // 序列化, 类型本身不出包; 各命令的 --json DTO 均沿用此约定)。
 type listEntry struct {
-	Distro  string `json:"distro"`  // 发行版标识 (旧无前缀目录归为 temurin)
-	Version string `json:"version"` // 版本号 (目录名去掉 distro 前缀)
-	Major   int    `json:"major"`   // 大版本号
-	Dir     string `json:"dir"`     // 磁盘上的真实目录名
-	Current bool   `json:"current"` // 是否为 current 指向的在用版本
+	Distro    string `json:"distro"`               // 发行版标识 (旧无前缀目录归为 temurin)
+	Version   string `json:"version"`              // 版本号 (目录名去掉 distro 前缀)
+	Major     int    `json:"major"`                // 大版本号
+	Dir       string `json:"dir"`                  // 磁盘上的真实目录名
+	Current   bool   `json:"current"`              // 是否为 current 指向的在用版本
+	SizeBytes *int64 `json:"size_bytes,omitempty"` // 仅 --size 时填充 (用指针保证 0 字节也显式输出)
 }
 
 // listOutput 是 jvm list --json 的顶层输出。
@@ -347,10 +441,10 @@ type listOutput struct {
 	Installed []listEntry `json:"installed"`
 }
 
-// List 处理 jvm list [--json]: 列出本地已安装的版本 (降序; 表格的状态列 /
-// --json 的 current 字段标记在用版本)。
+// List 处理 jvm list [--size] [--json]: 列出本地已安装的版本 (降序; 表格的状态列 /
+// --json 的 current 字段标记在用版本; 传 --size 时追加磁盘占用)。
 func List(args []string) {
-	jsonOut, err := parseJSONFlag(args)
+	jsonOut, showSize, err := parseListArgs(args)
 	if err != nil {
 		app.Fail(err.Error())
 	}
@@ -358,17 +452,29 @@ func List(args []string) {
 		app.Fail(err.Error())
 	}
 	names, current := junction.ListLocal()
+	var sizes map[string]int64
+	if showSize && len(names) > 0 {
+		sizes = make(map[string]int64, len(names))
+		for _, n := range names {
+			sizes[n] = dirSize(filepath.Join(paths.VersionsDir, n))
+		}
+	}
 	if jsonOut {
 		out := listOutput{Installed: make([]listEntry, 0, len(names))}
 		for _, n := range names {
 			distro, ver := junction.SplitDistro(n)
-			out.Installed = append(out.Installed, listEntry{
+			entry := listEntry{
 				Distro:  distro,
 				Version: ver,
 				Major:   junction.MajorOf(n),
 				Dir:     n,
 				Current: n == current,
-			})
+			}
+			if showSize {
+				sz := sizes[n]
+				entry.SizeBytes = &sz
+			}
+			out.Installed = append(out.Installed, entry)
 		}
 		app.PrintJSON(out)
 		return
@@ -378,30 +484,30 @@ func List(args []string) {
 		fmt.Println("运行 jvm available 查看可安装版本, 然后 jvm install <版本号>。")
 		return
 	}
-	printInstalledTable(names, current)
+	printInstalledTable(names, current, sizes)
 }
 
-// printInstalledTable 以对齐的 ASCII 表格形式打印已安装版本 (发行版/版本/状态
-// 三列), 与 printAvailableTable 同款画法: 列宽按显示宽度 (runeWidth) 计算, 中文
-// 表头与版本号能正确对齐。行序沿用 ListLocal 的降序; 旧的无前缀目录 (21.0.12+8)
-// 经 SplitDistro 归到 temurin 行下, 与新装目录显示一致。状态列把 current 指向的
-// 在用版本标为 "当前", 其余显示 "-"。
-func printInstalledTable(names []string, current string) {
-	// 三列的表头标题与在用版本的状态文案
+// printInstalledTable 以对齐的 ASCII 表格形式打印已安装版本 (默认发行版/版本/状态三列;
+// 传 sizes 时在状态前插入右对齐「大小」列并在表尾打印合计)。
+func printInstalledTable(names []string, current string, sizes map[string]int64) {
 	const (
 		distroTitle  = "发行版"
 		versionTitle = "版本"
+		sizeTitle    = "大小"
 		statusTitle  = "状态"
 		statusActive = "当前"
 	)
+	showSize := sizes != nil
 
 	// 列宽 = max(所有单元格显示宽度, 表头显示宽度)
 	distroW := runeWidth(distroTitle)
 	versionW := runeWidth(versionTitle)
+	sizeW := runeWidth(sizeTitle)
 	statusW := runeWidth(statusTitle)
 	if w := runeWidth(statusActive); w > statusW {
 		statusW = w
 	}
+	var totalBytes int64
 	for _, n := range names {
 		distro, ver := junction.SplitDistro(n)
 		if w := runeWidth(distro); w > distroW {
@@ -410,22 +516,45 @@ func printInstalledTable(names []string, current string) {
 		if w := runeWidth(ver); w > versionW {
 			versionW = w
 		}
+		if showSize {
+			sz := sizes[n]
+			totalBytes += sz
+			if w := runeWidth(formatMB(sz)); w > sizeW {
+				sizeW = w
+			}
+		}
 	}
 
 	// 用 + - 画框, 兼容性最好 (任何控制台/字体都不会乱码); 上/中/下三条框线相同
-	border := "+" + strings.Repeat("-", distroW+2) + "+" +
-		strings.Repeat("-", versionW+2) + "+" +
-		strings.Repeat("-", statusW+2) + "+"
+	var border string
+	if showSize {
+		border = "+" + strings.Repeat("-", distroW+2) + "+" +
+			strings.Repeat("-", versionW+2) + "+" +
+			strings.Repeat("-", sizeW+2) + "+" +
+			strings.Repeat("-", statusW+2) + "+"
+	} else {
+		border = "+" + strings.Repeat("-", distroW+2) + "+" +
+			strings.Repeat("-", versionW+2) + "+" +
+			strings.Repeat("-", statusW+2) + "+"
+	}
 
 	fmt.Println("已安装的版本:")
 	fmt.Println()
 	fmt.Println(border)
-	// 表头行: 发行版 (靠左) | 版本 (靠左) | 状态 (居中)
-	fmt.Printf("| %s | %s | %s |\n",
-		padRight(distroTitle, distroW),
-		padRight(versionTitle, versionW),
-		padCenter(statusTitle, statusW),
-	)
+	if showSize {
+		fmt.Printf("| %s | %s | %s | %s |\n",
+			padRight(distroTitle, distroW),
+			padRight(versionTitle, versionW),
+			padLeft(sizeTitle, sizeW),
+			padCenter(statusTitle, statusW),
+		)
+	} else {
+		fmt.Printf("| %s | %s | %s |\n",
+			padRight(distroTitle, distroW),
+			padRight(versionTitle, versionW),
+			padCenter(statusTitle, statusW),
+		)
+	}
 	fmt.Println(border)
 	for _, n := range names {
 		distro, ver := junction.SplitDistro(n)
@@ -433,13 +562,25 @@ func printInstalledTable(names []string, current string) {
 		if n == current {
 			status = statusActive
 		}
-		fmt.Printf("| %s | %s | %s |\n",
-			padRight(distro, distroW),
-			padRight(ver, versionW),
-			padCenter(status, statusW),
-		)
+		if showSize {
+			fmt.Printf("| %s | %s | %s | %s |\n",
+				padRight(distro, distroW),
+				padRight(ver, versionW),
+				padLeft(formatMB(sizes[n]), sizeW),
+				padCenter(status, statusW),
+			)
+		} else {
+			fmt.Printf("| %s | %s | %s |\n",
+				padRight(distro, distroW),
+				padRight(ver, versionW),
+				padCenter(status, statusW),
+			)
+		}
 	}
 	fmt.Println(border)
+	if showSize {
+		fmt.Printf("合计 %d 个版本, 共 %s\n", len(names), formatMB(totalBytes))
+	}
 }
 
 // availableRow 是表格里的一行: 每个大版本最新 GA 的简短版本号 + LTS 标记 + 本地已装
@@ -1121,8 +1262,10 @@ func Uninstall(args []string) {
 	}
 
 	// 删除前确认 (除非 -y)
+	target := filepath.Join(paths.VersionsDir, dir)
 	if !assumeYes {
-		if !confirm(fmt.Sprintf("将永久删除 ~/.jvm/versions/%s, 确定? [y/N] ", dir)) {
+		freed := dirSize(target)
+		if !confirm(fmt.Sprintf("将永久删除 ~/.jvm/versions/%s (将释放约 %s), 确定? [y/N] ", dir, formatMB(freed))) {
 			fmt.Println("已取消。")
 			return
 		}
@@ -1137,7 +1280,6 @@ func Uninstall(args []string) {
 		}
 	}
 
-	target := filepath.Join(paths.VersionsDir, dir)
 	fmt.Printf("正在删除 %s ...\n", dir)
 	if err := os.RemoveAll(target); err != nil {
 		// Windows 不允许删除已被运行中 JVM 加载的 DLL (extnet.dll 等): 常见占用方
@@ -1203,16 +1345,19 @@ func uninstallGroup(distro string, major int, assumeYes bool) {
 
 	current := currentDir()
 	wasCurrent := false
+	var totalFreed int64
 	fmt.Printf("将删除 %s@%d 组的全部 %d 个版本:\n", distro, major, len(dirs))
 	for _, d := range dirs {
+		sz := dirSize(filepath.Join(paths.VersionsDir, d))
+		totalFreed += sz
 		if d == current {
 			wasCurrent = true
-			fmt.Printf("  删除  %s  (当前正在使用, 删除后自动回退)\n", d)
+			fmt.Printf("  删除  %s  (%s, 当前正在使用, 删除后自动回退)\n", d, formatMB(sz))
 		} else {
-			fmt.Printf("  删除  %s\n", d)
+			fmt.Printf("  删除  %s  (%s)\n", d, formatMB(sz))
 		}
 	}
-	if !assumeYes && !confirm("确定删除以上全部? [y/N] ") {
+	if !assumeYes && !confirm(fmt.Sprintf("确定删除以上全部 (将释放约 %s)? [y/N] ", formatMB(totalFreed))) {
 		fmt.Println("已取消。")
 		return
 	}

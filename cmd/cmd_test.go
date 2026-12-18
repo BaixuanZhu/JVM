@@ -307,7 +307,7 @@ func TestPrintInstalledTable(t *testing.T) {
 		"21.0.12+8",            // 旧无前缀目录 → 归 temurin 行
 		"corretto-21.0.5+6",    // current
 	}
-	got := captureStdout(t, func() { printInstalledTable(names, "corretto-21.0.5+6") })
+	got := captureStdout(t, func() { printInstalledTable(names, "corretto-21.0.5+6", nil) })
 	if got != want {
 		t.Errorf("表格输出 =\n%s\n想\n%s", got, want)
 	}
@@ -315,7 +315,7 @@ func TestPrintInstalledTable(t *testing.T) {
 
 // TestPrintInstalledTableNoCurrent 验证未选版本 (current 为空) 时状态列全部为 "-"。
 func TestPrintInstalledTableNoCurrent(t *testing.T) {
-	out := captureStdout(t, func() { printInstalledTable([]string{"temurin-21.0.8+7"}, "") })
+	out := captureStdout(t, func() { printInstalledTable([]string{"temurin-21.0.8+7"}, "", nil) })
 	// 列宽: 发行版 7 (temurin), 版本 9 (21.0.8+7), 状态 4 (表头)
 	if !strings.Contains(out, "| temurin | 21.0.8+7 |  -   |\n") {
 		t.Errorf("无 current 时状态列应为 -:\n%s", out)
@@ -1095,6 +1095,172 @@ func TestParseCurrentArgsAndShort(t *testing.T) {
 		// 会话目录失效报错
 		if _, err := currentShortOutput(filepath.Join(root, "versions", "gone"), v21); err == nil {
 			t.Error("失效会话目录应报错")
+		}
+	})
+}
+
+func TestParseInstallArgsAndRunInstall(t *testing.T) {
+	tests := []struct {
+		name    string
+		args    []string
+		wantVer string
+		wantZip string
+		wantUse bool
+		wantErr bool
+	}{
+		{"远程安装", []string{"21"}, "21", "", false, false},
+		{"远程加 --use", []string{"21", "--use"}, "21", "", true, false},
+		{"--use 前置", []string{"-u", "corretto@21"}, "corretto@21", "", true, false},
+		{"本地 zip 加 --use", []string{"temurin@21.0.5+11", `D:\a.zip`, "--use"}, "temurin@21.0.5+11", `D:\a.zip`, true, false},
+		{"zip 在前 -u 在中", []string{"21", "-u", `D:\a.zip`}, "21", `D:\a.zip`, true, false},
+		{"缺版本参数报错", []string{"--use"}, "", "", false, true},
+		{"未知选项报错", []string{"21", "--foo"}, "", "", false, true},
+		{"过多位置参数报错", []string{"21", "a.zip", "b.zip"}, "", "", false, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			v, z, u, err := parseInstallArgs(tt.args)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("期望报错, got (%q,%q,%v)", v, z, u)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外报错: %v", err)
+			}
+			if v != tt.wantVer || z != tt.wantZip || u != tt.wantUse {
+				t.Errorf("got (%q,%q,%v), want (%q,%q,%v)", v, z, u, tt.wantVer, tt.wantZip, tt.wantUse)
+			}
+		})
+	}
+
+	t.Run("runInstall 远程与本地命中 --use 触发切换且失败不触发", func(t *testing.T) {
+		var switched []string
+		captureStdout(t, func() {
+			runInstall("21", "", true,
+				func(arg string) (string, error) { return "temurin@21.0.8+7", nil },
+				nil,
+				func(spec string) { switched = append(switched, spec) })
+			runInstall("corretto@17.0.14.7.1", "a.zip", true,
+				nil,
+				func(v, z string) (string, error) { return v, nil },
+				func(spec string) { switched = append(switched, spec) })
+			runInstall("11", "", false,
+				func(arg string) (string, error) { return "temurin@11.0.25+9", nil },
+				nil,
+				func(spec string) { switched = append(switched, spec) })
+		})
+		if len(switched) != 2 || switched[0] != "temurin@21.0.8+7" || switched[1] != "corretto@17.0.14.7.1" {
+			t.Errorf("switched = %v", switched)
+		}
+	})
+}
+
+func TestDirSizeAndListSizeAndUninstallPrompt(t *testing.T) {
+	root := withTempVersions(t)
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	v17 := filepath.Join(root, "versions", "corretto-17.0.14.7.1")
+	vEmpty := filepath.Join(root, "versions", "temurin-11.0.25+9")
+	for _, d := range []string{filepath.Join(v21, "bin"), filepath.Join(v17, "lib"), vEmpty} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(v21, "bin", "a.bin"), make([]byte, 1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(v17, "lib", "b.bin"), make([]byte, 2*1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// 在 v21 内建一个指向外部含 4MB 文件目录的 junction: dirSize 绝不能穿透重复计入
+	extTarget := t.TempDir()
+	if err := os.WriteFile(filepath.Join(extTarget, "huge.bin"), make([]byte, 4*1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := junction.Create(filepath.Join(v21, "link-out"), extTarget); err != nil {
+		t.Fatal(err)
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("dirSize 统计常规文件并跳过 junction", func(t *testing.T) {
+		if got := dirSize(v21); got != 1024*1024 {
+			t.Errorf("dirSize(v21) = %d, want %d (不应穿透 junction)", got, 1024*1024)
+		}
+		if got := dirSize(vEmpty); got != 0 {
+			t.Errorf("dirSize(vEmpty) = %d, want 0", got)
+		}
+	})
+
+	t.Run("parseListArgs", func(t *testing.T) {
+		j, s, err := parseListArgs([]string{"--size", "-j"})
+		if err != nil || !j || !s {
+			t.Errorf("got (%v,%v,%v)", j, s, err)
+		}
+		if _, _, err := parseListArgs([]string{"--unknown"}); err == nil {
+			t.Error("未知参数应报错")
+		}
+	})
+
+	t.Run("list 默认不变, --size 追加大小列及 JSON size_bytes (含 0 字节)", func(t *testing.T) {
+		plainJSON := captureStdout(t, func() { List([]string{"--json"}) })
+		if strings.Contains(plainJSON, "size_bytes") {
+			t.Errorf("默认 list --json 不应包含 size_bytes: %s", plainJSON)
+		}
+		sizeJSON := captureStdout(t, func() { List([]string{"--size", "--json"}) })
+		var out listOutput
+		if err := json.Unmarshal([]byte(sizeJSON), &out); err != nil {
+			t.Fatalf("sizeJSON 解析失败: %v\n%s", err, sizeJSON)
+		}
+		gotSizes := map[string]int64{}
+		for _, e := range out.Installed {
+			if e.SizeBytes == nil {
+				t.Fatalf("%s 缺少 size_bytes", e.Dir)
+			}
+			gotSizes[e.Dir] = *e.SizeBytes
+		}
+		if gotSizes["temurin-21.0.8+7"] != 1024*1024 || gotSizes["corretto-17.0.14.7.1"] != 2*1024*1024 || gotSizes["temurin-11.0.25+9"] != 0 {
+			t.Errorf("gotSizes = %v", gotSizes)
+		}
+
+		plainTable := captureStdout(t, func() { List(nil) })
+		if strings.Contains(plainTable, "大小") || strings.Contains(plainTable, "合计") {
+			t.Errorf("默认 list 表格不应含大小列:\n%s", plainTable)
+		}
+		sizeTable := captureStdout(t, func() { List([]string{"--size"}) })
+		for _, want := range []string{"大小", "1.0 MB", "2.0 MB", "0.0 MB", "合计 3 个版本, 共 3.0 MB"} {
+			if !strings.Contains(sizeTable, want) {
+				t.Errorf("list --size 表格应含 %q:\n%s", want, sizeTable)
+			}
+		}
+	})
+
+	t.Run("uninstall 确认提示显示预计释放空间", func(t *testing.T) {
+		runWithStdin := func(args []string) string {
+			oldIn := os.Stdin
+			r, w, err := os.Pipe()
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, _ = w.WriteString("n\n")
+			_ = w.Close()
+			os.Stdin = r
+			defer func() {
+				os.Stdin = oldIn
+				_ = r.Close()
+			}()
+			return captureStdout(t, func() { Uninstall(args) })
+		}
+
+		singleOut := runWithStdin([]string{"temurin@21.0.8+7"})
+		if !strings.Contains(singleOut, "将释放约 1.0 MB") {
+			t.Errorf("单删确认缺少释放体积提示:\n%s", singleOut)
+		}
+		groupOut := runWithStdin([]string{"temurin@21", "--all"})
+		if !strings.Contains(groupOut, "(1.0 MB, 当前正在使用") || !strings.Contains(groupOut, "将释放约 1.0 MB") {
+			t.Errorf("组删确认缺少释放体积提示:\n%s", groupOut)
 		}
 	})
 }

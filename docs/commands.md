@@ -10,6 +10,7 @@ Every subcommand accepts `-h` / `--help` (or `jvm help <command>`) to print its 
 
 ```bash
 jvm install 21                  # latest Temurin JDK 21 (default distribution)
+jvm install 21 --use            # install and switch the global version immediately (short: -u)
 jvm install 21.0                # dotted prefix: install latest 21.0.x patch (prints resolved version)
 jvm install lts                 # latest LTS major of the default distro (use latest for newest GA)
 jvm install corretto@21         # Amazon Corretto 21
@@ -47,6 +48,7 @@ jvm update --all -y             # upgrade every outdated group, one confirmation
 
 ```bash
 jvm list                    # installed versions in a table (distro / version / status; alias: ls)
+jvm list --size             # calculate and display per-version disk usage and total size
 jvm available               # installable majors, LTS marked, cached for 10 minutes
 jvm available corretto      # versions available for Corretto
 jvm available -a            # every sub-version of every major

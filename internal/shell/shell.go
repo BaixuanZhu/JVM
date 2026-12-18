@@ -31,7 +31,8 @@ const profileMarker = "# >>> jvm shell init >>>"
 // rc 文件完整路径。
 // v4: 支持 `jvm use <ver> --session` / `--reset` 会话级临时切换 (注入 JVM_WRAPPED=1,
 // 维护 JVM_SESSION_HOME/JAVA_HOME/PATH, --auto 不冲掉已有会话覆盖, 支持 JVM_HOME)。
-const integrationVersionToken = "# jvm-integration: v4"
+// v5: 支持 `jvm install <ver> --use/-u` 安装后在当前终端同步刷新全局 JAVA_HOME / PATH 并清会话覆盖。
+const integrationVersionToken = "# jvm-integration: v5"
 
 // EnsureIntegration 静默确保 shell 集成与 Tab 补全已安装到 PowerShell 和 bash 的 profile。
 // 幂等 (已是当前版本跳过)、静默 (正常无输出)、容错 (失败不中断)。
@@ -290,7 +291,7 @@ func profileHasIntegration(profilePath string) bool {
 func psScript(exePath string) string {
 	cands := strings.Join(pinrc.CandidateFiles, "','")
 	return profileMarker + `
-# jvm-integration: v4
+# jvm-integration: v5
 # jvm shell integration: make ` + "`jvm use`" + ` take effect in the current terminal
 function jvm {
     $prevWrapped = $env:JVM_WRAPPED
@@ -303,11 +304,13 @@ function jvm {
         if ($null -eq $prevWrapped) { Remove-Item Env:JVM_WRAPPED -ErrorAction SilentlyContinue }
         else { $env:JVM_WRAPPED = $prevWrapped }
     }
-    # after ` + "`use`" + ` succeeds, refresh JAVA_HOME / PATH / JVM_SESSION_HOME in the current session
-    if ($rc -eq 0 -and $args.Count -gt 0 -and $args[0] -eq 'use' -and -not ($args -contains '-h' -or $args -contains '--help')) {
-        $isAuto = $args -contains '--auto'
-        $isSession = $args -contains '--session'
-        $isReset = $args -contains '--reset'
+    # after ` + "`use`" + ` or ` + "`install --use`" + ` succeeds, refresh JAVA_HOME / PATH / JVM_SESSION_HOME in the current session
+    $subcmd = if ($args.Count -gt 0) { $args[0] } else { $null }
+    $isInstallUse = ($subcmd -eq 'install') -and (($args -contains '--use') -or ($args -contains '-u'))
+    if ($rc -eq 0 -and -not ($args -contains '-h' -or $args -contains '--help') -and ($subcmd -eq 'use' -or $isInstallUse)) {
+        $isAuto = ($subcmd -eq 'use') -and ($args -contains '--auto')
+        $isSession = ($subcmd -eq 'use') -and ($args -contains '--session')
+        $isReset = ($subcmd -eq 'use') -and ($args -contains '--reset')
         $jvmRoot = if ($env:JVM_HOME) { $env:JVM_HOME } else { Join-Path $env:USERPROFILE ".jvm" }
         $curHome = Join-Path $jvmRoot "current"
         $curBin = Join-Path $curHome "bin"
@@ -376,6 +379,7 @@ function global:prompt {
 // pinrc.CandidateFiles 注入, 与 Go 侧 pinrc.FindUp 单一事实源):
 // v4 起支持 `jvm use <ver> --session` / `--reset`, 并改用纯 bash `_jvm_set_path`
 // 清理旧会话 bin 与 current/bin, 避开 grep -v 在 set -euo pipefail 下与正则元字符坑。
+// v5 起识别 `jvm install <ver> --use` / `-u`, 成功时同全局 `use` 刷新当前会话 JAVA_HOME/PATH。
 // PROMPT_COMMAND 钩子 (前插, case 守卫防重复追加, 不覆盖 git-prompt 等
 // 已有钩子), cwd 变化时向上找 rc 文件 (每层按优先级取第一个存在的),
 // 命中的 rc 文件变化时调 `jvm use --auto` (走上面的 wrapper, 会话 env
@@ -384,7 +388,7 @@ func bashScript(exePath string) string {
 	bashPath := toMSYSPath(exePath)
 	cands := strings.Join(pinrc.CandidateFiles, " ")
 	return profileMarker + `
-# jvm-integration: v4
+# jvm-integration: v5
 # jvm shell integration: make ` + "`jvm use`" + ` take effect in the current terminal
 _jvm_set_path() {
     local add="$1" rm1="$2" rm2="$3" out="" entry IFS=':'
@@ -408,19 +412,20 @@ jvm() {
     else
         unset JVM_WRAPPED
     fi
-    if [ "$rc" -eq 0 ] && [ "${1:-}" = "use" ]; then
-        local a has_help=0 is_auto=0 is_session=0 is_reset=0 ver=""
+    if [ "$rc" -eq 0 ] && { [ "${1:-}" = "use" ] || [ "${1:-}" = "install" ]; }; then
+        local a has_help=0 is_auto=0 is_session=0 is_reset=0 is_install_use=0 ver=""
         for a in "${@:2}"; do
             case "$a" in
                 -h|--help) has_help=1 ;;
                 --auto) is_auto=1 ;;
                 --session) is_session=1 ;;
                 --reset) is_reset=1 ;;
+                --use|-u) is_install_use=1 ;;
                 -*) ;;
                 *) [ -z "$ver" ] && ver="$a" ;;
             esac
         done
-        if [ "$has_help" -eq 0 ]; then
+        if [ "$has_help" -eq 0 ] && { [ "${1:-}" = "use" ] || [ "$is_install_use" -eq 1 ]; }; then
             local cur_home="${JVM_HOME:-$HOME/.jvm}/current" cur_bin old_bin=""
             if command -v cygpath >/dev/null 2>&1; then
                 cur_home="$(cygpath -w "$cur_home" 2>/dev/null || printf '%s' "$cur_home")"
@@ -430,7 +435,11 @@ jvm() {
                 cur_bin="$cur_home/bin"
                 [ -n "${JVM_SESSION_HOME:-}" ] && old_bin="$JVM_SESSION_HOME/bin"
             fi
-            if [ "$is_session" -eq 1 ]; then
+            if [ "${1:-}" = "install" ]; then
+                unset JVM_SESSION_HOME
+                export JAVA_HOME="$cur_home"
+                _jvm_set_path "$cur_bin" "$old_bin" ""
+            elif [ "$is_session" -eq 1 ]; then
                 if [ -n "$ver" ]; then
                     local dir new_bin
                     dir="$(command "` + bashPath + `" home "$ver" 2>/dev/null | tr -d '\r')" || dir=""
