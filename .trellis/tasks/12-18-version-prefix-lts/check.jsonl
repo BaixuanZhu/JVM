@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引与文档语言约定（代码注释与 CLI 文案均为中文）"}
+{"file": ".trellis/spec/guides/index.md", "reason": "改动前检查清单与跨层思考提示"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "命令表 / 用法文案 / 选项解析要避免多份实现互相漂移"}
+{"file": ".trellis/spec/backend/version-parsing.md", "reason": "版本串语义的唯一契约：IsPureMajor 二分路由、CompareVersions 比较器、已知真实版本形态注册表；前缀匹配必须落在这套契约内"}
+{"file": ".trellis/spec/backend/query-cache.md", "reason": "lts / latest 依赖大版本列表，必须走既有 available 缓存统一入口，不另开查询"}
