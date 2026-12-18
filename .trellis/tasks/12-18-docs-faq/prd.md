@@ -37,3 +37,8 @@
 ## Out of Scope
 
 - 代码改动（CMD 提示、代理支持等若发现缺口，另开任务）。
+
+## Notes
+
+- **代理核实**：`internal/app/app.go` 的 `HTTPClient` 与 `DownloadClient` 未自定义 `Transport`，复用 `http.DefaultTransport`（即 `http.ProxyFromEnvironment`），实际支持 `HTTPS_PROXY` / `HTTP_PROXY` / `NO_PROXY` 环境变量，不读 Windows 系统代理设置，已在 FAQ 中如实写明。
+- **演示 GIF 阻塞原因**：本机未安装 VHS / asciinema / ScreenToGif 等终端录屏工具且无现成录屏素材（且约定不在本机下载安装 JDK），故暂保留 README 原注释待后续补录；`session-use` 落地后还需回来在全局切换说明里补充 `jvm use --session` 选项。

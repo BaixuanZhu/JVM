@@ -24,7 +24,7 @@ jvm install temurin-ea@28       # Temurin 28 early access (pre-GA preview)
 jvm install 21.0.12+8           # exact Temurin version, build number included
 jvm install temurin@21.0.5+11 D:\jdk.zip   # from a local zip — no network at all
 
-jvm use 21                      # switch to 21 (latest patch in that major)
+jvm use 21                      # switch to 21 (latest patch in that major; global current — affects other terminals & new IDE child processes)
 jvm use 21.0                    # dotted prefix: switch to newest installed 21.0.x
 jvm use corretto@21             # switch to Corretto 21
 jvm use                         # no argument: read .jvmrc from the current directory
@@ -117,7 +117,7 @@ These ecosystems usually omit the build number, so jvm falls back to the newest 
 
 ## Automatic switching on cd
 
-With a current integration script (rewritten automatically when jvm updates), entering a directory that has a `.jvmrc` or one of the compatible files switches to that version, and leaving restores what you had selected by hand.
+With a current integration script (rewritten automatically when jvm updates), entering a directory that has a `.jvmrc` or one of the compatible files switches the **global** `current` junction to that version (affecting other terminals and new IDE child processes; use `jvm exec <version> -- <command>` or disable auto-switching to avoid side effects), and leaving restores what you had selected by hand.
 
 ```bash
 jvm use 21          # manual selection: 21

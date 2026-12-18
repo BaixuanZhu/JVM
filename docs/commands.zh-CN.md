@@ -24,7 +24,7 @@ jvm install temurin-ea@28       # Temurin 28 早期访问版（GA 前预览）
 jvm install 21.0.12+8           # Temurin 精确版本，含 build 号
 jvm install temurin@21.0.5+11 D:\jdk.zip   # 从本地 zip 安装，全程不走网络
 
-jvm use 21                      # 切到 21（该大版本下的最新 patch）
+jvm use 21                      # 切到 21（该大版本下的最新 patch；注意改动全局 current，会影响其他终端与 IDE 新子进程）
 jvm use 21.0                    # 点分前缀匹配：切到已安装的 21.0.x 最新版
 jvm use corretto@21             # 切到 Corretto 21
 jvm use                         # 无参数：读当前目录的 .jvmrc
@@ -117,7 +117,7 @@ sdkman 的标识自动映射：`-tem` → temurin、`-amzn` → corretto、`-ms`
 
 ## cd 自动切换
 
-装了新版集成脚本后（升级 jvm 时自动重写 profile 获得），进入含 `.jvmrc` 或上述兼容文件的目录会自动切到该版本，离开则恢复你手动选定的版本。
+装了新版集成脚本后（升级 jvm 时自动重写 profile 获得），进入含 `.jvmrc` 或上述兼容文件的目录会自动切换**全局** `current` 到该版本（会影响其他终端与 IDE 后续子进程；不想受影响可用 `jvm exec <版本> -- <命令>` 或关闭自动切换），离开则恢复你手动选定的版本。
 
 ```bash
 jvm use 21          # 手动选定 21

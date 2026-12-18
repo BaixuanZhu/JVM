@@ -42,7 +42,7 @@ jvm install corretto@21     # 安装其他发行版，写成 distro@版本
 
 在项目根目录放一个 `.jvmrc`，写上要用的版本号，之后执行不带参数的 `jvm use`，jvm 会从当前目录向上查找这个文件。也支持 `.java-version`、`.tool-versions`（asdf / mise）和 `.sdkmanrc`。
 
-完整命令参考、`--json` 输出与配置项见 [docs/commands.zh-CN.md](docs/commands.zh-CN.md)。
+完整命令参考、`--json` 输出与配置项见 [docs/commands.zh-CN.md](docs/commands.zh-CN.md)，常见问题排查见 [docs/faq.zh-CN.md](docs/faq.zh-CN.md)。
 
 ## 工作原理
 
@@ -58,6 +58,8 @@ jvm install corretto@21     # 安装其他发行版，写成 distro@版本
 `PATH` 和 `JAVA_HOME` 在安装时写入，分别指向 `~/.jvm/current/bin` 和 `~/.jvm/current`，之后不再改动。切换版本就是把 `current` 重新指向另一个版本目录，所以新开的终端直接使用新版本。
 
 已经打开的终端靠 shell 集成更新：jvm 会在 PowerShell 的 `$PROFILE` 和 `~/.bashrc` 里加一个包装函数，执行 `jvm use` 后在当前会话里刷新 `JAVA_HOME` 和 `PATH`。
+
+> 注意：`jvm use` 与 `cd` 自动切换改的都是同一个**全局** `current` junction，因此会影响所有已打开终端以及已启动 IDE 后续新拉起的子进程。若只想单次使用某版本而不影响全局，请用 `jvm exec <版本> -- <命令>`；需要禁用 `cd` 自动切换可在配置中设 `autoswitch = false` 或设环境变量 `JVM_AUTOSWITCH=0`。
 
 ## 支持的发行版
 
