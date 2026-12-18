@@ -9,6 +9,9 @@
 
 ### 新增
 
+- `current` 新增 `-s` / `--short` 快速模式：不启动 `java -version`，仅输出单行版本标识（如
+  `temurin-21.0.8+7`，已激活 `use --session` 时优先输出会话版本）；未选中版本时写 stderr 并以退出码
+  `1` 结束，方便集成进 Shell 提示符或脚本。
 - 支持关闭启动更新检查：`~/.jvm/config.toml` 新增 `update_check`（默认 `true`），并支持环境变量
   `JVM_NO_UPDATE_CHECK=1/true` 覆盖；stderr 非交互终端及 `version` / `help` / `-h` / `home` /
   `exec` / `completion` / `init` / `use --auto` 自动跳过更新检查（不请求 GitHub 也不读写

@@ -62,7 +62,8 @@ const completionEndMarker = "# <<< jvm completion <<<"
 // v10: 子命令与别名列表改由 app.AllCommandTokens() 单一出处派生, 新增 remove (= uninstall)。
 // v11: use 补全拆分独立分支, 追加 --session / --reset 选项。
 // v12: doctor 选项补全增加 --strict。
-const completionVersionToken = "# jvm-completion: v12"
+// v13: current 新增 -s / --short 选项补全。
+const completionVersionToken = "# jvm-completion: v13"
 
 // psCommandList 把 app.AllCommandTokens() 拼为 PowerShell 字符串列表, 避免与路由/帮助漂移。
 func psCommandList() string {
@@ -192,6 +193,10 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
         '--fix','-f','-y','--yes','--strict','--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
+    } elseif ($cmd -eq 'current') {
+        '-s','--short' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
     } elseif ($cmd -in @('init','completion')) {
         if ($completingArg1) {
             'powershell','bash' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
@@ -281,6 +286,9 @@ _jvm() {
             ;;
         doctor)
             COMPREPLY=($(compgen -W "--fix -f -y --yes --strict --json -j" -- "$cur"))
+            ;;
+        current)
+            COMPREPLY=($(compgen -W "-s --short" -- "$cur"))
             ;;
         init|completion)
             if [ "$arg1" -eq 1 ]; then

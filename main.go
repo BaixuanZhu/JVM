@@ -170,8 +170,8 @@ func commandHandlers() map[string]commandHandler {
 		"uninstall": func(args []string, _ config.Config) {
 			cmd.Uninstall(args)
 		},
-		"current": func([]string, config.Config) {
-			cmd.Current()
+		"current": func(args []string, _ config.Config) {
+			cmd.Current(args)
 		},
 		"home": func(args []string, _ config.Config) {
 			cmd.Home(args)

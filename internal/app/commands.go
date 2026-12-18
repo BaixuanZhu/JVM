@@ -196,12 +196,17 @@ var commandRegistry = []CommandDef{
 	},
 	{
 		Name:    "current",
+		Args:    "[--short]",
 		Summary: "显示当前正在使用的版本",
 		UsageLines: []string{
-			"jvm current",
+			"jvm current [--short]",
+		},
+		Options: []OptionDef{
+			{"-s, --short", "仅打印单行版本标识 (如 temurin-21.0.8+7), 不启动 java.exe"},
 		},
 		Examples: []ExampleDef{
 			{"jvm current", "显示当前版本并执行 java -version 验证"},
+			{"jvm current --short", "快速打印当前版本名 (供脚本/提示符引用)"},
 		},
 	},
 	{

@@ -1345,9 +1345,48 @@ func resolveCurrentTarget(sessionHome, globalTarget string) currentTarget {
 	}
 }
 
-// Current 处理 jvm current: 显示当前版本并实际执行 java -version 验证。
-// 处于会话级覆盖 (JVM_SESSION_HOME) 时优先反映会话版本并标注全局版本。
-func Current() {
+// parseCurrentArgs 解析 jvm current 的参数: 支持 -s / --short, 拒绝未知参数。
+func parseCurrentArgs(args []string) (short bool, err error) {
+	for _, a := range args {
+		switch a {
+		case "-s", "--short":
+			short = true
+		default:
+			return false, errors.New(app.CommandUsageError("current"))
+		}
+	}
+	return short, nil
+}
+
+func currentShortOutput(sessionHome, globalTarget string) (string, error) {
+	st := resolveCurrentTarget(sessionHome, globalTarget)
+	if st.displayDirName == "" {
+		return "", errors.New("当前没有选中任何版本。运行 jvm use <版本号> 来选择。")
+	}
+	if st.sessionMissing {
+		return "", fmt.Errorf("会话级版本目录已不存在: %s, 运行 jvm use --reset 恢复", st.displayDirName)
+	}
+	return st.displayDirName, nil
+}
+
+// Current 处理 jvm current [--short]:
+// 默认显示当前版本并实际执行 java -version 验证; 指定 -s / --short 时仅打印单行
+// 版本标识 (不启动 java.exe), 无选中版本时返回非零退出码。
+// 处于会话级覆盖 (JVM_SESSION_HOME) 时优先反映会话版本。
+func Current(args []string) {
+	short, err := parseCurrentArgs(args)
+	if err != nil {
+		app.Fail(err.Error())
+	}
+	if short {
+		out, err := currentShortOutput(os.Getenv("JVM_SESSION_HOME"), junction.ReadTarget())
+		if err != nil {
+			app.Fail(err.Error())
+		}
+		fmt.Println(out)
+		return
+	}
+
 	st := resolveCurrentTarget(os.Getenv("JVM_SESSION_HOME"), junction.ReadTarget())
 	if st.displayDirName == "" {
 		fmt.Println("当前没有选中任何版本。运行 jvm use <版本号> 来选择。")

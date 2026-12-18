@@ -700,6 +700,8 @@ expect "junction 已重建" "已重建"
 
 run "30. current 重建后可用" current
 expect "current 显示当前版本" "当前版本"
+run "30a. current --short 单行快速输出" current --short
+expect "current --short 返回版本目录名" "temurin-"
 
 # --- doctor --fix: 注册表 PATH 残留清理 ---
 # 造一个含 java.exe 的假旧 JDK, 把它的 bin 目录追加进用户 PATH (HKCU), 验证三件事:

@@ -53,6 +53,7 @@ jvm available -a            # every sub-version of every major
 jvm available --major 21    # every sub-version of JDK 21
 jvm available -r            # bypass the cache and query live
 jvm current                 # active version (runs java -version; reflects active session override and notes global version)
+jvm current --short         # fast mode: print single-line version identifier only without launching java.exe
 jvm home                    # print current JAVA_HOME, for scripts and IDE configuration
 jvm home 17                 # print the installation root of JDK 17 (without switching global state)
 jvm outdated                # which installed versions have a newer patch

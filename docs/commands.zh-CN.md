@@ -53,6 +53,7 @@ jvm available -a            # 列出每个大版本的全部子版本
 jvm available --major 21    # 只看 JDK 21 的全部子版本
 jvm available -r            # 绕过缓存，直查上游
 jvm current                 # 当前版本（会实际执行 java -version；有会话覆盖时优先反映并标注全局版本）
+jvm current --short         # 快速模式：仅打印单行版本标识（不启动 java.exe，适合提示符与脚本）
 jvm home                    # 打印当前 JAVA_HOME，供脚本与 IDE 引用
 jvm home 17                 # 打印已安装 JDK 17 的真实安装目录（不动全局）
 jvm outdated                # 已装版本里哪些有新 patch

@@ -743,6 +743,57 @@ func TestUpdateCheckOptOut_CLI(t *testing.T) {
 	})
 }
 
+func TestCurrentShort_CLI(t *testing.T) {
+	runCur := func(t *testing.T, home, sessionHome string, args ...string) (code int, stdout, stderr string) {
+		t.Helper()
+		cmdArgs := append([]string{"-test.run=^TestHelperUpdateNoticeMain$", "--"}, args...)
+		cmd := exec.Command(os.Args[0], cmdArgs...)
+		cmd.Env = withTestEnv(os.Environ(), map[string]string{
+			"JVM_HOME":                     home,
+			"JVM_NO_BOOTSTRAP":             "1",
+			"JVM_ARCH":                     "x64",
+			"JVM_SESSION_HOME":             sessionHome,
+			"GO_WANT_UPDATE_NOTICE_HELPER": "1",
+			"GO_WANT_ZERO_NETWORK":         "1",
+		})
+		var outBuf, errBuf bytes.Buffer
+		cmd.Stdout = &outBuf
+		cmd.Stderr = &errBuf
+		if err := cmd.Run(); err != nil {
+			var ee *exec.ExitError
+			if !errors.As(err, &ee) {
+				t.Fatalf("子进程错误: %v", err)
+			}
+			code = ee.ExitCode()
+		}
+		return code, outBuf.String(), errBuf.String()
+	}
+
+	t.Run("未选版本退出 1 且提示走 stderr", func(t *testing.T) {
+		emptyHome := t.TempDir()
+		code, stdout, stderr := runCur(t, emptyHome, "", "current", "--short")
+		if code != 1 || stdout != "" || !strings.Contains(stderr, "当前没有选中任何版本") {
+			t.Errorf("got code=%d stdout=%q stderr=%q", code, stdout, stderr)
+		}
+	})
+
+	t.Run("已选版本与会话覆盖单行输出且不启动 java", func(t *testing.T) {
+		home := prepareIsolatedHome(t)
+		code, stdout, stderr := runCur(t, home, "", "current", "--short")
+		if code != 0 || stdout != "temurin-21.0.5+11\r\n" && stdout != "temurin-21.0.5+11\n" || stderr != "" {
+			t.Errorf("全局 quick: code=%d stdout=%q stderr=%q", code, stdout, stderr)
+		}
+		sessDir := filepath.Join(home, "versions", "corretto-17.0.14.7.1")
+		if err := os.MkdirAll(sessDir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		code, stdout, stderr = runCur(t, home, sessDir, "current", "-s")
+		if code != 0 || strings.TrimSpace(stdout) != "corretto-17.0.14.7.1" || stderr != "" {
+			t.Errorf("会话 quick: code=%d stdout=%q stderr=%q", code, stdout, stderr)
+		}
+	})
+}
+
 func withTestEnv(base []string, overrides map[string]string) []string {
 	out := make([]string, 0, len(base)+len(overrides))
 	for _, entry := range base {

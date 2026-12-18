@@ -1026,7 +1026,7 @@ func TestCurrentSessionDisplay(t *testing.T) {
 
 	t.Run("无会话覆盖维持原有输出", func(t *testing.T) {
 		t.Setenv("JVM_SESSION_HOME", "")
-		out := captureStdout(t, Current)
+		out := captureStdout(t, func() { Current(nil) })
 		if !strings.Contains(out, "当前版本: temurin-21.0.8+7") || strings.Contains(out, "会话级") {
 			t.Errorf("输出异常: %q", out)
 		}
@@ -1034,7 +1034,7 @@ func TestCurrentSessionDisplay(t *testing.T) {
 
 	t.Run("会话覆盖激活时显示会话与全局版本", func(t *testing.T) {
 		t.Setenv("JVM_SESSION_HOME", v17)
-		out := captureStdout(t, Current)
+		out := captureStdout(t, func() { Current(nil) })
 		if !strings.Contains(out, "会话级覆盖") || !strings.Contains(out, "temurin-17.0.15+6") || !strings.Contains(out, "全局版本: temurin-21.0.8+7") {
 			t.Errorf("输出异常: %q", out)
 		}
@@ -1043,9 +1043,58 @@ func TestCurrentSessionDisplay(t *testing.T) {
 	t.Run("会话目录已被卸载删除时给出重置提示", func(t *testing.T) {
 		gone := filepath.Join(root, "versions", "temurin-11.0.25+9")
 		t.Setenv("JVM_SESSION_HOME", gone)
-		out := captureStdout(t, Current)
+		out := captureStdout(t, func() { Current(nil) })
 		if !strings.Contains(out, "已不存在") || !strings.Contains(out, "jvm use --reset") {
 			t.Errorf("输出异常: %q", out)
+		}
+	})
+}
+
+func TestParseCurrentArgsAndShort(t *testing.T) {
+	t.Run("参数解析", func(t *testing.T) {
+		if s, err := parseCurrentArgs(nil); err != nil || s {
+			t.Errorf("nil: (%v, %v)", s, err)
+		}
+		for _, a := range [][]string{{"-s"}, {"--short"}, {"-s", "--short"}} {
+			if s, err := parseCurrentArgs(a); err != nil || !s {
+				t.Errorf("%v: (%v, %v)", a, s, err)
+			}
+		}
+		if _, err := parseCurrentArgs([]string{"--foo"}); err == nil {
+			t.Error("未知参数应报错")
+		}
+	})
+
+	t.Run("快速模式输出与错误分岐", func(t *testing.T) {
+		if _, err := currentShortOutput("", ""); err == nil {
+			t.Error("未选版本应返回错误")
+		}
+		root := withTempVersions(t)
+		v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+		v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+		for _, d := range []string{v17, v21} {
+			if err := os.MkdirAll(d, 0o755); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := junction.Create(paths.CurrentLink, v21); err != nil {
+			t.Fatal(err)
+		}
+
+		// 全局选中但 bin/java.exe 不存在也应快速成功输出
+		got, err := currentShortOutput("", junction.ReadTarget())
+		if err != nil || got != "temurin-21.0.8+7" {
+			t.Errorf("全局 quick got=(%q, %v)", got, err)
+		}
+		// 会话覆盖优先
+		t.Setenv("JVM_SESSION_HOME", v17)
+		out := captureStdout(t, func() { Current([]string{"-s"}) })
+		if out != "temurin-17.0.15+6\n" {
+			t.Errorf("Current(-s) = %q, want single-line temurin-17.0.15+6\\n", out)
+		}
+		// 会话目录失效报错
+		if _, err := currentShortOutput(filepath.Join(root, "versions", "gone"), v21); err == nil {
+			t.Error("失效会话目录应报错")
 		}
 	})
 }
