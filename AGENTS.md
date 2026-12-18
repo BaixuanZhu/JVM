@@ -14,6 +14,7 @@
 - 测试: `make test`（即 `go test ./...`）；竞态检测 `make test-race`（`go test -race ./...`）
 - Deps: `make tidy`
 - 安装包: `make installer` → `dist/jvm-windows-<arch>-setup.exe`（需 NSIS：`scoop install nsis` 或 `choco install nsis`）
+- 图标资源: `installer/jvm.ico` 是唯一图标源（多尺寸 ICO），根目录 `rsrc_windows_{amd64,arm64}.syso`（go-winres v0.3.3 生成，Go 按文件名 `_windows_<arch>` 自动链接）提交入库，`make build`/`build-dist`/GoReleaser 无需额外工具即可把图标嵌入 `jvm.exe`；`installer/jvm.nsi` 的 `MUI_ICON`/`MUI_UNICON` 指向同一图标供 `setup.exe` 与 `uninstall.exe` 使用。换图标后改 `installer/jvm.ico`，执行 `make winres` 重新生成两份 `.syso`，连同图标一起提交（生成需一次性拉取 go-winres，正常构建不联网）。Windows 会缓存图标，升级后未立刻刷新属系统行为，重启资源管理器或重建图标缓存即可。
 - 发版产线: GoReleaser（`.goreleaser.yaml`，混合模式——goreleaser 管编译/zip/checksums/Release，NSIS 留 Makefile 经 before hook 产出后走 `release.extra_files` 上传）。本地 snapshot 验证：`goreleaser release --snapshot --skip=publish --clean`（产物在 `release-dist/`：zip ×2 + checksums.txt；`dist/`：setup.exe ×2）
 - Clean: `make clean`（清 `dist/` 与 `release-dist/`）
 

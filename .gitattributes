@@ -16,6 +16,8 @@ Makefile text eol=lf
 *.zip   binary
 *.msi   binary
 *.gz    binary
+*.ico   binary
+*.syso  binary
 
 # Trellis: append-only developer journals should merge cleanly across
 # parallel sessions/worktrees — each session only appends a new block, so

@@ -82,6 +82,15 @@ test:
 test-race:
 	$(GO) test -race ./...
 
+# ---- 生成 Windows 资源对象 (图标; 仅换图标后手动执行, 产物提交入库) ----
+# 从 installer/jvm.ico 生成 amd64 / arm64 的 COFF 资源对象 (根目录 rsrc_windows_<arch>.syso),
+# Go 编译时按文件名 _windows_<arch> 自动链接; 正常 build 无需安装 go-winres 或联网。
+WINRES_VERSION := v0.3.3
+.PHONY: winres
+winres:
+	$(GO) run github.com/tc-hib/go-winres@$(WINRES_VERSION) simply \
+		--arch amd64,arm64 --out rsrc --icon installer/jvm.ico --manifest none
+
 # ---- NSIS 安装包 (需 makensis 在 PATH; scoop install nsis 或 choco install nsis) ----
 # 产物: dist/jvm-windows-$(GOARCH)-setup.exe (ARM64 用 GOARCH=arm64)
 # 安装器 stub 是 x86 的, 在 ARM64 Windows 上靠系统内置模拟运行,
@@ -105,6 +114,7 @@ help:
 	@echo "  make build-dist               release-flavor build (bootstrap on)"
 	@echo "  make run ARGS=\"version\"        dev build and run (GOARCH=arm64 交叉编 ARM64)"
 	@echo "  make installer                build NSIS setup -> $(DIST)/$(BINARY)-windows-<arch>-setup.exe"
+	@echo "  make winres                   regenerate icon resource objects -> rsrc_windows_<arch>.syso"
 	@echo "  (发版产线: goreleaser release, 见 .goreleaser.yaml)"
 	@echo "  make clean                    remove $(DIST)/ and release-dist/"
 	@echo "  make tidy                     go mod tidy"

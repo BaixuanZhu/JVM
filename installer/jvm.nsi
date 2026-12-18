@@ -44,6 +44,10 @@ BrandingText "jvm ${APP_VERSION}"
 
 ; ---------- MUI2 (modern UI) ----------
 !include "MUI2.nsh"
+; Installer and uninstaller icon: same original icon as jvm.exe
+; (path relative to this script's directory)
+!define MUI_ICON "jvm.ico"
+!define MUI_UNICON "jvm.ico"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_NOAUTOCLOSE
 !define MUI_UNFINISHPAGE_NOAUTOCLOSE
