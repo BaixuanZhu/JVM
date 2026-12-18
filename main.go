@@ -162,8 +162,8 @@ func commandHandlers() map[string]commandHandler {
 		"current": func([]string, config.Config) {
 			cmd.Current()
 		},
-		"home": func([]string, config.Config) {
-			cmd.Home()
+		"home": func(args []string, _ config.Config) {
+			cmd.Home(args)
 		},
 		"exec": func(args []string, _ config.Config) {
 			cmd.Exec(args)

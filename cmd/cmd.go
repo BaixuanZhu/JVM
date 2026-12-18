@@ -1229,14 +1229,37 @@ func fallbackAfterRemoval() {
 	}
 }
 
-// Home 处理 jvm home: 打印当前 JAVA_HOME 的值 (~/.jvm/current, 单行无装饰)。
-// 与注册表持久化的 JAVA_HOME 同值, 且切换版本后路径不变 —— 供脚本 / IDE 配置
-// 直接引用, 免去自行拼接。没选版本时报错退出 (此时 JAVA_HOME 本就无效)。
-func Home() {
-	if junction.ReadTarget() == "" {
-		app.Fail("当前没有选中任何版本, 先 jvm use <版本号>")
+// Home 处理 jvm home [<[distro@]版本>]:
+// 无参数时打印当前 JAVA_HOME 的值 (~/.jvm/current, 单行无装饰, 与注册表持久化同值);
+// 指定版本时按 use 同款规则解析本地已安装版本并打印其真实根目录 (不切换全局版本, 不触发自动切换状态)。
+func Home(args []string) {
+	p, err := homePath(args)
+	if err != nil {
+		app.Fail(err.Error())
 	}
-	fmt.Println(paths.CurrentLink)
+	fmt.Println(p)
+}
+
+func homePath(args []string) (string, error) {
+	switch len(args) {
+	case 0:
+		if junction.ReadTarget() == "" {
+			return "", errors.New("当前没有选中任何版本, 先 jvm use <版本号>")
+		}
+		return paths.CurrentLink, nil
+	case 1:
+		arg := strings.TrimSpace(args[0])
+		if arg == "" || strings.HasPrefix(arg, "-") {
+			return "", errors.New(app.CommandUsageError("home"))
+		}
+		dir, _, err := resolveUseTarget(arg)
+		if err != nil {
+			return "", err
+		}
+		return filepath.Join(paths.VersionsDir, dir), nil
+	default:
+		return "", errors.New(app.CommandUsageError("home"))
+	}
 }
 
 // Current 处理 jvm current: 显示当前版本并实际执行 java -version 验证。

@@ -138,21 +138,61 @@ func TestAvailableGroupsConcurrent(t *testing.T) {
 	availableGroups(AvailableOptions{All: true}, name)
 }
 
-// TestHome 验证 jvm home 输出 current 链接路径 (临时目录 + 真实 junction,
-// 与 junction 包单测同款手法; 未选版本的 Fail 路径含 os.Exit, 不可单测)。
+// TestHome 验证 jvm home 无参输出 current 链接路径, 带版本参数输出真实版本根目录且不动全局。
 func TestHome(t *testing.T) {
 	root := withTempVersions(t)
-	target := filepath.Join(root, "versions", "temurin-21.0.8+7")
-	if err := os.MkdirAll(target, 0o755); err != nil {
+	temurin21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	corretto17 := filepath.Join(root, "versions", "corretto-17.0.14.7.1")
+	for _, d := range []string{temurin21, corretto17} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	t.Run("无参且未选全局版本报错", func(t *testing.T) {
+		if _, err := homePath(nil); err == nil {
+			t.Fatal("未选版本应返回错误")
+		}
+	})
+
+	if err := junction.Create(paths.CurrentLink, temurin21); err != nil {
 		t.Fatal(err)
 	}
-	if err := junction.Create(paths.CurrentLink, target); err != nil {
-		t.Fatal(err)
-	}
-	out := captureStdout(t, Home)
-	if got := strings.TrimSpace(out); got != paths.CurrentLink {
-		t.Errorf("home 输出 = %q, 想 %q", got, paths.CurrentLink)
-	}
+
+	t.Run("无参输出 current", func(t *testing.T) {
+		out := captureStdout(t, func() { Home(nil) })
+		if got := strings.TrimSpace(out); got != paths.CurrentLink {
+			t.Errorf("home 输出 = %q, 想 %q", got, paths.CurrentLink)
+		}
+	})
+
+	t.Run("带大版本号返回真实目录且不动 current", func(t *testing.T) {
+		got, err := homePath([]string{"21"})
+		if err != nil {
+			t.Fatalf("homePath(21) 失败: %v", err)
+		}
+		if got != temurin21 {
+			t.Errorf("homePath(21) = %q, 想 %q", got, temurin21)
+		}
+		got, err = homePath([]string{"corretto@17"})
+		if err != nil {
+			t.Fatalf("homePath(corretto@17) 失败: %v", err)
+		}
+		if got != corretto17 {
+			t.Errorf("homePath(corretto@17) = %q, 想 %q", got, corretto17)
+		}
+		if cur := junction.ReadTarget(); cur != temurin21 {
+			t.Errorf("带参数不应修改 current junction: got %q, want %q", cur, temurin21)
+		}
+	})
+
+	t.Run("异常参数与未装版本", func(t *testing.T) {
+		for _, args := range [][]string{{""}, {"--foo"}, {"17", "21"}, {"corretto@25"}} {
+			if _, err := homePath(args); err == nil {
+				t.Errorf("homePath(%v) 应报错", args)
+			}
+		}
+	})
 }
 
 func TestParseJSONFlag(t *testing.T) {

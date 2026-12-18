@@ -197,12 +197,15 @@ var commandRegistry = []CommandDef{
 	},
 	{
 		Name:    "home",
-		Summary: "打印当前 JAVA_HOME 路径 (供脚本/IDE 引用)",
+		Args:    "[版本]",
+		Summary: "打印当前或指定版本的 JAVA_HOME 路径 (供脚本/IDE 引用)",
 		UsageLines: []string{
 			"jvm home",
+			"jvm home <[distro@]版本>",
 		},
 		Examples: []ExampleDef{
 			{"jvm home", "打印当前 JAVA_HOME 路径 (~/.jvm/current)"},
+			{"jvm home 17", "打印已安装 JDK 17 的真实安装目录 (不动全局版本)"},
 		},
 	},
 	{
