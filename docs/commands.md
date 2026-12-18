@@ -27,7 +27,7 @@ jvm use                         # no argument: read .jvmrc from the current dire
 jvm pin corretto@21             # pin this directory to Corretto 21 (writes .jvmrc)
 jvm pin                         # write the currently active version to .jvmrc
 
-jvm uninstall 21                # asks for confirmation; -y skips it.
+jvm uninstall 21                # asks for confirmation; -y skips it (aliases: rm, remove).
                                 # Uninstalling the active version falls back to the newest remaining one
 jvm uninstall temurin@21 --all -y   # remove every installed patch in that major group
 
@@ -39,7 +39,7 @@ jvm update --all -y             # upgrade every outdated group, one confirmation
 ## Query
 
 ```bash
-jvm list                    # installed versions in a table (distro / version / status)
+jvm list                    # installed versions in a table (distro / version / status; alias: ls)
 jvm available               # installable majors, LTS marked, cached for 10 minutes
 jvm available corretto      # versions available for Corretto
 jvm available -a            # every sub-version of every major

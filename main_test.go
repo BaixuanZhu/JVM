@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -49,8 +50,8 @@ func TestHelperUpdateNoticeMain(t *testing.T) {
 			break
 		}
 	}
-	if sep < 0 || sep+1 >= len(os.Args) {
-		t.Fatalf("缺少待执行命令参数: %v", os.Args)
+	if sep < 0 {
+		t.Fatalf("缺少参数分隔符 --: %v", os.Args)
 	}
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -241,6 +242,154 @@ func prepareIsolatedHome(t *testing.T) string {
 	}
 
 	return home
+}
+
+// TestCommandTableDrift 守卫权威命令表 app.Commands()、main.go 路由表与
+// usageText() 帮助文本三者保持严格一致, 防止新增或修改命令时各处漂移。
+func TestCommandTableDrift(t *testing.T) {
+	cmds := app.Commands()
+	handlers := commandHandlers()
+
+	if len(cmds) != len(handlers) {
+		t.Fatalf("命令表数量 (%d) 与路由表数量 (%d) 不一致", len(cmds), len(handlers))
+	}
+	for _, c := range cmds {
+		if handlers[c.Name] == nil {
+			t.Errorf("命令 %q 在 app.Commands() 中存在, 但 main.go commandHandlers() 缺失对应处理函数", c.Name)
+		}
+	}
+
+	helpOut := usageText()
+	for _, c := range cmds {
+		if c.Hidden {
+			continue
+		}
+		if !strings.Contains(helpOut, "  "+c.Name) {
+			t.Errorf("帮助文本缺失命令 %q:\n%s", c.Name, helpOut)
+		}
+		if len(c.Aliases) > 0 {
+			aliasForm := c.Name + ", " + strings.Join(c.Aliases, ", ")
+			if !strings.Contains(helpOut, aliasForm) {
+				t.Errorf("帮助文本应包含命令别名写法 %q:\n%s", aliasForm, helpOut)
+			}
+		}
+		if !strings.Contains(helpOut, c.Summary) {
+			t.Errorf("帮助文本缺失命令 %q 的摘要 %q", c.Name, c.Summary)
+		}
+	}
+}
+
+// TestUnknownCommand_CLI 端到端验证未知命令的 stderr did-you-mean 输出、
+// 退出码 1 与不倒出整屏帮助; 并验证 help / 无参 / ls / remove 别名路由正常。
+func TestUnknownCommand_CLI(t *testing.T) {
+	runCLI := func(t *testing.T, args ...string) (code int, stdout, stderr string) {
+		t.Helper()
+		home := prepareIsolatedHome(t)
+		// 把检查时间设在当下, 测试未知命令/帮助链路时不触发更新检查逻辑。
+		fresh := fmt.Sprintf(`{"last":%q}`, time.Now().UTC().Format(time.RFC3339))
+		if err := os.WriteFile(filepath.Join(home, "update-check.json"), []byte(fresh), 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		cmdArgs := append([]string{"-test.run=^TestHelperUpdateNoticeMain$", "--"}, args...)
+		cmd := exec.Command(os.Args[0], cmdArgs...)
+		cmd.Env = withTestEnv(os.Environ(), map[string]string{
+			"JVM_HOME":                     home,
+			"JVM_NO_BOOTSTRAP":             "1",
+			"JVM_ARCH":                     "x64",
+			"GO_WANT_UPDATE_NOTICE_HELPER": "1",
+		})
+		var outBuf, errBuf bytes.Buffer
+		cmd.Stdout = &outBuf
+		cmd.Stderr = &errBuf
+		err := cmd.Run()
+		if err != nil {
+			var exitErr *exec.ExitError
+			if !errors.As(err, &exitErr) {
+				t.Fatalf("子进程异常错误: %v", err)
+			}
+			code = exitErr.ExitCode()
+		}
+		return code, outBuf.String(), errBuf.String()
+	}
+
+	t.Run("近似命令给出建议且不整屏帮助", func(t *testing.T) {
+		cases := []struct {
+			input   string
+			suggest string
+		}{
+			{"instal", "jvm install"},
+			{"unistall", "jvm uninstall"},
+			{"lst", "jvm list"},
+			{"updat", "jvm update"},
+		}
+		for _, tc := range cases {
+			code, stdout, stderr := runCLI(t, tc.input)
+			if code != 1 {
+				t.Errorf("%q exit code = %d, want 1", tc.input, code)
+			}
+			if stdout != "" {
+				t.Errorf("%q stdout 应为空, got %q", tc.input, stdout)
+			}
+			if !strings.Contains(stderr, "未知命令: "+tc.input) {
+				t.Errorf("%q stderr 缺少未知命令首行: %q", tc.input, stderr)
+			}
+			if !strings.Contains(stderr, "你是不是想: "+tc.suggest) {
+				t.Errorf("%q stderr 缺少建议 %q: %q", tc.input, tc.suggest, stderr)
+			}
+			if !strings.Contains(stderr, "运行 jvm help 查看全部命令") {
+				t.Errorf("%q stderr 缺少 jvm help 引导: %q", tc.input, stderr)
+			}
+			if strings.Contains(stderr, "示例:") || strings.Contains(stderr, "用法:") {
+				t.Errorf("%q 不应倒出整屏帮助: %q", tc.input, stderr)
+			}
+		}
+	})
+
+	t.Run("无近似命令省略建议行且不整屏帮助", func(t *testing.T) {
+		for _, in := range []string{"zzzz", "which", "i"} {
+			code, stdout, stderr := runCLI(t, in)
+			if code != 1 {
+				t.Errorf("%q exit code = %d, want 1", in, code)
+			}
+			if stdout != "" {
+				t.Errorf("%q stdout 应为空, got %q", in, stdout)
+			}
+			if strings.Contains(stderr, "你是不是想") {
+				t.Errorf("%q 不应给出误导建议: %q", in, stderr)
+			}
+			if !strings.Contains(stderr, "未知命令: "+in) || !strings.Contains(stderr, "运行 jvm help 查看全部命令") {
+				t.Errorf("%q stderr 格式不符: %q", in, stderr)
+			}
+		}
+	})
+
+	t.Run("无参与 help 仍打印完整帮助含别名", func(t *testing.T) {
+		for _, args := range [][]string{{}, {"help"}} {
+			code, stdout, stderr := runCLI(t, args...)
+			if code != 0 {
+				t.Errorf("args=%v exit code = %d, want 0 (stderr=%q)", args, code, stderr)
+			}
+			if !strings.Contains(stdout, "list, ls") || !strings.Contains(stdout, "uninstall, rm, remove") {
+				t.Errorf("args=%v 完整帮助应含 ls/rm/remove 别名:\n%s", args, stdout)
+			}
+			if !strings.Contains(stdout, "示例:") {
+				t.Errorf("args=%v 完整帮助应含示例段落:\n%s", args, stdout)
+			}
+		}
+	})
+
+	t.Run("别名路由 ls 与 remove 可正常识别", func(t *testing.T) {
+		code, stdout, stderr := runCLI(t, "ls", "--json")
+		if code != 0 || !strings.Contains(stdout, `"temurin-21.0.5+11"`) {
+			t.Errorf("ls 别名路由失败: code=%d stdout=%q stderr=%q", code, stdout, stderr)
+		}
+		// remove 无参由 cmd.Uninstall 校验参数退出 1, 但绝不报 "未知命令"
+		code, _, stderr = runCLI(t, "remove")
+		if code != 1 || strings.Contains(stderr, "未知命令") {
+			t.Errorf("remove 别名未被识别为 uninstall: code=%d stderr=%q", code, stderr)
+		}
+	})
 }
 
 func withTestEnv(base []string, overrides map[string]string) []string {

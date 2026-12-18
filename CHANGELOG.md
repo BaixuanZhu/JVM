@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `uninstall` 新增 `remove` 别名（与既有 `rm` 并列）；`jvm help` 正式列出 `ls`、`rm`、`remove` 别名，
+  Tab 补全（v10）命令列表改为与路由同源生成。
+- 未知子命令（如 `jvm instal`、`jvm lst`）不再打印整屏帮助，而是在标准错误（stderr）按编辑距离与
+  唯一前缀给出「你是不是想: jvm ...」建议并提示运行 `jvm help`。
+
 ### 变更
 
 - 为 `jvm.exe` 嵌入自定义图标，NSIS 安装器 `setup.exe` 与卸载程序 `uninstall.exe` 使用同款图标：

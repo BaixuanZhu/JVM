@@ -13,6 +13,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	"jvm/cmd"
 	"jvm/internal/app"
@@ -69,121 +70,163 @@ func main() {
 	command := os.Args[1]
 	args := os.Args[2:]
 
-	switch command {
-	case "install":
-		if len(args) < 1 {
-			app.Fail("用法: jvm install <[distro@]版本号> [zip文件]\n" +
-				"  远程安装: jvm install 21  或  jvm install corretto@21\n" +
-				"  本地包:   jvm install temurin@21.0.5+11 D:\\downloads\\jdk.zip")
-		}
-		cmd.Install(args)
-	case "use":
-		// --auto 由 shell 集成钩子调用 (cd 进/离开 .jvmrc 目录时), 用户不直接敲
-		if len(args) >= 1 && args[0] == "--auto" {
-			cmd.UseAuto(cfg.AutoSwitch)
-			return
-		}
-		arg := ""
-		if len(args) >= 1 {
-			arg = args[0]
-		}
-		cmd.Use(arg)
-	case "pin":
-		arg := ""
-		if len(args) >= 1 {
-			arg = args[0]
-		}
-		cmd.Pin(arg)
-	case "list", "ls":
-		cmd.List(args)
-	case "cache":
-		cmd.Cache(args)
-	case "available":
-		opts, err := cmd.ParseAvailableArgs(os.Args[2:])
-		if err != nil {
-			app.Fail(err.Error())
-		}
-		cmd.Available(opts)
-	case "outdated":
-		cmd.Outdated(args)
-	case "update":
-		cmd.Update(args)
-	case "uninstall", "rm":
-		cmd.Uninstall(args)
-	case "current":
-		cmd.Current()
-	case "home":
-		cmd.Home()
-	case "exec":
-		cmd.Exec(args)
-	case "doctor":
-		fix, assumeYes, jsonOut := false, false, false
-		for _, a := range args {
-			switch a {
-			case "--fix", "-f":
-				fix = true
-			case "-y", "--yes":
-				assumeYes = true
-			case "--json", "-j":
-				jsonOut = true
-			}
-		}
-		if fix && jsonOut {
-			app.Fail("--fix 与 --json 不能同时使用 (--fix 是修复动作, --json 是只读报告)")
-		}
-		doctor.Run(fix, assumeYes, jsonOut, cfg.InstallDir)
-	case "init":
-		shell.InitDispatch(args)
-	case "completion":
-		shell.InitCompletionDispatch(args)
-	case "upgrade":
-		upgrade.Run()
-	case "version", "-v", "--version":
-		fmt.Println("jvm", app.Version)
-	case "help", "-h", "--help":
-		usage()
-	default:
-		fmt.Printf("未知命令: %s\n\n", command)
-		usage()
+	def, ok := app.LookupCommand(command)
+	if !ok {
+		fmt.Fprintln(os.Stderr, app.FormatUnknownCommand(command))
 		os.Exit(1)
+	}
+	handler := commandHandlers()[def.Name]
+	if handler == nil {
+		// 正常情况下由 TestCommandTableDrift 保证命令表与路由表 1:1 对齐
+		app.Fail(fmt.Sprintf("内部错误: 命令 %s 未绑定处理函数", def.Name))
+	}
+	handler(args, cfg)
+}
+
+type commandHandler func(args []string, cfg config.Config)
+
+// commandHandlers 返回权威命令名到执行函数的映射 (与 app.Commands() 一一对应)。
+func commandHandlers() map[string]commandHandler {
+	return map[string]commandHandler{
+		"install": func(args []string, _ config.Config) {
+			if len(args) < 1 {
+				app.Fail("用法: jvm install <[distro@]版本号> [zip文件]\n" +
+					"  远程安装: jvm install 21  或  jvm install corretto@21\n" +
+					"  本地包:   jvm install temurin@21.0.5+11 D:\\downloads\\jdk.zip")
+			}
+			cmd.Install(args)
+		},
+		"use": func(args []string, cfg config.Config) {
+			// --auto 由 shell 集成钩子调用 (cd 进/离开 .jvmrc 目录时), 用户不直接敲
+			if len(args) >= 1 && args[0] == "--auto" {
+				cmd.UseAuto(cfg.AutoSwitch)
+				return
+			}
+			arg := ""
+			if len(args) >= 1 {
+				arg = args[0]
+			}
+			cmd.Use(arg)
+		},
+		"pin": func(args []string, _ config.Config) {
+			arg := ""
+			if len(args) >= 1 {
+				arg = args[0]
+			}
+			cmd.Pin(arg)
+		},
+		"list": func(args []string, _ config.Config) {
+			cmd.List(args)
+		},
+		"cache": func(args []string, _ config.Config) {
+			cmd.Cache(args)
+		},
+		"available": func(args []string, _ config.Config) {
+			opts, err := cmd.ParseAvailableArgs(args)
+			if err != nil {
+				app.Fail(err.Error())
+			}
+			cmd.Available(opts)
+		},
+		"outdated": func(args []string, _ config.Config) {
+			cmd.Outdated(args)
+		},
+		"update": func(args []string, _ config.Config) {
+			cmd.Update(args)
+		},
+		"uninstall": func(args []string, _ config.Config) {
+			cmd.Uninstall(args)
+		},
+		"current": func([]string, config.Config) {
+			cmd.Current()
+		},
+		"home": func([]string, config.Config) {
+			cmd.Home()
+		},
+		"exec": func(args []string, _ config.Config) {
+			cmd.Exec(args)
+		},
+		"doctor": func(args []string, cfg config.Config) {
+			fix, assumeYes, jsonOut := false, false, false
+			for _, a := range args {
+				switch a {
+				case "--fix", "-f":
+					fix = true
+				case "-y", "--yes":
+					assumeYes = true
+				case "--json", "-j":
+					jsonOut = true
+				}
+			}
+			if fix && jsonOut {
+				app.Fail("--fix 与 --json 不能同时使用 (--fix 是修复动作, --json 是只读报告)")
+			}
+			doctor.Run(fix, assumeYes, jsonOut, cfg.InstallDir)
+		},
+		"init": func(args []string, _ config.Config) {
+			shell.InitDispatch(args)
+		},
+		"completion": func(args []string, _ config.Config) {
+			shell.InitCompletionDispatch(args)
+		},
+		"upgrade": func([]string, config.Config) {
+			upgrade.Run()
+		},
+		"version": func([]string, config.Config) {
+			fmt.Println("jvm", app.Version)
+		},
+		"help": func([]string, config.Config) {
+			usage()
+		},
 	}
 }
 
 // usage 打印帮助信息
 func usage() {
-	fmt.Print(`jvm - Windows 上的 Java 版本管理器
+	fmt.Print(usageText())
+}
 
-用法:
-  jvm <命令> [参数]
+// usageText 根据权威命令表 app.Commands() 派生顶层帮助文本, 避免与路由/补全漂移。
+func usageText() string {
+	cmds := app.Commands()
+	labels := make([]string, len(cmds))
+	maxW := 0
+	for i, c := range cmds {
+		if c.Hidden {
+			continue
+		}
+		label := c.Name
+		if len(c.Aliases) > 0 {
+			label += ", " + strings.Join(c.Aliases, ", ")
+		}
+		if c.Args != "" {
+			label += " " + c.Args
+		}
+		labels[i] = label
+		if w := app.RuneWidth(label); w > maxW {
+			maxW = w
+		}
+	}
 
-命令:
-  install <[distro@]版本>    安装 JDK (大版本号取最新; 也可指定本地 zip 离线安装)
-  use <[distro@]版本>        切换到指定版本 (无参读 .jvmrc)
-  pin [版本]                 固定当前目录的 JDK 版本到 .jvmrc (无参用当前版本)
-  list [--json]              列出本地已安装的版本
-  cache [clean]              查看/清理下载缓存 (clean --older-than <Nd> 只清 N 天前的)
-  available [distro] [...]   列出可安装版本 (-a 全部子版本, --major <N> 指定大版本, -r 刷新)
-  outdated [--json]          检查已安装版本是否有新 patch 可升级
-  update <[distro@]大版本>   升级该大版本到最新 patch (--all 升级全部, -y 跳过确认)
-  uninstall <[distro@]版本>  卸载指定版本 (--all 卸载整个大版本组, -y 跳过确认)
-  current                    显示当前正在使用的版本
-  home                       打印当前 JAVA_HOME 路径 (供脚本/IDE 引用)
-  exec <版本> -- <命令>      用指定版本执行命令, 不动全局 (例如: jvm exec 17 -- mvn test)
-  doctor [--fix] [--json]    诊断环境配置 (--fix 自动修复可修项)
-  init <shell>               打印/安装 shell 集成脚本 (通常自动完成)
-  completion <shell>         打印/安装 Tab 补全脚本 (通常自动完成)
-  upgrade                    检查并更新 jvm 自身 (通过 GitHub Release)
-  version                    显示 jvm 版本号
-  help                       显示此帮助信息
-
-示例:
-  jvm install 21              # 安装 temurin JDK 21 最新版
-  jvm use 21                  # 切换到 21
-  jvm install corretto@21     # 安装 corretto JDK 21
-  jvm install microsoft@21    # 安装 microsoft JDK 21
-  jvm available corretto      # 查看 corretto 可安装版本
-  jvm list --json             # 机器可读输出 (list/available/outdated/doctor 通用)
-  jvm pin corretto@21         # 固定此目录用 corretto 21 (写入 .jvmrc)
-  jvm use                     # 无参时读 .jvmrc 切换版本
-`)
+	var b strings.Builder
+	b.WriteString("jvm - Windows 上的 Java 版本管理器\n\n用法:\n  jvm <命令> [参数]\n\n命令:\n")
+	for i, c := range cmds {
+		if c.Hidden {
+			continue
+		}
+		b.WriteString("  ")
+		b.WriteString(app.PadRight(labels[i], maxW+2))
+		b.WriteString(c.Summary)
+		b.WriteByte('\n')
+	}
+	b.WriteString("\n示例:\n" +
+		"  jvm install 21              # 安装 temurin JDK 21 最新版\n" +
+		"  jvm use 21                  # 切换到 21\n" +
+		"  jvm install corretto@21     # 安装 corretto JDK 21\n" +
+		"  jvm install microsoft@21    # 安装 microsoft JDK 21\n" +
+		"  jvm available corretto      # 查看 corretto 可安装版本\n" +
+		"  jvm list --json             # 机器可读输出 (list/available/outdated/doctor 通用)\n" +
+		"  jvm pin corretto@21         # 固定此目录用 corretto 21 (写入 .jvmrc)\n" +
+		"  jvm use                     # 无参时读 .jvmrc 切换版本\n")
+	return b.String()
 }

@@ -27,6 +27,7 @@ package shell
 import (
 	"strings"
 
+	"jvm/internal/app"
 	"jvm/internal/provider"
 )
 
@@ -58,7 +59,18 @@ const completionEndMarker = "# <<< jvm completion <<<"
 //	cache clean 补 --older-than。
 //
 // v9: distro 列表新增 semeru/dragonwell/kona 三个发行版。
-const completionVersionToken = "# jvm-completion: v9"
+// v10: 子命令与别名列表改由 app.AllCommandTokens() 单一出处派生, 新增 remove (= uninstall)。
+const completionVersionToken = "# jvm-completion: v10"
+
+// psCommandList 把 app.AllCommandTokens() 拼为 PowerShell 字符串列表, 避免与路由/帮助漂移。
+func psCommandList() string {
+	tokens := app.AllCommandTokens()
+	quoted := make([]string, len(tokens))
+	for i, t := range tokens {
+		quoted[i] = "'" + t + "'"
+	}
+	return strings.Join(quoted, ",")
+}
 
 // distroNames 从 provider 注册表提取所有发行版名 (provider.All 已字典序排序)。
 // 供补全脚本嵌入 distro@ 前缀和 available 参数补全。
@@ -112,7 +124,7 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
     $elements = $commandAst.CommandElements
     $completingSub = ($elements.Count -eq 1) -or ($elements[1].Extent.Text -eq $wordToComplete)
     if ($completingSub) {
-        $cmds = 'install','use','pin','list','ls','available','outdated','update','uninstall','rm','current','home','exec','doctor','init','upgrade','completion','cache','version','help'
+        $cmds = ` + psCommandList() + `
         $cmds | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
@@ -137,7 +149,7 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
         '--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
-    } elseif ($cmd -in @('use','pin','uninstall','rm')) {
+    } elseif ($cmd -in @('use','pin','uninstall','rm','remove')) {
         _jvmLocalVersions | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
@@ -196,7 +208,7 @@ func bashCompletionScript(distros []string) string {
 	return completionMarker + "\n" + completionVersionToken + `
 # jvm Tab completion (bash / Git Bash): subcommands, distro@ prefix, local versions.
 _jvm_distros="` + distroStr + `"
-_jvm_commands="install use pin list ls available outdated update uninstall rm current home exec doctor init upgrade completion cache version help"
+_jvm_commands="` + strings.Join(app.AllCommandTokens(), " ") + `"
 
 # Convert local version dir name (distro-version or bare version) to distro@version.
 # Bare dirs (no distro prefix) are treated as temurin.
@@ -270,7 +282,7 @@ _jvm() {
                 COMPREPLY=($(compgen -W "--install -i" -- "$cur"))
             fi
             ;;
-        use|pin|uninstall|rm)
+        use|pin|uninstall|rm|remove)
             COMPREPLY=($(compgen -W "$(_jvm_local_versions)" -- "$cur"))
             ;;
         update)

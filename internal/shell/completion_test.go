@@ -92,7 +92,7 @@ func TestBashCompletionScript(t *testing.T) {
 		{"init/completion 分支", "init|completion)"},
 		{"shell 参数补全", "powershell bash"},
 		{"install 限版本槽 (zip 槽走文件补全)", "arg1"},
-		{"use 分支", "use|pin|uninstall|rm)"},
+		{"use 分支", "use|pin|uninstall|rm|remove)"},
 		{"最长前缀匹配 (temurin-ea 不被 temurin 抢)", "[ \"${#prefix}\" -gt \"${#best}\" ]"},
 	}
 	for _, c := range checks {
@@ -223,6 +223,23 @@ func TestCompletionScriptsASCII(t *testing.T) {
 				t.Errorf("%s 脚本第 %d 字节非 ASCII: %q", name, i, s[i])
 				break
 			}
+		}
+	}
+}
+
+// TestCompletionCommandTokensDrift 守卫补全脚本中的子命令与别名列表与
+// app.AllCommandTokens() (权威命令表) 完全一致, 防止新增命令或别名时漏掉补全。
+func TestCompletionCommandTokensDrift(t *testing.T) {
+	ps := psCompletionScript([]string{"temurin"})
+	bash := bashCompletionScript([]string{"temurin"})
+	tokens := app.AllCommandTokens()
+
+	for _, tok := range tokens {
+		if !strings.Contains(ps, "'"+tok+"'") {
+			t.Errorf("PowerShell 补全脚本缺少命令/别名 %q", tok)
+		}
+		if !strings.Contains(bash, tok) {
+			t.Errorf("bash 补全脚本缺少命令/别名 %q", tok)
 		}
 	}
 }

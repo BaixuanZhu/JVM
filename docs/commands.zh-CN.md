@@ -27,7 +27,7 @@ jvm use                         # 无参数：读当前目录的 .jvmrc
 jvm pin corretto@21             # 固定此目录用 Corretto 21（写入 .jvmrc）
 jvm pin                         # 把当前生效的版本写入 .jvmrc
 
-jvm uninstall 21                # 默认需确认，-y 跳过。
+jvm uninstall 21                # 默认需确认，-y 跳过（别名 rm / remove）。
                                 # 卸载正在使用的版本会自动回退到剩余最新
 jvm uninstall temurin@21 --all -y   # 批量卸载该大版本组下的全部已装 patch
 
@@ -39,7 +39,7 @@ jvm update --all -y             # 批量升级全部落后版本组，一次确�
 ## 查询
 
 ```bash
-jvm list                    # 已安装版本（表格：发行版 / 版本 / 状态，状态列标出当前）
+jvm list                    # 已安装版本（表格：发行版 / 版本 / 状态；别名 ls）
 jvm available               # 可安装的大版本，标记 LTS，结果缓存 10 分钟
 jvm available corretto      # Corretto 可安装的版本
 jvm available -a            # 列出每个大版本的全部子版本

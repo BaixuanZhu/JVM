@@ -928,55 +928,19 @@ func itoa(n int) string {
 	return fmt.Sprintf("%d", n)
 }
 
-// runeWidth 返回字符串的显示宽度 (大多数中日韩字符占 2 列, 其余占 1 列)。
-// 供表格对齐使用 —— 这里的版本号与中文文案混排时不能只数 rune。
+// runeWidth 委托 app.RuneWidth 计算显示宽度 (与顶层帮助共享单一实现)。
 func runeWidth(s string) int {
-	w := 0
-	for _, r := range s {
-		if isWide(r) {
-			w += 2
-		} else {
-			w++
-		}
-	}
-	return w
+	return app.RuneWidth(s)
 }
 
-// isWide 粗略判断一个 rune 是否在等宽终端里占 2 列 (CJK 范围)。
-func isWide(r rune) bool {
-	switch {
-	case r >= 0x1100 && r <= 0x115F, // Hangul Jamo
-		r >= 0x2E80 && r <= 0x303E, // CJK Radicals / 标点
-		r >= 0x3040 && r <= 0x33BF, // 平假名/片假名/CJK
-		r >= 0x3400 && r <= 0x4DBF, // CJK Ext A
-		r >= 0x4E00 && r <= 0x9FFF, // CJK 统一汉字
-		r >= 0xA000 && r <= 0xA4CF, // 彝文
-		r >= 0xAC00 && r <= 0xD7A3, // 韩文音节
-		r >= 0xF900 && r <= 0xFAFF, // CJK 兼容汉字
-		r >= 0xFE30 && r <= 0xFE4F, // CJK 兼容标点
-		r >= 0xFF00 && r <= 0xFF60, // 全角字符
-		r >= 0xFFE0 && r <= 0xFFE6: // 全角符号
-		return true
-	}
-	return false
-}
-
-// padRight 用空格把 s 补齐到显示宽度 w (按显示列数, 而非 rune 数)
+// padRight 委托 app.PadRight 按显示列数右侧补齐空格。
 func padRight(s string, w int) string {
-	pad := w - runeWidth(s)
-	if pad <= 0 {
-		return s
-	}
-	return s + strings.Repeat(" ", pad)
+	return app.PadRight(s, w)
 }
 
-// padLeft 用空格把 s 左侧补齐到显示宽度 w
+// padLeft 委托 app.PadLeft 按显示列数左侧补齐空格。
 func padLeft(s string, w int) string {
-	pad := w - runeWidth(s)
-	if pad <= 0 {
-		return s
-	}
-	return strings.Repeat(" ", pad) + s
+	return app.PadLeft(s, w)
 }
 
 // padCenter 把 s 在宽度 w 里居中 (左 padding 比 right 少一个空格以处理奇数)
