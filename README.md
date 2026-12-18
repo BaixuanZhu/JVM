@@ -33,6 +33,7 @@ iwr -useb "https://raw.githubusercontent.com/BaixuanZhu/JVM/main/install.ps1" | 
 
 ```bash
 jvm install 21              # 安装 Temurin JDK 21 的最新版本
+jvm install 21.0            # 也支持点分前缀或 lts / latest 关键字
 jvm use 21                  # 切换到 21，当前终端立即生效
 jvm install corretto@21     # 安装其他发行版，写成 distro@版本
 ```

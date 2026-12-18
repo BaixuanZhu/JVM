@@ -85,6 +85,9 @@ func resolveRcVersion(spec string, src pinrc.Source, foundPath string) (dir, war
 	if err != nil {
 		return "", foundPath + ": " + err.Error()
 	}
+	if err := rejectInstallKeyword(vs); err != nil {
+		return "", foundPath + ": " + err.Error()
+	}
 	if src == pinrc.SrcJVMRC {
 		dir, err = junction.ResolveVersion(vs.Distro, vs.Version)
 	} else {

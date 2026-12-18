@@ -103,3 +103,89 @@ func TestMajorOfVersion(t *testing.T) {
 		}
 	}
 }
+
+func TestIsDottedPrefix(t *testing.T) {
+	tests := []struct {
+		name, input string
+		want        bool
+	}{
+		{"两段前缀", "21.0", true},
+		{"三段前缀", "21.0.13", true},
+		{"四段前缀", "21.0.12.8", true},
+		{"纯大版本走原路径", "21", false},
+		{"含 build 号走精确路径", "21.0.13+9", false},
+		{"含重发序号走精确路径", "21.0.13.1-1", false},
+		{"kona b2 重建版走精确路径", "17.0.4.b2", false},
+		{"temurin 8 dot-less", "jdk8u512-b09", false},
+		{"liberica 8 dot-less", "8u504+1", false},
+		{"尾部多余点", "21.", false},
+		{"前导多余点", ".21", false},
+		{"连续点", "21..0", false},
+		{"带空白", " 21.0", false},
+		{"关键字", "lts", false},
+		{"空串", "", false},
+	}
+	for _, tt := range tests {
+		if got := IsDottedPrefix(tt.input); got != tt.want {
+			t.Errorf("IsDottedPrefix(%q) = %v, want %v (%s)", tt.input, got, tt.want, tt.name)
+		}
+	}
+}
+
+// TestHasVersionPrefix 以版本形态注册表覆盖全部发行版的真实写法:
+// 前缀、精确、段边界、不匹配、与 JDK 8 dot-less 不被前缀误吞。
+func TestHasVersionPrefix(t *testing.T) {
+	tests := []struct {
+		name   string
+		ver    string
+		prefix string
+		want   bool
+	}{
+		// Temurin: 三段/四段/带 jdk- 前缀/dot-less
+		{"Temurin 三段前缀 21.0 命中 +9", "21.0.13+9", "21.0", true},
+		{"Temurin 21.0.13 命中 +9 (+边界)", "21.0.13+9", "21.0.13", true},
+		{"Temurin 四段 21.0.13.1+2 命中 21.0.13 (.边界)", "21.0.13.1+2", "21.0.13", true},
+		{"Temurin 精确长度", "21.0.13", "21.0.13", true},
+		{"Temurin jdk- 前缀剥离后命中", "jdk-21.0.12+8", "21.0", true},
+		{"Temurin 段边界拒绝 21.0.1 命中 21.0.13", "21.0.13+9", "21.0.1", false},
+		{"Temurin 段边界拒绝 21.0 命中 21.01", "21.01.0+1", "21.0", false},
+		{"Temurin 8 dot-less 不被 8.0 吞", "jdk8u512-b09", "8.0", false},
+
+		// Liberica 8 dot-less
+		{"Liberica 8 dot-less 不被 8.0 吞", "8u504+1", "8.0", false},
+
+		// Corretto 五段
+		{"Corretto 五段前缀", "21.0.12.8.1", "21.0.12", true},
+		{"Corretto 段边界", "21.0.12.8.1", "21.0.1", false},
+
+		// Zulu 带 build 号
+		{"Zulu 前缀命中", "21.0.13.0.3+1", "21.0.13", true},
+		{"Zulu 段边界", "21.0.13.0.3+1", "21.0.1", false},
+
+		// Semeru 新四段 & 带 _openj9 尾巴
+		{"Semeru 新四段前缀", "21.0.13.0", "21.0.13", true},
+		{"Semeru _openj9 尾巴命中 + 边界", "21.0.5+11_openj9-0.48.0", "21.0.5", true},
+		{"Semeru 段边界", "21.0.13.0", "21.0.1", false},
+
+		// Dragonwell 五段
+		{"Dragonwell 前缀命中", "21.0.13.1.14.2", "21.0.13", true},
+		{"Dragonwell 段边界", "21.0.13.1.14.2", "21.0.1", false},
+
+		// Kona 重建版 .b2
+		{"Kona .b2 前缀命中 (.边界)", "17.0.4.b2", "17.0.4", true},
+		{"Kona 段边界", "17.0.4.b2", "17.0.40", false},
+
+		// Microsoft 重发标签 -1
+		{"Microsoft -1 前缀命中 (.边界)", "21.0.13.1-1", "21.0.13", true},
+		{"Microsoft -1 前缀命中 (-边界)", "21.0.13.1-1", "21.0.13.1", true},
+		{"Microsoft 段边界", "21.0.13.1-1", "21.0.1", false},
+
+		// 字母后缀紧邻数字不是段边界
+		{"字母紧邻数字不算段边界", "21.0b2", "21.0", false},
+	}
+	for _, tt := range tests {
+		if got := HasVersionPrefix(tt.ver, tt.prefix); got != tt.want {
+			t.Errorf("HasVersionPrefix(%q, %q) = %v, want %v (%s)", tt.ver, tt.prefix, got, tt.want, tt.name)
+		}
+	}
+}

@@ -10,6 +10,8 @@
 
 ```bash
 jvm install 21                  # 安装 Temurin JDK 21 最新版（默认发行版）
+jvm install 21.0                # 点分前缀匹配：安装 21.0.x 最新 patch 并回显结果
+jvm install lts                 # 安装默认发行版最新 LTS 大版本（latest 取最新 GA）
 jvm install corretto@21         # Amazon Corretto 21
 jvm install microsoft@21        # Microsoft Build of OpenJDK 21
 jvm install zulu@21             # Azul Zulu 21
@@ -23,6 +25,7 @@ jvm install 21.0.12+8           # Temurin 精确版本，含 build 号
 jvm install temurin@21.0.5+11 D:\jdk.zip   # 从本地 zip 安装，全程不走网络
 
 jvm use 21                      # 切到 21（该大版本下的最新 patch）
+jvm use 21.0                    # 点分前缀匹配：切到已安装的 21.0.x 最新版
 jvm use corretto@21             # 切到 Corretto 21
 jvm use                         # 无参数：读当前目录的 .jvmrc
 
@@ -108,7 +111,7 @@ jvm pin corretto@21         # 在当前目录写入 .jvmrc
 
 sdkman 的标识自动映射：`-tem` → temurin、`-amzn` → corretto、`-ms` → microsoft、`-zul` → zulu、`-librca` → liberica、`-graal` → graalvm。
 
-这些生态的版本号普遍不带 build 号，精确匹配失败时降级为该大版本组内已安装的最新版。`.jvmrc` 与命令行参数不受影响，仍是严格匹配。
+这些生态的版本号普遍不带 build 号，精确与点分前缀匹配都未命中时降级为该大版本组内已安装的最新版。`.jvmrc` 与命令行参数支持大版本、点分数字前缀与完整版本号，前缀未命中时不降级；`lts` / `latest` 关键字仅限 `jvm install` 使用，不用于 `use` / `exec` / `pin` 或 `.jvmrc`。
 
 `jvm pin` 只写 `.jvmrc`，不会去改别人的格式文件。
 

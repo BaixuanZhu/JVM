@@ -244,8 +244,10 @@ func TestResolveVersion(t *testing.T) {
 	// temurin: 新目录 temurin-21.0.5+11, 旧目录 21.0.12+8 / 17.0.20+8 / 8.0.502+7
 	// corretto: corretto-21.0.12.8.1
 	withTempVersions(t,
-		"temurin-21.0.5+11", "21.0.12+8", "17.0.20+8", "8.0.502+7",
-		"corretto-21.0.12.8.1",
+		"temurin-21.0.5+11", "temurin-21.0.13+9", "temurin-21.0.13.1+2", "21.0.12+8",
+		"17.0.20+8", "8.0.502+7", "temurin-jdk8u512-b09",
+		"corretto-21.0.12.8.1", "microsoft-21.0.13.1-1", "kona-17.0.4.b2",
+		"semeru-21.0.5+11_openj9-0.48.0",
 	)
 
 	tests := []struct {
@@ -256,15 +258,24 @@ func TestResolveVersion(t *testing.T) {
 		wantErr bool
 	}{
 		// temurin: 旧无前缀目录 + 新目录都能命中 (向后兼容)
-		{"temurin 纯大版本取最新 (命中旧目录)", "temurin", "21", "21.0.12+8", false},
-		{"temurin JDK8 旧目录", "temurin", "8", "8.0.502+7", false},
+		{"temurin 纯大版本取最新 (四段高于三段)", "temurin", "21", "temurin-21.0.13.1+2", false},
+		{"temurin JDK8 旧目录", "temurin", "8", "temurin-jdk8u512-b09", false},
 		{"temurin 完整版本号 (旧目录)", "temurin", "21.0.12+8", "21.0.12+8", false},
 		{"temurin 完整版本号 (新目录)", "temurin", "21.0.5+11", "temurin-21.0.5+11", false},
-		{"temurin 半截 core (无 build 号) → 报错", "temurin", "21.0.12", "", true},
+		// 点分数字前缀: 按段边界匹配并取语义最新
+		{"temurin 点分前缀 21.0 取最新", "temurin", "21.0", "temurin-21.0.13.1+2", false},
+		{"temurin 点分前缀 21.0.13 比较 +9 与 .1+2", "temurin", "21.0.13", "temurin-21.0.13.1+2", false},
+		{"temurin 点分前缀精确命中单个 21.0.12", "temurin", "21.0.12", "21.0.12+8", false},
+		{"temurin 段边界不误命中: 21.0.1 不命中 21.0.13", "temurin", "21.0.1", "", true},
+		{"temurin 8 dot-less 不被 8.0 前缀误吞", "temurin", "8.0", "8.0.502+7", false},
 
-		// corretto: 只能命中 corretto- 前缀目录
+		// 多发行版前缀
 		{"corretto 大版本取最新", "corretto", "21", "corretto-21.0.12.8.1", false},
 		{"corretto 完整版本号", "corretto", "21.0.12.8.1", "corretto-21.0.12.8.1", false},
+		{"corretto 点分前缀", "corretto", "21.0.12", "corretto-21.0.12.8.1", false},
+		{"microsoft 点分前缀 (-1 边界)", "microsoft", "21.0.13.1", "microsoft-21.0.13.1-1", false},
+		{"kona 点分前缀 (.b2 边界)", "kona", "17.0.4", "kona-17.0.4.b2", false},
+		{"semeru 点分前缀 (_openj9 边界)", "semeru", "21.0.5", "semeru-21.0.5+11_openj9-0.48.0", false},
 
 		// distro 过滤: temurin 查不到 corretto 的版本, 反之亦然
 		{"corretto 查 JDK8 (未装)", "corretto", "8", "", true},
@@ -293,6 +304,21 @@ func TestResolveVersion(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("ResolveVersionExact 拒绝点分前缀但允许大版本与精确版本", func(t *testing.T) {
+		if _, err := ResolveVersionExact("temurin", "21.0"); err == nil {
+			t.Error("ResolveVersionExact 应拒绝 21.0")
+		}
+		if _, err := ResolveVersionExact("temurin", "21.0.12"); err == nil {
+			t.Error("ResolveVersionExact 应拒绝 21.0.12")
+		}
+		if got, err := ResolveVersionExact("temurin", "21.0.13+9"); err != nil || got != "temurin-21.0.13+9" {
+			t.Errorf("ResolveVersionExact 精确版本 = (%q, %v)", got, err)
+		}
+		if got, err := ResolveVersionExact("temurin", "21"); err != nil || got != "temurin-21.0.13.1+2" {
+			t.Errorf("ResolveVersionExact 纯大版本 = (%q, %v)", got, err)
+		}
+	})
 }
 
 // TestDisplayName 覆盖目录名 → 统一显示形式的归一化。

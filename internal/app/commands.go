@@ -40,10 +40,13 @@ var commandRegistry = []CommandDef{
 			"jvm install <[distro@]版本号> <zip文件>",
 		},
 		Notes: []string{
+			"版本支持纯大版本 (21)、点分前缀 (21.0 / 21.0.13)、完整版本号及 lts / latest 关键字",
 			"省略 distro@ 前缀默认使用 temurin; 双参数形式从本地 zip 安装, 全程不查网络",
 		},
 		Examples: []ExampleDef{
 			{"jvm install 21", "安装 Temurin JDK 21 最新版"},
+			{"jvm install 21.0", "安装 21.0.x 最新 patch (点分前缀)"},
+			{"jvm install lts", "安装默认发行版最新 LTS 大版本"},
 			{"jvm install corretto@21", "安装 Amazon Corretto 21"},
 			{`jvm install temurin@21.0.5+11 D:\downloads\jdk.zip`, "从本地 zip 包离线安装"},
 		},
@@ -56,6 +59,7 @@ var commandRegistry = []CommandDef{
 			"jvm use [<[distro@]版本号>]",
 		},
 		Notes: []string{
+			"支持纯大版本 (21)、点分前缀 (21.0) 与完整版本号 (不支持 lts / latest)",
 			"无参数时从当前目录向上查找 .jvmrc (兼容 .java-version / .tool-versions / .sdkmanrc)",
 		},
 		Examples: []ExampleDef{

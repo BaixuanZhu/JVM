@@ -807,7 +807,7 @@ func TestAdapterResolveLoose(t *testing.T) {
 	}
 	net.setFault(nil)
 
-	// 没有声明的发行版不受影响: 带 jdk- 前缀、只写名字的前半截, 都仍是"没有找到", 附安装提示。
+	// 没有声明的发行版不受影响: 带 jdk- 前缀、非点分数字前缀的截短形式, 都仍是"没有找到", 附安装提示。
 	for _, p := range profiles {
 		if p.Loose != nil {
 			continue
@@ -826,8 +826,11 @@ func TestAdapterResolveLoose(t *testing.T) {
 			}
 			top := latest(es, e.Major)
 			inputs := []string{"jdk-" + e.Name}
-			if i := strings.LastIndexByte(e.Name, '.'); i > 0 {
-				inputs = append(inputs, e.Name[:i])
+			if i := strings.IndexAny(e.Name, "+-_"); i > 0 {
+				trunc := e.Name[:i]
+				if !app.IsPureMajor(trunc) && !app.IsDottedPrefix(trunc) {
+					inputs = append(inputs, trunc)
+				}
 			}
 			for _, input := range inputs {
 				if by[input] != nil {
@@ -851,4 +854,98 @@ func TestAdapterResolveLoose(t *testing.T) {
 		}
 	}
 	net.assertRouted(t)
+}
+
+// TestAdapterResolvePrefix 验证点分数字前缀在真实列表夹具上的 Resolve 行为:
+// 精确与宽松写法落空后才按段边界前缀匹配取语义最新, 只为命中的那个版本名调 /ids,
+// 且 8 线 dot-less 与未命中前缀仍按既有报错返回。
+func TestAdapterResolvePrefix(t *testing.T) {
+	net := newFakeNet(t)
+	details := loadIDs(t, "x64")
+
+	// 全发行版 21 线: 取各自录了 /ids 的最新包做两段 ("21.0") 与三段前缀解析, 与按完整名解析结果逐字段一致。
+	for _, p := range profiles {
+		if p.ReleaseStatus == "ea" {
+			continue
+		}
+		t.Run("all21/"+p.Name, func(t *testing.T) {
+			entries := fixtureEntries(t, p, "x64")
+			accepted := fixtureAccepted(t, p, "x64")
+			top := latest(entries, 21)
+			if top == nil || !allRecorded(details, candidates(accepted, p, top.Name)) {
+				t.Skipf("%s 21 线详情未录全", p.Name)
+			}
+			a := newAdapter(net, p)
+			a.Configure("x64", "")
+			if _, err := a.Available(); err != nil {
+				t.Fatal(err)
+			}
+			before := net.countOf("/disco/v3.0/ids/")
+			asset, err := a.Resolve(app.VersionSpec{Distro: p.Name, Version: "21.0"})
+			if err != nil {
+				t.Fatalf("Resolve(%s@21.0): %v", p.Name, err)
+			}
+			if asset.ReleaseName != top.Name {
+				t.Errorf("ReleaseName = %q, want %q", asset.ReleaseName, top.Name)
+			}
+			wantIDCalls := len(candidates(accepted, p, top.Name))
+			if got := net.countOf("/disco/v3.0/ids/") - before; got != wantIDCalls {
+				t.Errorf("Resolve(%s@21.0) 调了 %d 次 /ids, want %d 次 (不得额外请求落选候选)",
+					p.Name, got, wantIDCalls)
+			}
+		})
+	}
+
+	cases := []struct {
+		distro, input, wantName string
+	}{
+		{"temurin", "21.0", "21.0.13.1+2"},
+		{"temurin", "21.0.13", "21.0.13.1+2"},
+		{"corretto", "21.0.13", "21.0.13.1.2"},
+		{"microsoft", "21.0.13", "21.0.13.1-1"},
+		{"zulu", "21.0", "21.0.13.1+2"},
+		{"liberica", "21.0", "21.0.13.1+5"},
+		{"dragonwell", "21.0.13", "21.0.13.1.14.2"},
+		{"kona", "21.0.13", "21.0.13.1"},
+		{"semeru", "21.0.5", "21.0.5+11_openj9-0.48.0"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.distro+"@"+tc.input, func(t *testing.T) {
+			p := profileOf(tc.distro)
+			entries := fixtureEntries(t, p, "x64")
+			accepted := fixtureAccepted(t, p, "x64")
+			if e := entryByName(entries)[tc.wantName]; e == nil || !allRecorded(details, candidates(accepted, p, tc.wantName)) {
+				t.Fatalf("夹具里缺少或未录 %s 详情", tc.wantName)
+			}
+			a := newAdapter(net, p)
+			a.Configure("x64", "")
+			asset, err := a.Resolve(app.VersionSpec{Distro: tc.distro, Version: tc.input})
+			if err != nil {
+				t.Fatalf("Resolve(%s@%s): %v", tc.distro, tc.input, err)
+			}
+			if asset.ReleaseName != tc.wantName {
+				t.Errorf("ReleaseName = %q, want %q", asset.ReleaseName, tc.wantName)
+			}
+		})
+	}
+
+	t.Run("前缀精确段边界与 dot-less 反例", func(t *testing.T) {
+		p := profileOf("temurin")
+		a := newAdapter(net, p)
+		a.Configure("x64", "")
+
+		// 21.0.1 不能误命中 21.0.13+9 (若列表里恰好无 21.0.1.x 则报 "没有找到")
+		entries := fixtureEntries(t, p, "x64")
+		has2101 := latestPrefix(entries, 21, "21.0.1") != nil
+		if !has2101 {
+			if _, err := a.Resolve(app.VersionSpec{Version: "21.0.1"}); err == nil || !strings.Contains(err.Error(), "没有找到 temurin 的 21.0.1 版本") {
+				t.Errorf("21.0.1 不应命中 21.0.13+9: err=%v", err)
+			}
+		}
+
+		// 8.0 不应吞并 temurin 8 线的 jdk8u514-b01
+		if _, err := a.Resolve(app.VersionSpec{Version: "8.0"}); err == nil || !strings.Contains(err.Error(), "没有找到 temurin 的 8.0 版本") {
+			t.Errorf("8.0 不应命中 dot-less 的 jdk8u 版本: err=%v", err)
+		}
+	})
 }

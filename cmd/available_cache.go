@@ -258,3 +258,30 @@ func patchOf(p provider.Provider, major int, useCache bool) (string, error) {
 	savePatchCache(p.Name(), major, asset.ReleaseName)
 	return asset.ReleaseName, nil
 }
+
+// availableReleases 获取发行版的可用大版本清单: useCache 为 true 时先查
+// available-cache.json 的表格骨架 (TTL 内零网络), 未命中再调 p.Available() 并按
+// 降序回填 Tables 缓存。available 表格与 install lts/latest 共用同一份骨架缓存。
+func availableReleases(p provider.Provider, useCache bool) ([]app.Release, error) {
+	if useCache {
+		if rows, ok := loadTableCache(p.Name()); ok {
+			out := make([]app.Release, 0, len(rows))
+			for _, r := range rows {
+				out = append(out, app.Release{Major: r.major, LTS: r.lts})
+			}
+			return out, nil
+		}
+	}
+	releases, err := p.Available()
+	if err != nil {
+		return nil, err
+	}
+	if len(releases) > 0 {
+		rows := make([]availableRow, 0, len(releases))
+		for i := len(releases) - 1; i >= 0; i-- {
+			rows = append(rows, availableRow{major: releases[i].Major, lts: releases[i].LTS})
+		}
+		saveTableCache(p.Name(), rows)
+	}
+	return releases, nil
+}

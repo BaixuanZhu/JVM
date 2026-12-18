@@ -12,21 +12,30 @@ MUST NOT implement their own extraction or classification:
 
 | Helper | Semantics | Use for |
 |---|---|---|
-| `IsPureMajor(s)` | all digits, positive ("8"/"21") | routing: the ONLY input form meaning "latest of this major" |
+| `IsPureMajor(s)` | all digits, positive ("8"/"21") | routing: "latest of this major" |
+| `IsDottedPrefix(s)` | `^\d+(\.\d+)+$`, at least two numeric segments ("21.0" / "21.0.13") | gating dotted prefix matching (excludes pure majors, `+build`, and dot-less `8u512`) |
+| `HasVersionPrefix(name, prefix)` | segment-boundary match after optional `jdk-` strip (`.`/`+`/`-`/`_` or end) | selecting newest matching release in `Resolve` / `ResolveVersion` |
 | `MajorOfVersion(s)` | lenient extract: strip optional `jdk-`/`jdk`/`JDK-`/`JDK` prefix, then leading digits; 0 on failure | getting a major from any version form |
 | `ParseMajorOfVersion(s)` | `MajorOfVersion` + unified「无效的版本号」error | provider `Resolve` pre-step |
 | `ParseMajorVersion(s)` (pre-existing) | strict validation, errors on anything non-integer | commands that REQUIRE a major (`update`/`uninstall --all`) |
 
+### Prefix Matching & `lts` / `latest` Contract
+
+- **Dotted prefix matching (`install` / `use` / `exec` / `pin` warning / `.jvmrc`)**: only triggered when `IsDottedPrefix(v)` is true AND exact matching + provider loose matching both missed AND `v` is NOT in `app.LegacyReleaseName` (preserving upgrade hints for dot-shaped legacy spellings such as `kona 8.0.11` and `dragonwell 11.0.32.28`). Selects the candidate with the greatest `app.CompareVersions` (or provider `OrderKey` on remote `Resolve`).
+- **Commands rejecting prefixes**: `uninstall` (uses `junction.ResolveVersionExact`), `update` (requires pure major via `ParseMajorVersion`), and local zip `install <spec> <zip>` (verbatim directory name).
+- **`lts` / `latest` keywords (`install`-only)**: resolved in `cmd.installRemote` via `availableReleases` (reusing `available-cache.json` `Tables` skeleton, using foojay `term_of_support == "lts"`), before handing the resolved pure major to `Resolve`. Rejected on `use` / `exec` / `pin` / `.jvmrc` (and `temurin-ea`).
+
 ## Provider Resolve routing rule
 
-Every `Resolve` must be a two-way branch — never enumerate version-string
-formats:
+Every `Resolve` branches as:
 
 ```go
 if app.IsPureMajor(v) {
     // latest-of-major path
 } else {
-    // exact-version path via the provider's ResolveReleaseName
+    // 1. exact name match
+    // 2. profile Loose match (AliasPrefix / ShortTail)
+    // 3. dotted prefix match (when IsDottedPrefix(v) && not in LegacyReleaseName)
 }
 ```
 

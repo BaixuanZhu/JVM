@@ -32,9 +32,11 @@ func TestResolveVersionLoose(t *testing.T) {
 		{"完整版本号原样命中", "temurin@21.0.5+11", "temurin-21.0.5+11", ""},
 		// 纯大版本号: ResolveVersion 的 major 分支直接给组内最新
 		{"纯大版本号取组内最新", "temurin@21", "temurin-21.0.5+11", ""},
-		// 半截版本号 (sdkman/asdf 生态常态): 降级为大版本组内最新
-		{"半截版本降级到组内最新", "temurin@21.0.2", "temurin-21.0.5+11", ""},
-		{"sdkman 四段式降级", "corretto@17.0.12", "corretto-17.0.12.8.1", ""},
+		// 半截版本号 (sdkman/asdf 生态常态): 若本地已有匹配前缀的 build 则精确前缀命中;
+		// 否则降级为大版本组内最新
+		{"半截版本前缀命中已有 build", "temurin@21.0.2", "temurin-21.0.2+8", ""},
+		{"半截版本未命中前缀时降级到组内最新", "temurin@21.0.99", "temurin-21.0.5+11", ""},
+		{"sdkman 四段式命中前缀", "corretto@17.0.12", "corretto-17.0.12.8.1", ""},
 		// 彻底失败: 组/发行版不存在, 降级也无济于事, 返回原样错误
 		{"组不存在", "temurin@25.0.1", "", "没有找到"},
 		{"发行版不存在", "zulu@21.0.2", "", "没有安装"},
@@ -84,7 +86,14 @@ func TestResolveUseDir(t *testing.T) {
 	}{
 		{"严格命中完整版本", "temurin@21.0.5+11", false, "temurin-21.0.5+11", nil},
 		{"严格命中纯大版本", "temurin@21", false, "temurin-21.0.5+11", nil},
+		{"严格命中点分数字前缀", "temurin@21.0", false, "temurin-21.0.5+11", nil},
+		{"严格前缀段边界不误命中", "temurin@21.0.2", false, "",
+			[]string{"没有找到", "\n  先安装: jvm install temurin@21.0.2"}},
 		{"宽松命中半截版本", "temurin@21.0.2", true, "temurin-21.0.5+11", nil},
+		{"use 拒绝 lts 关键字", "temurin@lts", false, "",
+			[]string{"lts 只能用于 jvm install"}},
+		{"use 拒绝 latest 关键字", "corretto@latest", false, "",
+			[]string{"latest 只能用于 jvm install"}},
 		// use 显式参数失败: junction 错误 + 原始输入回显的先安装提示
 		{"严格未装: 错误+提示", "temurin@25.0.1", false, "",
 			[]string{"没有找到", "\n  先安装: jvm install temurin@25.0.1"}},

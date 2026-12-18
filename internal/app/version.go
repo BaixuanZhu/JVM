@@ -64,3 +64,47 @@ func ParseMajorOfVersion(s string) (int, error) {
 	}
 	return 0, fmt.Errorf("无效的版本号: %s (请输入大版本号, 例如 21、17、11)", s)
 }
+
+// IsDottedPrefix 报告 s 是否为点分数字前缀 (至少两段纯数字, 形如 "21.0" / "21.0.13",
+// 对应 ^\d+(\.\d+)+$)。纯大版本号 ("21") 与带 build/字母尾巴的串 ("21.0.13+9" /
+// "8u512") 均返回 false, 不混入前缀匹配路径。不 trim 空白, 调用方自行处理。
+func IsDottedPrefix(s string) bool {
+	if s == "" || !strings.Contains(s, ".") {
+		return false
+	}
+	parts := strings.Split(s, ".")
+	if len(parts) < 2 {
+		return false
+	}
+	for _, seg := range parts {
+		if seg == "" {
+			return false
+		}
+		for i := 0; i < len(seg); i++ {
+			if seg[i] < '0' || seg[i] > '9' {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// HasVersionPrefix 报告版本名 name (可带 jdk- / JDK- 前缀) 是否以 prefix 为段边界前缀。
+// 段边界: 剥去可选 jdk- 前缀后的串以 prefix 开头, 且其后无字符或紧跟 '.' / '+' / '-' / '_',
+// 防止 "21.0.1" 误命中 "21.0.13+9" 或 "21.0" 误命中 "21.01"。
+func HasVersionPrefix(name, prefix string) bool {
+	if name == "" || prefix == "" {
+		return false
+	}
+	cand := strings.TrimSpace(name)
+	cand = strings.TrimPrefix(cand, "jdk-")
+	cand = strings.TrimPrefix(cand, "JDK-")
+	if !strings.HasPrefix(cand, prefix) {
+		return false
+	}
+	if len(cand) == len(prefix) {
+		return true
+	}
+	next := cand[len(prefix)]
+	return next == '.' || next == '+' || next == '-' || next == '_'
+}

@@ -716,4 +716,198 @@ func TestPinInstalledSilent(t *testing.T) {
 			t.Errorf("已装完整版本不应有警告行, 实际输出:\n%s", out)
 		}
 	})
+	t.Run("已装前缀匹配: 原样写入且无警告", func(t *testing.T) {
+		out, rc := runPin(t, "temurin@21.0")
+		if strings.Contains(out, "注意:") {
+			t.Errorf("前缀命中已装版本不应有警告, 实际输出:\n%s", out)
+		}
+		if !strings.Contains(rc, "\ntemurin@21.0\n") || strings.Contains(rc, "temurin@21.0.") {
+			t.Errorf("pin 应原样写入前缀, 实际:\n%s", rc)
+		}
+	})
+}
+
+// === pickKeyword / lts & latest / 前缀回显 ===
+
+func TestPickKeyword(t *testing.T) {
+	tests := []struct {
+		name     string
+		kw       string
+		releases []app.Release
+		want     int
+		wantErr  string
+	}{
+		{
+			name:     "混合 LTS/GA 选最大 LTS",
+			kw:       "lts",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 21, LTS: true}, {Major: 25, LTS: true}, {Major: 26, LTS: false}},
+			want:     25,
+		},
+		{
+			name:     "混合 LTS/GA 选最大 GA (降序输入亦不依赖排序)",
+			kw:       "latest",
+			releases: []app.Release{{Major: 26, LTS: false}, {Major: 25, LTS: true}, {Major: 21, LTS: true}},
+			want:     26,
+		},
+		{
+			name:     "ARM64 仅部分大版本可用 (缺 25 只剩 17 LTS / 23 GA)",
+			kw:       "lts",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 23, LTS: false}},
+			want:     17,
+		},
+		{
+			name:     "ARM64 latest 取 23",
+			kw:       "latest",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 23, LTS: false}},
+			want:     23,
+		},
+		{
+			name:     "仅 LTS 线 (microsoft/graalvm 场景)",
+			kw:       "latest",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 21, LTS: true}},
+			want:     21,
+		},
+		{
+			name:     "无 LTS 版本报错",
+			kw:       "lts",
+			releases: []app.Release{{Major: 22, LTS: false}, {Major: 24, LTS: false}},
+			wantErr:  "没有找到",
+		},
+		{
+			name:     "空清单报错",
+			kw:       "latest",
+			releases: nil,
+			wantErr:  "没有查询到",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := pickKeyword("temurin", tt.kw, tt.releases)
+			if tt.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+					t.Fatalf("pickKeyword = (%d, %v), want err containing %q", got, err, tt.wantErr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外错误: %v", err)
+			}
+			if got != tt.want {
+				t.Errorf("pickKeyword = %d, want %d", got, tt.want)
+			}
+		})
+	}
+}
+
+type kwFakeProvider struct {
+	provider.Base
+	name       string
+	releases   []app.Release
+	availCalls *int
+	lastSpec   *app.VersionSpec
+	resolved   map[string]*app.Asset
+}
+
+func (p kwFakeProvider) Name() string        { return p.name }
+func (p kwFakeProvider) DisplayName() string { return "KW-Fake" }
+func (p kwFakeProvider) Available() ([]app.Release, error) {
+	if p.availCalls != nil {
+		*p.availCalls++
+	}
+	return p.releases, nil
+}
+func (p kwFakeProvider) LatestPatch(int) (*app.Asset, error)    { return nil, nil }
+func (p kwFakeProvider) ListVersions(int) ([]*app.Asset, error) { return nil, nil }
+func (p kwFakeProvider) Resolve(spec app.VersionSpec) (*app.Asset, error) {
+	if p.lastSpec != nil {
+		*p.lastSpec = spec
+	}
+	if a, ok := p.resolved[spec.Version]; ok {
+		return a, nil
+	}
+	return nil, fmt.Errorf("未找到 %s", spec.Version)
+}
+
+func TestResolveRemoteInstall(t *testing.T) {
+	withTempVersions(t)
+	availCalls := 0
+	var lastSpec app.VersionSpec
+	name := "fake-kw-" + t.Name()
+	provider.Register(kwFakeProvider{
+		name:       name,
+		availCalls: &availCalls,
+		lastSpec:   &lastSpec,
+		releases: []app.Release{
+			{Major: 21, LTS: true},
+			{Major: 25, LTS: true},
+			{Major: 26, LTS: false},
+		},
+		resolved: map[string]*app.Asset{
+			"25":          {Distro: name, Major: 25, ReleaseName: "25.0.2+10"},
+			"26":          {Distro: name, Major: 26, ReleaseName: "26.0.1+3"},
+			"21.0":        {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+			"21":          {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+			"21.0.13.1+2": {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+		},
+	})
+
+	t.Run("lts 解析最大 LTS 且二次复用缓存", func(t *testing.T) {
+		captureStdout(t, func() {
+			_, asset, echo, err := resolveRemoteInstall(name + "@lts")
+			if err != nil {
+				t.Fatalf("resolveRemoteInstall(lts): %v", err)
+			}
+			if lastSpec.Version != "25" || asset.ReleaseName != "25.0.2+10" {
+				t.Errorf("lastSpec=%+v asset=%+v", lastSpec, asset)
+			}
+			if echo != "lts → 25.0.2+10（"+name+"）" {
+				t.Errorf("echo = %q", echo)
+			}
+			// 第二次查 latest 应复用刚才回填进 available-cache.json 的骨架表
+			_, asset2, echo2, err := resolveRemoteInstall(name + "@latest")
+			if err != nil {
+				t.Fatalf("resolveRemoteInstall(latest): %v", err)
+			}
+			if lastSpec.Version != "26" || asset2.ReleaseName != "26.0.1+3" {
+				t.Errorf("latest lastSpec=%+v asset=%+v", lastSpec, asset2)
+			}
+			if echo2 != "latest → 26.0.1+3（"+name+"）" {
+				t.Errorf("echo2 = %q", echo2)
+			}
+		})
+		if availCalls != 1 {
+			t.Errorf("Available 调用次数 = %d, want 1 (第二次应命中缓存)", availCalls)
+		}
+	})
+
+	t.Run("点分前缀回显而纯大版本与精确版本不回显", func(t *testing.T) {
+		captureStdout(t, func() {
+			_, _, echoPrefix, err := resolveRemoteInstall(name + "@21.0")
+			if err != nil || echoPrefix != "21.0 → 21.0.13.1+2（"+name+"）" {
+				t.Errorf("前缀回显 = (%q, %v)", echoPrefix, err)
+			}
+			_, _, echoMajor, err := resolveRemoteInstall(name + "@21")
+			if err != nil || echoMajor != "" {
+				t.Errorf("纯大版本不应产生回显 = (%q, %v)", echoMajor, err)
+			}
+			_, _, echoExact, err := resolveRemoteInstall(name + "@21.0.13.1+2")
+			if err != nil || echoExact != "" {
+				t.Errorf("精确版本不应产生回显 = (%q, %v)", echoExact, err)
+			}
+		})
+	})
+
+	t.Run("temurin-ea 拒绝 lts 与 latest", func(t *testing.T) {
+		if _, err := provider.Get("temurin-ea"); err != nil {
+			provider.Register(kwFakeProvider{name: "temurin-ea"})
+		}
+		for _, kw := range []string{"lts", "latest"} {
+			captureStdout(t, func() {
+				_, _, _, err := resolveRemoteInstall("temurin-ea@" + kw)
+				if err == nil || !strings.Contains(err.Error(), "不支持") {
+					t.Errorf("temurin-ea@%s 应报错不支持, got %v", kw, err)
+				}
+			})
+		}
+	})
 }

@@ -33,6 +33,7 @@ The installer and the portable zip are on [Releases](https://github.com/BaixuanZ
 
 ```bash
 jvm install 21              # latest Temurin JDK 21
+jvm install 21.0            # dotted numeric prefixes and lts / latest keywords are also accepted
 jvm use 21                  # switch; the current terminal updates immediately
 jvm install corretto@21     # another distribution, written as distro@version
 ```

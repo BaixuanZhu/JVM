@@ -9,6 +9,11 @@
 
 ### 新增
 
+- `install` / `use` / `exec` 新增**点分数字前缀匹配**（如 `21.0`、`21.0.13`）：精确与宽松写法
+  落空后按段边界取语义最新版本，`uninstall`、`update` 与本地 zip 安装仍要求精确或大版本。
+- `install` 新增 `lts` 与 `latest` 关键字（如 `jvm install lts`、`jvm install corretto@lts`），
+  基于 foojay `term_of_support` 并复用本地查询缓存，命中前缀或关键字时回显 `输入 → 最终版本（发行版）`；
+  `use` / `exec` / `pin` 拒绝关键字并引导使用 `jvm install`。
 - 所有子命令支持 `-h` / `--help` 与 `jvm help <命令>` 查看各自的语法、选项与示例（`--` 之后参数如
   `jvm exec 17 -- java --help` 不拦截）；帮助路径不触发网络请求与任何本地状态变更。
 - `uninstall` 新增 `remove` 别名（与既有 `rm` 并列）；`jvm help` 正式列出 `ls`、`rm`、`remove` 别名，

@@ -44,18 +44,82 @@ func Install(args []string) {
 }
 
 // installRemote 走 provider 查询 + 下载的常规安装链路。
+// 支持纯大版本、完整版本、点分数字前缀与 lts/latest 关键字。
 func installRemote(arg string) {
-	spec, err := app.ParseVersionSpec(arg)
+	p, asset, echo, err := resolveRemoteInstall(arg)
 	if err != nil {
 		app.Fail(err.Error())
+	}
+	if echo != "" {
+		fmt.Println(echo)
+	}
+	if err := jdk.Install(asset, p.Name()); err != nil {
+		app.Fail(err.Error())
+	}
+}
+
+// resolveRemoteInstall 完成 install 的输入解析、关键字替换 (经 available-cache.json 复用
+// 大版本列表)、provider.Resolve 与前缀/关键字命中回显生成。拆出便于 fake provider 单测。
+func resolveRemoteInstall(arg string) (provider.Provider, *app.Asset, string, error) {
+	spec, err := app.ParseVersionSpec(arg)
+	if err != nil {
+		return nil, nil, "", err
 	}
 	p, err := provider.Get(spec.Distro)
 	if err != nil {
-		app.Fail(err.Error())
+		return nil, nil, "", err
 	}
-	if err := jdk.InstallVersion(p, spec); err != nil {
-		app.Fail(err.Error())
+
+	origVersion := strings.TrimSpace(spec.Version)
+	kw, isKW := isInstallKeyword(origVersion)
+	fmt.Printf("正在查询 %s %s ...\n", p.DisplayName(), origVersion)
+
+	if isKW {
+		if p.Name() == "temurin-ea" {
+			return nil, nil, "", fmt.Errorf("%s 是早期访问预览版 (非 GA/LTS), 不支持 %s 关键字, 请指定具体大版本号 (例如 jvm available %s)",
+				p.DisplayName(), kw, p.Name())
+		}
+		releases, err := availableReleases(p, true)
+		if err != nil {
+			return nil, nil, "", fmt.Errorf("查询可用版本失败: %w", err)
+		}
+		major, err := pickKeyword(p.Name(), kw, releases)
+		if err != nil {
+			return nil, nil, "", err
+		}
+		spec.Version = itoa(major)
 	}
+
+	asset, err := p.Resolve(spec)
+	if err != nil {
+		return nil, nil, "", err
+	}
+	echo := ""
+	if (isKW || app.IsDottedPrefix(origVersion)) && origVersion != asset.ReleaseName {
+		echo = fmt.Sprintf("%s → %s（%s）", origVersion, asset.ReleaseName, p.Name())
+	}
+	return p, asset, echo, nil
+}
+
+// pickKeyword 从大版本清单中为 "lts" / "latest" 选出目标大版本号 (取最大者, 不假定输入顺序)。
+// 纯函数, 便于表驱动测试。
+func pickKeyword(distro, kw string, releases []app.Release) (int, error) {
+	if len(releases) == 0 {
+		return 0, fmt.Errorf("没有查询到 %s 的可用版本", distro)
+	}
+	best := 0
+	for _, r := range releases {
+		if kw == "lts" && !r.LTS {
+			continue
+		}
+		if r.Major > best {
+			best = r.Major
+		}
+	}
+	if best == 0 {
+		return 0, fmt.Errorf("没有找到 %s 的 LTS 版本", distro)
+	}
+	return best, nil
 }
 
 // installFromZip 从本地 zip 安装: distro 仍须是已注册发行版 (保持目录命名与
@@ -152,10 +216,13 @@ func Pin(arg string) {
 		distro, ver := junction.SplitDistro(filepath.Base(t))
 		arg = distro + "@" + ver
 	} else {
-		// 有参: 先校验是合法 spec, 不写脏文件
+		// 有参: 先校验是合法 spec (且非 install 专用关键字), 不写脏文件
 		spec, err := app.ParseVersionSpec(arg)
 		if err != nil {
 			app.Fail("无效的版本号: " + err.Error())
+		}
+		if err := rejectInstallKeyword(spec); err != nil {
+			app.Fail(err.Error())
 		}
 		// 未装校验 (与 use 同规则: 纯大版本取组内最新 / 完整版本精确),
 		// 失败只警告不阻断 —— .jvmrc 生效 (use) 前先装即可
@@ -992,7 +1059,8 @@ func Uninstall(args []string) {
 		return
 	}
 
-	dir, err := junction.ResolveVersion(spec.Distro, spec.Version)
+	// uninstall 必须精确匹配 (大版本号或完整版本号), 不接受点分前缀以免误删多个版本
+	dir, err := junction.ResolveVersionExact(spec.Distro, spec.Version)
 	if err != nil {
 		app.Fail(err.Error())
 	}

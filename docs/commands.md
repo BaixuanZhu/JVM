@@ -10,6 +10,8 @@ Every subcommand accepts `-h` / `--help` (or `jvm help <command>`) to print its 
 
 ```bash
 jvm install 21                  # latest Temurin JDK 21 (default distribution)
+jvm install 21.0                # dotted prefix: install latest 21.0.x patch (prints resolved version)
+jvm install lts                 # latest LTS major of the default distro (use latest for newest GA)
 jvm install corretto@21         # Amazon Corretto 21
 jvm install microsoft@21        # Microsoft Build of OpenJDK 21
 jvm install zulu@21             # Azul Zulu 21
@@ -23,6 +25,7 @@ jvm install 21.0.12+8           # exact Temurin version, build number included
 jvm install temurin@21.0.5+11 D:\jdk.zip   # from a local zip — no network at all
 
 jvm use 21                      # switch to 21 (latest patch in that major)
+jvm use 21.0                    # dotted prefix: switch to newest installed 21.0.x
 jvm use corretto@21             # switch to Corretto 21
 jvm use                         # no argument: read .jvmrc from the current directory
 
@@ -108,7 +111,7 @@ When several coexist, precedence is `.jvmrc` > `.java-version` > `.tool-versions
 
 sdkman vendor suffixes map automatically: `-tem` → temurin, `-amzn` → corretto, `-ms` → microsoft, `-zul` → zulu, `-librca` → liberica, `-graal` → graalvm.
 
-These ecosystems usually omit the build number, so jvm falls back to the newest installed version within the same major when an exact match fails. `.jvmrc` and CLI arguments are unaffected — they stay strict.
+These ecosystems usually omit the build number, so jvm falls back to the newest installed version within the same major when exact and dotted-prefix matching both miss. `.jvmrc` and CLI arguments support majors, dotted numeric prefixes (without falling back across minor releases) and full versions; `lts` / `latest` keywords are restricted to `jvm install`.
 
 `jvm pin` only ever writes `.jvmrc`; it does not touch other tools' files.
 

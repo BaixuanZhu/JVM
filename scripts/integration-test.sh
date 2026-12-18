@@ -358,8 +358,17 @@ expect "outdated 缓存命中说明" "缓存结果"
 # 生命周期联动 (cmd/cache_zip.go): uninstall -y 默认保留 → 重装命中缓存 →
 # update 顺带删旧 zip。21.0.2+13 是 Temurin 的历史 GA 版本, foojay 的列表里长期有
 # 这个包 (不是 21 线的最新 patch)。
-run "15a. install temurin@21.0.2+13 (旧 patch, 落缓存 zip)" install temurin@21.0.2+13
+# 15a 顺带验证点分前缀安装 (temurin@21.0.2 -> 21.0.2+13 + 回显), 复用同一旧 patch 不额外下载。
+run "15a. install temurin@21.0.2 (点分前缀解析 + 回显, 落缓存 zip)" install temurin@21.0.2
+expect "前缀解析回显" "21.0.2 → 21.0.2+13"
 expect "旧 patch 安装完成" "安装完成"
+
+run "15a-prefix-use. use temurin@21.0.2 (点分前缀匹配已装版本)" use temurin@21.0.2
+expect "前缀 use 切换成功" "21.0.2+13"
+run "15a-prefix-exec. exec temurin@21.0.2 -- java -version (点分前缀)" exec temurin@21.0.2 -- java -version
+expect "前缀 exec 输出版本" "version"
+run_fail "15a-prefix-uninstall. uninstall 拒绝点分前缀" uninstall temurin@21.0.2 -y
+expect "前缀 uninstall 提示未找到" "没有找到"
 
 # -y 跳过询问且默认保留缓存 zip (脚本路径的保守默认): zip 留存是下一步
 # "重装命中缓存" 的前提。
@@ -692,6 +701,15 @@ run_fail "34g. uninstall --all 组已空" uninstall zulu@21 --all -y
 expect "提示组不存在" "没有安装"
 run_fail "34h. uninstall --all 拒绝完整版本号" uninstall zulu@21.0.1 --all
 expect "提示只接受大版本号" "--all 只接受大版本号"
+
+# --- lts / latest 关键字 (仅限 install) ---
+run_fail "34i. install temurin-ea@latest 被拒绝" install temurin-ea@latest
+expect "提示 EA 不支持关键字" "不支持"
+run_fail "34j. use lts 被拒绝" use lts
+expect "提示仅限 jvm install" "只能用于 jvm install"
+run "34k. install temurin@lts (取最新 LTS 大版本 + 回显)" install temurin@lts
+expect "lts 回显解析结果" "lts → "
+expect "lts 安装完成" "安装完成"
 
 # ARM64 下载链路: amd64 runner 只验证到 install/校验/解压, 不跑 java -version (aarch64 二进制在
 # amd64 跑不了)。提供 Windows ARM64 包的四个发行版各装一个大版本, 校验和按各家的官方来源取: temurin
