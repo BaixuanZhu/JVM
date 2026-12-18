@@ -1,4 +1,0 @@
-{"file": ".trellis/spec/backend/index.md", "reason": "后端规范索引与文档语言约定（代码注释与 CLI 文案均为中文）"}
-{"file": ".trellis/spec/guides/index.md", "reason": "改动前检查清单与跨层思考提示"}
-{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "命令表 / 用法文案 / 选项解析要避免多份实现互相漂移"}
-{"file": ".trellis/spec/backend/query-cache.md", "reason": "镜像与查询缓存的关系（可选参考）"}

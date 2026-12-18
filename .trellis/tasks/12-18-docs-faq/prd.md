@@ -20,7 +20,7 @@
    - IDE（IntelliJ / VS Code / Eclipse）里怎么指向 `~/.jvm/current`，或用 `jvm home` 取路径；
    - 杀软 / Defender 拦截 junction 或 `jvm.exe` 怎么办；
    - 公司代理：`HTTPS_PROXY` 是否生效（实施时先在代码里确认 `app` 的 HTTP 客户端是否读环境代理，**如实写**，不能凭印象）；
-   - 镜像：默认 Temurin 走清华 TUNA、怎么关（`mirror = "none"`）；文案由 `mirror-default` 的决策提供；
+   - 镜像：默认 Temurin 走清华 TUNA、怎么关（`mirror = "none"`）；默认就是走清华镜像（2026-12-18 用户决定保持），镜像不可用时会自动回退官方源，如实写明即可；
    - CMD 为什么不会即时生效；
    - 「装好了但 `java -version` 还是旧的」排查步骤（`jvm doctor` / PATH 顺序 / 重开终端）；
    - 多个 JDK 同时存在时怎么看当前用的是哪个（`jvm current` / `jvm home`）。
