@@ -691,7 +691,7 @@ expect "current 链接 ✗" "尚未选定"
 run_fail "28a. doctor --strict 存在问题返回退出码 1" doctor --strict
 expect "strict 输出仍包含诊断明细" "尚未选定"
 run_fail "28b. doctor --strict --json 返回退出码 1 且含 JSON 字段" doctor --strict --json
-expect "strict+json 含 ok: false" '"ok": false'
+expect "strict+json 含 ok:false" '"ok":false'
 
 # --fix -y 会顺带补写 runner 的 shell profile (集成项原本关自举不写, 这里是有意
 # 验证修复动作) 与注册表 JAVA_HOME/用户 PATH —— runner 一次性, 可接受。
