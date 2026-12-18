@@ -58,17 +58,23 @@ type profileItem struct {
 	path  string // profile 文件路径
 }
 
-// Run 执行全部检查并打印诊断报告。fix 为 true 时 (--fix) 对失败项执行自动修复,
-// assumeYes 为 true 时 (-y) 跳过残留清理的逐条确认 (供脚本调用)。jsonOut 为
-// true 时 (--json) 以 JSON 输出机器可读报告 (与 --fix 互斥, 由调用方校验)。
-// installDir 是 config.toml 的 install_dir 值 (空 = 未配置), 用于检测
-// 数据目录重定向后旧默认目录的残留版本 (只提示, 不自动搬迁)。
-func Run(fix, assumeYes, jsonOut bool, installDir string) {
-	if !jsonOut {
-		fmt.Println("jvm 环境诊断")
-		fmt.Println(strings.Repeat("─", 40))
-	}
+// Options 控制 doctor 诊断与修复行为。
+type Options struct {
+	Fix        bool   // --fix / -f: 对可修失败项执行自动修复
+	AssumeYes  bool   // -y / --yes: 配合 --fix 跳过残留删除确认
+	JSON       bool   // --json / -j: 输出机器可读报告 (与 Fix 互斥)
+	Strict     bool   // --strict: 存在未通过检查项时以退出码 1 结束 (--fix 时先修复再复检)
+	InstallDir string // config.toml 的 install_dir (空 = 未配置)
+}
 
+// Run 执行全部检查并打印诊断报告; Strict 开启且存在未通过项时以退出码 1 结束。
+func Run(opts Options) {
+	if code := runWith(opts, collectChecks, applyFixes); code != 0 {
+		os.Exit(code)
+	}
+}
+
+func collectChecks(installDir string) ([]check, string) {
 	// 从真实全局状态读取检查所需输入
 	javaHome, _ := env.ReadUserEnv("JAVA_HOME")
 	regPath, _ := env.ReadUserEnv("PATH")
@@ -103,10 +109,29 @@ func Run(fix, assumeYes, jsonOut bool, installDir string) {
 		checkRegistryPathResidue(regPath, paths.CurrentLink),
 		checkCache(paths.CacheDir),
 	}
+	return checks, regPath
+}
 
+func countFailed(checks []check) int {
+	n := 0
+	for _, c := range checks {
+		if !c.ok {
+			n++
+		}
+	}
+	return n
+}
+
+func runWith(opts Options, collect func(string) ([]check, string), fixFn func([]check, bool, string)) int {
+	if !opts.JSON {
+		fmt.Println("jvm 环境诊断")
+		fmt.Println(strings.Repeat("─", 40))
+	}
+
+	checks, regPath := collect(opts.InstallDir)
 	var failed []check
 	for _, c := range checks {
-		if !jsonOut {
+		if !opts.JSON {
 			printCheck(c)
 		}
 		if !c.ok {
@@ -114,22 +139,39 @@ func Run(fix, assumeYes, jsonOut bool, installDir string) {
 		}
 	}
 
-	// --json: 输出机器可读报告即止 (退出码与人类模式一致, 恒 0 —— doctor 是诊断
-	// 报告不是断言; CI 想按结果分岐应读 ok 字段而非退出码)
-	if jsonOut {
+	// --json: 先写纯净 JSON 到 stdout; 开启 --strict 且存在失败项时返回非零退出码
+	if opts.JSON {
 		app.PrintJSON(checksToReport(checks))
-		return
+		if opts.Strict && len(failed) > 0 {
+			return 1
+		}
+		return 0
 	}
 
 	fmt.Println(strings.Repeat("─", 40))
 	switch {
 	case len(failed) == 0:
 		fmt.Println("所有检查通过, 环境配置正常。")
-	case fix:
-		applyFixes(failed, assumeYes, regPath)
+		return 0
+	case opts.Fix:
+		fixFn(failed, opts.AssumeYes, regPath)
+		if opts.Strict {
+			// 修复后静默复检判定退出码, 不重复打印整套 14 项列表
+			rechecks, _ := collect(opts.InstallDir)
+			if rem := countFailed(rechecks); rem > 0 {
+				fmt.Printf("\n严格模式: 修复后仍有 %d 项检查未通过。\n", rem)
+				return 1
+			}
+			fmt.Println("\n严格模式: 复检全部通过。")
+		}
+		return 0
 	default:
 		fmt.Printf("发现 %d 个问题 (见上方 ✗ 项的修复建议)。\n", len(failed))
 		fmt.Println("运行 jvm doctor --fix 可自动修复部分问题。")
+		if opts.Strict {
+			return 1
+		}
+		return 0
 	}
 }
 

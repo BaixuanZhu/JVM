@@ -9,6 +9,8 @@
 
 ### 新增
 
+- `doctor` 新增 `--strict` 参数：存在未通过检查项时以退出码 `1` 结束，适合 CI / 脚本门禁；支持与
+  `--json`（输出纯净 JSON 后退出 `1`）及 `--fix`（先修复并静默复检后再按复检结果判定退出码）组合。
 - `use` 新增终端会话级切换：`jvm use <版本> --session` 仅在当前 PowerShell / Git Bash 会话临时切换
   `JAVA_HOME` / `PATH`（经环境变量 `JVM_SESSION_HOME` 传递，子进程可继承，不改全局 `current` junction
   与注册表）；`jvm use --reset` 退出覆盖并恢复全局版本。`current`、`exec`（无参兜底按 `.jvmrc` >

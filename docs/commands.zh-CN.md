@@ -61,6 +61,7 @@ jvm cache clean             # 清空下载缓存
 jvm cache clean --older-than 30d   # 只清修改于 30 天前的文件
 jvm doctor                  # 14 项诊断：PATH、junction、JAVA_HOME、集成、残留
 jvm doctor --fix            # 诊断并修复可修项（-y 跳过逐条确认）
+jvm doctor --strict         # 存在未通过项时以退出码 1 结束（可配 --json / --fix，适合 CI）
 ```
 
 ## 机器可读输出

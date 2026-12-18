@@ -509,6 +509,66 @@ func TestSubcommandHelp_CLI(t *testing.T) {
 			t.Errorf("use --reset 无集成应报错: code=%d stderr=%q", code, stderr)
 		}
 	})
+
+	t.Run("doctor --strict 存在问题时返回退出码 1 且 --json 输出纯净", func(t *testing.T) {
+		code, stdout, stderr := runZeroNet(t, false, "doctor", "--strict")
+		if code != 1 || stderr != "" || !strings.Contains(stdout, "发现") {
+			t.Errorf("doctor --strict: code=%d stderr=%q stdout=%q", code, stderr, stdout)
+		}
+		code, stdout, stderr = runZeroNet(t, false, "doctor", "--strict", "--json")
+		if code != 1 || stderr != "" {
+			t.Errorf("doctor --strict --json: code=%d stderr=%q stdout=%q", code, stderr, stdout)
+		}
+		var rep struct {
+			OK     bool `json:"ok"`
+			Checks []struct {
+				Name string `json:"name"`
+			} `json:"checks"`
+		}
+		if err := json.Unmarshal([]byte(stdout), &rep); err != nil {
+			t.Fatalf("stdout 非合法 JSON: %v\n%q", err, stdout)
+		}
+		if rep.OK || len(rep.Checks) == 0 {
+			t.Errorf("rep 异常: %+v", rep)
+		}
+	})
+}
+
+func TestParseDoctorArgs(t *testing.T) {
+	tests := []struct {
+		name     string
+		args     []string
+		wantFix  bool
+		wantYes  bool
+		wantJSON bool
+		wantStr  bool
+		wantErr  bool
+	}{
+		{"无参", nil, false, false, false, false, false},
+		{"strict", []string{"--strict"}, false, false, false, true, false},
+		{"strict + json", []string{"--strict", "-j"}, false, false, true, true, false},
+		{"strict + fix + yes", []string{"--fix", "-y", "--strict"}, true, true, false, true, false},
+		{"fix 与 json 互斥", []string{"--fix", "--json"}, false, false, false, false, true},
+		{"未知选项报错", []string{"--unknown"}, false, false, false, false, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := parseDoctorArgs(tt.args)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("期望报错, got %+v", got)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外报错: %v", err)
+			}
+			if got.Fix != tt.wantFix || got.AssumeYes != tt.wantYes || got.JSON != tt.wantJSON || got.Strict != tt.wantStr {
+				t.Errorf("got %+v, want fix=%v yes=%v json=%v strict=%v",
+					got, tt.wantFix, tt.wantYes, tt.wantJSON, tt.wantStr)
+			}
+		})
+	}
 }
 
 func TestParseUseArgs(t *testing.T) {

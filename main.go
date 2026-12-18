@@ -177,21 +177,12 @@ func commandHandlers() map[string]commandHandler {
 			cmd.Exec(args)
 		},
 		"doctor": func(args []string, cfg config.Config) {
-			fix, assumeYes, jsonOut := false, false, false
-			for _, a := range args {
-				switch a {
-				case "--fix", "-f":
-					fix = true
-				case "-y", "--yes":
-					assumeYes = true
-				case "--json", "-j":
-					jsonOut = true
-				}
+			opts, err := parseDoctorArgs(args)
+			if err != nil {
+				app.Fail(err.Error())
 			}
-			if fix && jsonOut {
-				app.Fail("--fix 与 --json 不能同时使用 (--fix 是修复动作, --json 是只读报告)")
-			}
-			doctor.Run(fix, assumeYes, jsonOut, cfg.InstallDir)
+			opts.InstallDir = cfg.InstallDir
+			doctor.Run(opts)
 		},
 		"init": func(args []string, _ config.Config) {
 			shell.InitDispatch(args)
@@ -209,6 +200,29 @@ func commandHandlers() map[string]commandHandler {
 			usage()
 		},
 	}
+}
+
+// parseDoctorArgs 解析 jvm doctor 命令行标志并校验 --fix 与 --json 互斥。
+func parseDoctorArgs(args []string) (doctor.Options, error) {
+	var opts doctor.Options
+	for _, a := range args {
+		switch a {
+		case "--fix", "-f":
+			opts.Fix = true
+		case "-y", "--yes":
+			opts.AssumeYes = true
+		case "--json", "-j":
+			opts.JSON = true
+		case "--strict":
+			opts.Strict = true
+		default:
+			return doctor.Options{}, fmt.Errorf("%s", app.CommandUsageError("doctor"))
+		}
+	}
+	if opts.Fix && opts.JSON {
+		return doctor.Options{}, fmt.Errorf("--fix 与 --json 不能同时使用 (--fix 是修复动作, --json 是只读报告)")
+	}
+	return opts, nil
 }
 
 // parseUseArgs 解析 jvm use 的标志与版本参数: 支持 --auto / --session / --reset,

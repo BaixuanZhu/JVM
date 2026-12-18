@@ -61,6 +61,7 @@ jvm cache clean             # empty the cache
 jvm cache clean --older-than 30d   # only files modified more than 30 days ago
 jvm doctor                  # 14 checks: PATH, junction, JAVA_HOME, integration, leftovers
 jvm doctor --fix            # diagnose and repair what can be repaired (-y skips prompts)
+jvm doctor --strict         # exit 1 if any check fails (combines with --json or --fix for CI)
 ```
 
 ## Machine-readable output

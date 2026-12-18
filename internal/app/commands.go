@@ -235,19 +235,21 @@ var commandRegistry = []CommandDef{
 	},
 	{
 		Name:    "doctor",
-		Args:    "[--fix] [--json]",
+		Args:    "[--fix] [--strict] [--json]",
 		Summary: "诊断环境配置 (--fix 自动修复可修项)",
 		UsageLines: []string{
-			"jvm doctor [--fix [-y]] [--json]",
+			"jvm doctor [--fix [-y]] [--strict] [--json]",
 		},
 		Options: []OptionDef{
 			{"-f, --fix", "自动修复可修的环境与残留问题 (与 --json 互斥)"},
 			{"-y, --yes", "配合 --fix 跳过逐条删除确认"},
+			{"--strict", "存在未通过检查项时以退出码 1 结束 (配合 --fix 时先修复再复检)"},
 			{"-j, --json", "以机器可读 JSON 输出诊断报告 (与 --fix 互斥)"},
 		},
 		Examples: []ExampleDef{
 			{"jvm doctor", "执行 14 项环境诊断"},
 			{"jvm doctor --fix -y", "自动修复可修项并清理残留"},
+			{"jvm doctor --strict", "存在异常时返回非零退出码 (CI 门禁)"},
 			{"jvm doctor --json", "输出 JSON 诊断报告"},
 		},
 	},
