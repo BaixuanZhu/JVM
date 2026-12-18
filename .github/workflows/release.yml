@@ -174,7 +174,7 @@ jobs:
             -p jvm-windows-amd64.zip -p checksums.txt -p jvm-windows-amd64-setup.exe \
             -D release-dist
           (cd release-dist && grep -E ' jvm-windows-amd64\.zip$' checksums.txt | sha256sum -c -)
-          unzip -q -o release-dist/jvm-windows-amd64.zip -d dist/amd64
+          powershell.exe -NoProfile -Command "Expand-Archive -LiteralPath 'release-dist/jvm-windows-amd64.zip' -DestinationPath 'dist/amd64' -Force"
           ls -l dist/amd64 release-dist
 
       - name: 集成测试 (被测二进制是预发布包里的 jvm.exe)
