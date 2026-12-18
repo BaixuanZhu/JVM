@@ -221,3 +221,42 @@ M2+M3 合并任务由主会话直接写完（不派子代理）：注册 foojay 
 
 - 用户试用 v0.19.0-beta.1；反馈的问题修完后打正式版 v0.19.0（CHANGELOG 的 beta 段落并入正式段落）
 - 本地分支 feat/foojay-switch 已合并，可删
+
+
+## Session 4: 为 jvm.exe 与安装器嵌入自定义图标
+<!-- trellis-session: v=2 fp=1bae1b44e6a5bd13 -->
+
+**Date**: 2026-12-18
+**Task**: 为 jvm.exe 与安装器嵌入自定义图标
+**Branch**: `main`
+
+### Summary
+
+用户反馈 Windows 搜索与资源管理器中 jvm.exe/uninstall.exe 无自定义图标。新增原创多尺寸 installer/jvm.ico（蓝色玻璃渐变 + 白色终端提示符），用 go-winres v0.3.3 生成 amd64/arm64 资源对象提交入库由 Go 自动链接，NSIS 安装器与卸载程序复用同一图标；按用户选择最终采用方案 A 玻璃渐变风格，并同步测试、文档与发布规范。
+
+### Main Changes
+
+- installer/jvm.ico 与根目录 rsrc_windows_{amd64,arm64}.syso：嵌入图标资源，make winres 可重新生成
+- installer/jvm.nsi：MUI_ICON/MUI_UNICON 指向同款图标，setup.exe 与 uninstall.exe 生效
+- icon_test.go 校验图标结构与资源对象；Makefile、AGENTS.md、CHANGELOG.md、release-pipeline spec 同步
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `1fb7345` | feat(build): 为 jvm.exe 与安装器嵌入自定义图标 |
+| `6964bab` | docs(task): 记录 exe-icon 任务的规划与复核材料 |
+| `3d6d88b` | feat(build): 图标改为玻璃渐变风格 |
+
+### Testing
+
+- [OK] go fmt / go vet / go test ./... 全过
+- [OK] 双架构 make build/build-dist、make installer 与 GoReleaser snapshot 全过；go-winres extract 校验 jvm.exe/setup.exe 图标与源 ICO 一致
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 新版本发布后重装新版安装器或 jvm upgrade 即可看到新图标
