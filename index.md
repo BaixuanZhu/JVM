@@ -55,12 +55,12 @@ title: 首页
     <div class="quickstart-grid">
       <div class="quickstart-step fade-in">
         <div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h3>安装 JDK</h3></div>
-        <p>默认安装 Temurin 21 的最新 GA 版本。</p>
+        <p>默认安装 Temurin 21 的最新 GA 版本；加 <code>--use</code> 安装后立即切换。</p>
         <div class="quickstart-command"><code id="quick-install">jvm install 21</code><button class="copy-btn" data-copy="#quick-install" aria-live="polite">复制</button></div>
       </div>
       <div class="quickstart-step fade-in">
         <div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h3>切换版本</h3></div>
-        <p>当前终端与新终端都会使用 JDK 21。</p>
+        <p>当前终端与新终端都会使用 JDK 21；只在当前终端临时切换用 <code>--session</code>。</p>
         <div class="quickstart-command"><code id="quick-use">jvm use 21</code><button class="copy-btn" data-copy="#quick-use" aria-live="polite">复制</button></div>
       </div>
       <div class="quickstart-step fade-in">
@@ -83,12 +83,12 @@ title: 首页
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">🌐</div>
         <h3>多发行版，一键安装</h3>
-        <p><code>jvm install 21</code> 安装最新 GA 版本；Temurin / Corretto / Microsoft / Zulu / Liberica / GraalVM / Dragonwell / Kona / Semeru 十家随心选，下载自动校验。</p>
+        <p><code>jvm install 21</code> / <code>lts</code> / <code>21.0</code> 都能一步到位；Temurin / Corretto / Microsoft / Zulu / Liberica / GraalVM / Dragonwell / Kona / Semeru 十家随心选，下载自动校验。</p>
       </div>
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">🔄</div>
         <h3>秒级切换</h3>
-        <p><code>jvm use 21</code> 基于 Windows junction 切换，当前终端即时生效，新终端也无需刷新环境变量。</p>
+        <p><code>jvm use 21</code> 基于 Windows junction 切换，当前终端即时生效；<code>jvm use 17 --session</code> 可只在当前终端临时切换，不动全局。</p>
       </div>
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">📄</div>
@@ -103,12 +103,12 @@ title: 首页
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">💾</div>
         <h3>缓存与离线</h3>
-        <p>安装包缓存让重装免重下，<code>available</code> 结果缓存 10 分钟；内网环境还能直接安装本地 zip 包。</p>
+        <p>安装包缓存让重装免重下，<code>available</code> 结果缓存 10 分钟；<code>list --size</code> 查看磁盘占用，内网环境还能直接安装本地 zip 包。</p>
       </div>
       <div class="feature-card fade-in">
         <div class="icon" aria-hidden="true">🤖</div>
         <h3>脚本与 CI 友好</h3>
-        <p>只读命令支持 <code>--json</code>，<code>home</code> 单行打印 JAVA_HOME；<code>jvm exec 17 -- mvn test</code> 不动全局即可验证多版本。</p>
+        <p>只读命令支持 <code>--json</code>，<code>home</code> 单行打印 JAVA_HOME，<code>current --short</code> 适合提示符；<code>doctor --strict</code> 可直接做 CI 门禁，<code>jvm exec 17 -- mvn test</code> 不动全局验证多版本。</p>
       </div>
     </div>
   </div>
@@ -173,7 +173,7 @@ title: 首页
       </div>
     </div>
 
-    <p class="distro-note fade-in">精确版本同样支持：<code>jvm install 21.0.12+8</code>；内网环境可装本地 zip：<code>jvm install temurin@21.0.5+11 D:\jdk.zip</code><br>
+    <p class="distro-note fade-in">精确版本同样支持：<code>jvm install 21.0.12+8</code>；也支持点分前缀（<code>21.0</code>）与 <code>lts</code> / <code>latest</code> 关键字，<code>jvm install 21 --use</code> 安装后立即切换；内网环境可装本地 zip：<code>jvm install temurin@21.0.5+11 D:\jdk.zip</code><br>
     ARM64 设备自动下载 ARM64 版 JDK（Microsoft / Liberica / Zulu 覆盖较全，Temurin 部分版本；Corretto / GraalVM / Dragonwell / Kona / Semeru 官方暂无 Windows ARM64 构建）。<br>
     <a href="{{ '/docs/distros/' | relative_url }}">查看完整发行版与 ARM64 支持矩阵 →</a></p>
   </div>

@@ -4,6 +4,27 @@ description: jvm 各版本变更记录。
 layout: docs
 ---
 
+## [0.20.0] - 2026-12-18
+
+### 新增
+- **`jvm install --use` / `-u`**：安装完成（或目标版本已安装）后立即全局切换并刷新当前终端，远程与本地 zip 安装均可（Shell 集成升级至 v5，补全升级至 v14）。
+- **`jvm list --size`**：表格新增各已装版本的磁盘占用与合计体积，`--json` 输出追加 `size_bytes` 字段（不传 `--size` 时输出不变）；`jvm uninstall` 删除确认同步提示预计释放的磁盘体积，组删除按行标注占用。
+- **`jvm current --short` / `-s`**：快速模式不启动 `java.exe`，仅输出单行版本标识（如 `temurin-21.0.8+7`，会话覆盖时优先输出会话版本）；无当前版本时写 stderr 并以退出码 `1` 结束，适合提示符与脚本。
+- **关闭启动更新检查**：`~/.jvm/config.toml` 新增 `update_check`（默认 `true`），或临时用环境变量 `JVM_NO_UPDATE_CHECK=1` 关闭；stderr 不是交互终端时以及 `version` / `help` / `home` / `exec` / `completion` / `init` / `use --auto` 自动跳过检查。
+- **`jvm doctor --strict`**：存在未通过项时以退出码 `1` 结束，适合 CI / 脚本门禁；可与 `--json`（输出纯净 JSON 后退出 `1`）及 `--fix`（修复并复检后再判定）组合。
+- **终端会话级切换**：`jvm use <版本> --session` 仅在当前 PowerShell / Git Bash 会话临时切换 `JAVA_HOME` / `PATH`（经 `JVM_SESSION_HOME` 传递，子进程可继承，不改全局 junction 与注册表）；`jvm use --reset` 退出覆盖恢复全局版本。`current`、`exec`（无参兜底按 `.jvmrc` > `JVM_SESSION_HOME` > `current`）与 `doctor` 均已适配，Shell 集成升级至 v4。
+- **`jvm home <版本>`**：打印指定已安装版本的真实根目录，不动全局状态。
+- **点分数字前缀匹配**：`jvm install` / `use` / `exec` 支持 `21.0`、`21.0.13` 等写法，精确与宽松匹配落空后按段边界取语义最新版本（`uninstall`、`update` 与本地 zip 安装仍要求精确或大版本）。
+- **`lts` / `latest` 关键字**：`jvm install lts`、`jvm install corretto@lts` 基于 foojay `term_of_support` 选择版本，复用本地查询缓存并回显 `输入 → 最终版本（发行版）`；`use` / `exec` / `pin` 拒绝关键字并引导使用 `jvm install`。
+- **逐命令帮助**：所有子命令支持 `-h` / `--help` 与 `jvm help <命令>`（`--` 之后的参数如 `jvm exec 17 -- java --help` 不拦截），帮助路径不触发网络请求与状态变更。
+- **`remove` 别名与命令建议**：`jvm uninstall` 新增 `remove` 别名（与既有 `rm` 并列），`jvm help` 正式列出 `ls` / `rm` / `remove` 别名，Tab 补全命令列表与路由同源生成；未知子命令（如 `jvm instal`）按编辑距离与唯一前缀在 stderr 给出「你是不是想: jvm ...」建议。
+
+### 变更
+- **`jvm.exe` 与安装器嵌入自定义图标**：资源管理器、Windows 搜索与「设置 → 应用」的卸载项不再显示系统默认图标；升级后若图标未立即刷新，重启资源管理器或重建图标缓存即可。
+
+### 修复
+- **启动更新检查提示改到 stderr**：启动时的「有新版本」提示不再写进标准输出，不污染 `list` / `available` / `outdated` / `doctor` 的 `--json` 输出与 `jvm home`。
+
 ## [0.19.0] - 2026-12-06
 
 ### 新增

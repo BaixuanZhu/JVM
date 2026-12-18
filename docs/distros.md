@@ -41,6 +41,8 @@ jvm use corretto@21          # 切换到 corretto 21
 ## 版本号写法
 
 - **大版本**：`21` —— 自动取该大版本的最新版本（或最新已装 patch）
+- **点分数字前缀**：`21.0`、`21.0.13` —— `install` / `use` / `exec` 在精确与宽松写法落空后按段边界取语义最新版本；`uninstall`、`update` 与本地 zip 安装仍要求大版本或精确版本号
+- **关键字**：`lts`、`latest` —— 仅 `jvm install` 可用（如 `jvm install lts`、`jvm install corretto@lts`），基于 foojay `term_of_support` 选择版本并回显 `输入 → 最终版本（发行版）`；`use` / `exec` / `pin` 不接受关键字
 - **精确版本**：完整版本号精确匹配。**格式因发行版而异**，用 `jvm available <发行版> -a` 查看；例如 Temurin 是 `21.0.12+8`，Corretto 是 `21.0.12.8.1`，Dragonwell 是 `21.0.13.1.14.2`，Kona 的重建包是 `17.0.4.b2`，Semeru 带 OpenJ9 版本尾巴（如 `21.0.5+11_openj9-0.48.0`）
 
 2026-12 起，Dragonwell / Kona / Semeru 的版本名统一取自发行包文件名，与旧写法的差异（如 Kona `17.0.4.1` → `17.0.4.b2`）属于同一次调整：已安装的旧写法目录在 jvm 升级后首次运行时自动改名；`.jvmrc` 里留着旧写法会报错并提示新写法。
