@@ -34,6 +34,9 @@ const checkInterval = 24 * time.Hour
 // 这个业务概念)。
 var timestampFile = filepath.Join(paths.Root, "update-check.json")
 
+// fetchLatestTag 是 Run 使用的版本查询函数 (默认 app.LatestGitHubTag; 测试可替换以离线验证 Run)。
+var fetchLatestTag tagFetcher = app.LatestGitHubTag
+
 // Run 执行一次静默更新检查。安全可并发调用, 任何错误均静默忽略。
 //
 // 应在 jvm 启动时 (main 的自举链路末尾) 调用, 不阻塞主命令。
@@ -42,13 +45,18 @@ func Run() {
 	defer func() { _ = recover() }()
 
 	check(githubRepo, app.Version, checkInterval, time.Now(),
-		app.LatestGitHubTag, fmt.Printf)
+		fetchLatestTag, printStderr)
+}
+
+// printStderr 把更新提示写到 stderr, 避免污染 --json / jvm home 等供脚本消费的 stdout。
+func printStderr(format string, args ...any) (int, error) {
+	return fmt.Fprintf(os.Stderr, format, args...)
 }
 
 // tagFetcher 查询仓库的最新 tag (注入 app.LatestGitHubTag, 便于测试)。
 type tagFetcher func(repo string) (string, error)
 
-// printer 打印一行提示 (注入 fmt.Printf, 便于测试断言输出)。
+// printer 打印一行提示 (Run 注入 printStderr, 便于测试断言输出)。
 type printer func(format string, args ...any) (int, error)
 
 // check 是 Run 的可测核心: 串联节流→查询→比较→提示→写时间戳。
