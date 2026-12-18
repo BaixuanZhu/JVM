@@ -183,6 +183,9 @@ arch = "aarch64"
 # cd 进含 .jvmrc 的目录自动切换，默认开启
 autoswitch = true
 
+# 启动静默版本检查，默认开启（设为 false 可彻底关闭，不读不写缓存、不请求 GitHub）
+update_check = true
+
 # 把 JDK 存储挪到其他盘。控制面（config.toml、current/、注册表项）留在 ~/.jvm。
 # 已装版本需手动搬过去，jvm doctor 会提示。
 # install_dir = "D:\\jdks"
@@ -194,6 +197,7 @@ autoswitch = true
 $env:JVM_MIRROR = "https://your.mirror/Adoptium"
 $env:JVM_ARCH = "aarch64"
 $env:JVM_AUTOSWITCH = "0"
+$env:JVM_NO_UPDATE_CHECK = "1"
 $env:JVM_INSTALL_DIR = "D:\jdks"
 jvm install 21
 ```

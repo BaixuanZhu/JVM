@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"jvm/internal/app"
+	"jvm/internal/config"
 	"jvm/internal/junction"
 )
 
@@ -59,6 +60,10 @@ func TestHelperUpdateNoticeMain(t *testing.T) {
 	}
 	if sep < 0 {
 		t.Fatalf("缺少参数分隔符 --: %v", os.Args)
+	}
+
+	if os.Getenv("GO_WANT_UPDATE_CHECK_TTY") == "1" {
+		stderrIsTerminal = func() bool { return true }
 	}
 
 	if os.Getenv("GO_WANT_ZERO_NETWORK") == "1" {
@@ -164,18 +169,8 @@ func TestUpdateNotice_DoesNotPolluteStdout(t *testing.T) {
 				if err := json.Unmarshal(stdout, &got); err != nil {
 					t.Fatalf("doctor --json stdout 不是合法 JSON: %v\nstdout=%q", err, stdout)
 				}
-				if len(got.Checks) == 0 {
-					t.Fatalf("doctor --json 未返回任何检查项: %q", stdout)
-				}
-			},
-		},
-		{
-			name: "home",
-			args: []string{"home"},
-			checkOut: func(t *testing.T, home string, stdout []byte) {
-				want := filepath.Join(home, "current")
-				if got := strings.TrimSpace(string(stdout)); got != want {
-					t.Fatalf("home stdout = %q, want %q", got, want)
+				if len(got.Checks) != 14 {
+					t.Fatalf("doctor --json 检查项数量 = %d, want 14: %q", len(got.Checks), stdout)
 				}
 			},
 		},
@@ -192,6 +187,7 @@ func TestUpdateNotice_DoesNotPolluteStdout(t *testing.T) {
 				"JVM_NO_BOOTSTRAP":             "1",
 				"JVM_ARCH":                     "x64",
 				"GO_WANT_UPDATE_NOTICE_HELPER": "1",
+				"GO_WANT_UPDATE_CHECK_TTY":     "1",
 			})
 
 			var stdout, stderr bytes.Buffer
@@ -612,6 +608,139 @@ func TestParseUseArgs(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestShouldRunUpdateCheck(t *testing.T) {
+	on := config.Config{UpdateCheck: true}
+	off := config.Config{UpdateCheck: false}
+	tests := []struct {
+		name      string
+		cfg       config.Config
+		args      []string
+		stderrTTY bool
+		want      bool
+	}{
+		{"开启且 TTY + list", on, []string{"list"}, true, true},
+		{"开启且 TTY + use 21", on, []string{"use", "21"}, true, true},
+		{"关闭配置跳过", off, []string{"list"}, true, false},
+		{"非 TTY 跳过", on, []string{"list"}, false, false},
+		{"无参用法跳过", on, nil, true, false},
+		{"version 与短旗跳过", on, []string{"-v"}, true, false},
+		{"help 跳过", on, []string{"help"}, true, false},
+		{"home 跳过", on, []string{"home", "21"}, true, false},
+		{"exec 跳过", on, []string{"exec", "--", "java"}, true, false},
+		{"init 跳过", on, []string{"init", "powershell"}, true, false},
+		{"completion 跳过", on, []string{"completion", "bash"}, true, false},
+		{"use --auto 跳过", on, []string{"use", "--auto"}, true, false},
+		{"未知命令跳过", on, []string{"notacmd"}, true, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := shouldRunUpdateCheck(tt.cfg, tt.args, tt.stderrTTY); got != tt.want {
+				t.Errorf("shouldRunUpdateCheck(%+v, %v, %v) = %v, want %v",
+					tt.cfg, tt.args, tt.stderrTTY, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestUpdateCheckOptOut_CLI(t *testing.T) {
+	runOptOut := func(t *testing.T, configToml string, env map[string]string, args ...string) (code int, stdout, stderr string) {
+		t.Helper()
+		home := prepareIsolatedHome(t)
+		if configToml != "" {
+			if err := os.WriteFile(filepath.Join(home, "config.toml"), []byte(configToml), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		tsPath := filepath.Join(home, "update-check.json")
+		beforeBytes, err := os.ReadFile(tsPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		merged := map[string]string{
+			"JVM_HOME":                     home,
+			"JVM_NO_BOOTSTRAP":             "1",
+			"JVM_ARCH":                     "x64",
+			"GO_WANT_UPDATE_NOTICE_HELPER": "1",
+			"GO_WANT_ZERO_NETWORK":         "1",
+		}
+		for k, v := range env {
+			merged[k] = v
+		}
+		cmdArgs := append([]string{"-test.run=^TestHelperUpdateNoticeMain$", "--"}, args...)
+		cmd := exec.Command(os.Args[0], cmdArgs...)
+		cmd.Env = withTestEnv(os.Environ(), merged)
+		var outBuf, errBuf bytes.Buffer
+		cmd.Stdout = &outBuf
+		cmd.Stderr = &errBuf
+		if err := cmd.Run(); err != nil {
+			var ee *exec.ExitError
+			if !errors.As(err, &ee) {
+				t.Fatalf("子进程错误: %v", err)
+			}
+			code = ee.ExitCode()
+		}
+		afterBytes, err := os.ReadFile(tsPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(afterBytes) != string(beforeBytes) {
+			t.Errorf("跳过更新检查时不应修改 update-check.json: before=%q after=%q", beforeBytes, afterBytes)
+		}
+		return code, outBuf.String(), errBuf.String()
+	}
+
+	t.Run("config.toml update_check=false 完全跳过", func(t *testing.T) {
+		code, _, stderr := runOptOut(t, "update_check = false\n", map[string]string{
+			"GO_WANT_UPDATE_CHECK_TTY": "1",
+		}, "list", "--json")
+		if code != 0 || stderr != "" {
+			t.Errorf("关闭后应静默退出 0: code=%d stderr=%q", code, stderr)
+		}
+	})
+
+	t.Run("JVM_NO_UPDATE_CHECK 环境变量完全跳过", func(t *testing.T) {
+		for _, val := range []string{"1", "true"} {
+			code, _, stderr := runOptOut(t, "", map[string]string{
+				"GO_WANT_UPDATE_CHECK_TTY": "1",
+				"JVM_NO_UPDATE_CHECK":      val,
+			}, "list", "--json")
+			if code != 0 || stderr != "" {
+				t.Errorf("JVM_NO_UPDATE_CHECK=%q 应静默退出 0, code=%d stderr=%q", val, code, stderr)
+			}
+		}
+	})
+
+	t.Run("stderr 非交互终端自动跳过", func(t *testing.T) {
+		code, _, stderr := runOptOut(t, "", nil, "list", "--json")
+		if code != 0 || stderr != "" {
+			t.Errorf("非终端 stderr 应跳过更新检查: code=%d stderr=%q", code, stderr)
+		}
+	})
+
+	t.Run("高频与轻量命令跳过更新检查", func(t *testing.T) {
+		cases := [][]string{
+			{},
+			{"version"},
+			{"-v"},
+			{"help"},
+			{"home"},
+			{"exec", "--", "cmd.exe", "/c", "echo", "ok"},
+			{"init", "bash"},
+			{"completion", "bash"},
+			{"use", "--auto"},
+		}
+		for _, args := range cases {
+			code, _, stderr := runOptOut(t, "", map[string]string{
+				"GO_WANT_UPDATE_CHECK_TTY": "1",
+			}, args...)
+			if code != 0 || strings.Contains(stderr, "OFFLINE_VIOLATION") || strings.Contains(stderr, "有新版本") {
+				t.Errorf("args=%v 不应触发更新检查: code=%d stderr=%q", args, code, stderr)
+			}
+		}
+	})
 }
 
 func withTestEnv(base []string, overrides map[string]string) []string {

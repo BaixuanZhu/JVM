@@ -34,11 +34,11 @@ func setEnv(t *testing.T, key, value string) {
 	})
 }
 
-// clearEnv 清掉 JVM_MIRROR / JVM_ARCH / JVM_AUTOSWITCH / JVM_INSTALL_DIR,
+// clearEnv 清掉 JVM_MIRROR / JVM_ARCH / JVM_AUTOSWITCH / JVM_NO_UPDATE_CHECK / JVM_INSTALL_DIR,
 // 避免真实环境干扰测试。
 func clearJVMEnv(t *testing.T) {
 	t.Helper()
-	for _, key := range []string{"JVM_MIRROR", "JVM_ARCH", "JVM_AUTOSWITCH", "JVM_INSTALL_DIR"} {
+	for _, key := range []string{"JVM_MIRROR", "JVM_ARCH", "JVM_AUTOSWITCH", "JVM_NO_UPDATE_CHECK", "JVM_INSTALL_DIR"} {
 		if v, had := os.LookupEnv(key); had {
 			os.Unsetenv(key)
 			t.Cleanup(func() { os.Setenv(key, v) })
@@ -277,6 +277,13 @@ func TestValidateFile(t *testing.T) {
 			t.Errorf("合法配置应通过, got %v", err)
 		}
 	})
+	t.Run("update_check = false 合法", func(t *testing.T) {
+		p := filepath.Join(t.TempDir(), "config.toml")
+		os.WriteFile(p, []byte("update_check = false\n"), 0o644)
+		if err := ValidateFile(p); err != nil {
+			t.Errorf("update_check=false 应合法: got %v", err)
+		}
+	})
 	t.Run("语法非法", func(t *testing.T) {
 		p := filepath.Join(t.TempDir(), "config.toml")
 		os.WriteFile(p, []byte("arch = \nbroken ["), 0o644)
@@ -284,4 +291,53 @@ func TestValidateFile(t *testing.T) {
 			t.Error("坏语法应报错")
 		}
 	})
+}
+
+// === update_check (启动更新检查开关) ===
+
+func TestLoadUpdateCheckDefaultTrue(t *testing.T) {
+	withTempRoot(t)
+	clearJVMEnv(t)
+	if cfg := Load(); !cfg.UpdateCheck {
+		t.Error("update_check 默认应为 true")
+	}
+}
+
+func TestLoadUpdateCheckFileFalseAndTrue(t *testing.T) {
+	root := withTempRoot(t)
+	clearJVMEnv(t)
+	os.WriteFile(filepath.Join(root, "config.toml"), []byte("update_check = false\n"), 0o644)
+	if cfg := Load(); cfg.UpdateCheck {
+		t.Error("文件显式 false 应关闭更新检查")
+	}
+	os.WriteFile(filepath.Join(root, "config.toml"), []byte("update_check = true\n"), 0o644)
+	if cfg := Load(); !cfg.UpdateCheck {
+		t.Error("文件显式 true 应开启更新检查")
+	}
+}
+
+func TestLoadUpdateCheckEnvOverridesFile(t *testing.T) {
+	root := withTempRoot(t)
+	clearJVMEnv(t)
+	os.WriteFile(filepath.Join(root, "config.toml"), []byte("update_check = true\n"), 0o644)
+	for _, v := range []string{"1", "true"} {
+		setEnv(t, "JVM_NO_UPDATE_CHECK", v)
+		if cfg := Load(); cfg.UpdateCheck {
+			t.Errorf("JVM_NO_UPDATE_CHECK=%q 应关闭更新检查", v)
+		}
+	}
+	os.WriteFile(filepath.Join(root, "config.toml"), []byte("update_check = false\n"), 0o644)
+	setEnv(t, "JVM_NO_UPDATE_CHECK", "0")
+	if cfg := Load(); !cfg.UpdateCheck {
+		t.Error("JVM_NO_UPDATE_CHECK=0 应覆盖文件 false")
+	}
+}
+
+func TestLoadUpdateCheckEnvInvalidIgnored(t *testing.T) {
+	withTempRoot(t)
+	clearJVMEnv(t)
+	setEnv(t, "JVM_NO_UPDATE_CHECK", "notabool")
+	if cfg := Load(); !cfg.UpdateCheck {
+		t.Error("非法布尔值应被忽略并保持默认 true")
+	}
 }

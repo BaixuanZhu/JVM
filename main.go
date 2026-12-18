@@ -65,8 +65,11 @@ func main() {
 	}
 	// 清理上次 upgrade 残留的 .bak (旧进程占用时删不掉, 下次启动再清)
 	upgrade.CleanupStaleBak()
-	// 静默检查 jvm 新版本 (24h 节流, 有新版才提示, 失败永不阻断)
-	updatecheck.Run()
+	// 静默检查 jvm 新版本 (24h 节流, 有新版才提示, 失败永不阻断);
+	// 配置关闭、stderr 非交互终端、或高频/轻量命令直接跳过 (不读写时间戳文件也不触网)
+	if shouldRunUpdateCheck(cfg, os.Args[1:], stderrIsTerminal()) {
+		updatecheck.Run()
+	}
 
 	if len(os.Args) < 2 {
 		usage()
@@ -200,6 +203,38 @@ func commandHandlers() map[string]commandHandler {
 			usage()
 		},
 	}
+}
+
+// stderrIsTerminal 判断 stderr 是否连到交互终端 (非终端如管道/文件/CI 重定向跳过更新检查);
+// 提取成可替换函数变量以支持子进程 CLI 测试模拟交互终端 stderr。
+var stderrIsTerminal = func() bool {
+	fi, err := os.Stderr.Stat()
+	if err != nil {
+		return false
+	}
+	return (fi.Mode() & os.ModeCharDevice) != 0
+}
+
+// shouldRunUpdateCheck 判断是否应执行启动更新检查: 配置开关 / 终端检测 / 高频轻量命令跳过清单。
+func shouldRunUpdateCheck(cfg config.Config, rawArgs []string, stderrTTY bool) bool {
+	if !cfg.UpdateCheck || !stderrTTY || len(rawArgs) == 0 {
+		return false
+	}
+	def, ok := app.LookupCommand(rawArgs[0])
+	if !ok {
+		return false
+	}
+	switch def.Name {
+	case "version", "help", "home", "exec", "init", "completion":
+		return false
+	case "use":
+		for _, a := range rawArgs[1:] {
+			if a == "--auto" {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 // parseDoctorArgs 解析 jvm doctor 命令行标志并校验 --fix 与 --json 互斥。

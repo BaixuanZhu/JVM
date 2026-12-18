@@ -184,6 +184,9 @@ arch = "aarch64"
 # Automatic switching on cd (default true)
 autoswitch = true
 
+# Silent update check on startup (default true; set false to disable completely)
+update_check = true
+
 # Move JDK storage to another volume. The control plane (config.toml, current/,
 # registry entries) stays in ~/.jvm. Existing versions must be moved by hand;
 # jvm doctor will remind you.
@@ -196,6 +199,7 @@ Environment variables override the file, for one-off use:
 $env:JVM_MIRROR = "https://your.mirror/Adoptium"
 $env:JVM_ARCH = "aarch64"
 $env:JVM_AUTOSWITCH = "0"
+$env:JVM_NO_UPDATE_CHECK = "1"
 $env:JVM_INSTALL_DIR = "D:\jdks"
 jvm install 21
 ```

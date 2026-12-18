@@ -9,6 +9,10 @@
 
 ### 新增
 
+- 支持关闭启动更新检查：`~/.jvm/config.toml` 新增 `update_check`（默认 `true`），并支持环境变量
+  `JVM_NO_UPDATE_CHECK=1/true` 覆盖；stderr 非交互终端及 `version` / `help` / `-h` / `home` /
+  `exec` / `completion` / `init` / `use --auto` 自动跳过更新检查（不请求 GitHub 也不读写
+  `update-check.json`）。
 - `doctor` 新增 `--strict` 参数：存在未通过检查项时以退出码 `1` 结束，适合 CI / 脚本门禁；支持与
   `--json`（输出纯净 JSON 后退出 `1`）及 `--fix`（先修复并静默复检后再按复检结果判定退出码）组合。
 - `use` 新增终端会话级切换：`jvm use <版本> --session` 仅在当前 PowerShell / Git Bash 会话临时切换
