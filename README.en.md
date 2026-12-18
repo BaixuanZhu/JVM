@@ -33,6 +33,7 @@ The installer and the portable zip are on [Releases](https://github.com/BaixuanZ
 
 ```bash
 jvm install 21              # latest Temurin JDK 21
+jvm install 21.0            # dotted numeric prefixes and lts / latest keywords are also accepted
 jvm use 21                  # switch; the current terminal updates immediately
 jvm install corretto@21     # another distribution, written as distro@version
 ```
@@ -41,7 +42,7 @@ Temurin is the default when the prefix is omitted.
 
 Put a `.jvmrc` with a version number in the project root. `jvm use` with no argument walks up from the current directory to find it. `.java-version`, `.tool-versions` (asdf / mise) and `.sdkmanrc` are also supported.
 
-Full command reference, `--json` output and configuration: [docs/commands.md](docs/commands.md)
+Full command reference, `--json` output and configuration: [docs/commands.md](docs/commands.md). Frequently asked questions: [docs/faq.md](docs/faq.md).
 
 ## How it works
 
@@ -57,6 +58,8 @@ Full command reference, `--json` output and configuration: [docs/commands.md](do
 `PATH` and `JAVA_HOME` are written once at install time, to `~/.jvm/current/bin` and `~/.jvm/current`. Switching re-points `current` at another version directory, so new terminals use the new version without further changes.
 
 Open terminals are handled by the shell integration: jvm adds a wrapper function to the PowerShell `$PROFILE` and to `~/.bashrc`, and it refreshes `JAVA_HOME` and `PATH` in the current session after `jvm use`.
+
+> Note: both `jvm use` and `cd` auto-switching re-point the single **global** `current` junction, affecting other open terminals and any new child processes started by already-open IDEs. To switch only in the **current terminal**, use `jvm use <version> --session` (`jvm use --reset` to revert); to run a single command with another JDK, use `jvm exec <version> -- <command>`; to turn off `cd` auto-switching, set `autoswitch = false` or `JVM_AUTOSWITCH=0`.
 
 ## Supported distributions
 

@@ -3,6 +3,7 @@ package updatecheck
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -190,4 +191,61 @@ func TestCheck(t *testing.T) {
 			t.Errorf("检查后时间戳应为 %v, got %v", now, got)
 		}
 	})
+}
+
+// captureOutputs 捕获 fn 执行期间写到 os.Stdout 与 os.Stderr 的内容。
+func captureOutputs(t *testing.T, fn func()) (stdout, stderr string) {
+	t.Helper()
+	oldOut, oldErr := os.Stdout, os.Stderr
+	outR, outW, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("os.Pipe stdout: %v", err)
+	}
+	errR, errW, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("os.Pipe stderr: %v", err)
+	}
+	os.Stdout, os.Stderr = outW, errW
+
+	outCh := make(chan string, 1)
+	errCh := make(chan string, 1)
+	go func() {
+		b, _ := io.ReadAll(outR)
+		outCh <- string(b)
+	}()
+	go func() {
+		b, _ := io.ReadAll(errR)
+		errCh <- string(b)
+	}()
+
+	func() {
+		defer func() {
+			_ = outW.Close()
+			_ = errW.Close()
+			os.Stdout, os.Stderr = oldOut, oldErr
+		}()
+		fn()
+	}()
+
+	return <-outCh, <-errCh
+}
+
+// TestRun_WritesStderrOnly 验证 Run() 在节流窗口外且存在新版本时仅向 stderr
+// 输出更新提示, 不污染 stdout。
+func TestRun_WritesStderrOnly(t *testing.T) {
+	defer redirectTimestamp(t)()
+	// 伪造已过期的检查记录, 模拟 24h 节流窗口外触发更新检查。
+	writeLastCheck(time.Now().Add(-48 * time.Hour))
+
+	origFetch := fetchLatestTag
+	fetchLatestTag = func(string) (string, error) { return "v99.9.9", nil }
+	defer func() { fetchLatestTag = origFetch }()
+
+	stdout, stderr := captureOutputs(t, Run)
+	if stdout != "" {
+		t.Errorf("Run() 不应向 stdout 输出任何内容, got %q", stdout)
+	}
+	if !strings.Contains(stderr, "jvm 有新版本 v99.9.9") {
+		t.Errorf("Run() 应向 stderr 输出新版本提示, got %q", stderr)
+	}
 }

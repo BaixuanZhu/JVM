@@ -187,18 +187,25 @@ func DisplayName(dirName string) string {
 	return distro + "-" + ver
 }
 
-// ResolveVersion 把用户输入解析到实际安装的版本目录名。规则:
+// ResolveVersion 把用户输入解析到实际安装的版本目录名 (供 use / exec / pin / auto 使用)。规则:
 //  1. 纯大版本号 ("8" / "17" / "21"): 取该 distro 该大版本下语义最新的 build。
 //  2. 完整版本号 ("25.0.4+7" / "jdk-25.0.4+7"): 精确匹配, 带不带 jdk- 前缀都行。
-//
-// 不接受半截版本号 (如 "25.0.4"): 不同发行版版本号格式不一 (Temurin 21.0.5+11,
-// Corretto 21.0.12.8.1), 半截形式语义模糊。要装指定 patch 就输完整版本号 (含
-// build 号), 大版本号取最新 —— 两种形式, 清晰可预测。
+//  3. 点分数字前缀 ("21.0" / "21.0.13"): 按段边界匹配并取语义最新。
 //
 // distro 用于先过滤本地目录集合 (只在该发行版的目录里找);
 // 旧的无 distro 前缀目录 (如 "21.0.12+8") 由 SplitDistro 视为 temurin,
 // 故 distro=="temurin" 时能命中旧目录, 实现向后兼容。
 func ResolveVersion(distro, input string) (string, error) {
+	return resolveVersion(distro, input, true)
+}
+
+// ResolveVersionExact 与 ResolveVersion 相同, 但禁用点分数字前缀匹配
+// (只接受纯大版本号与精确版本号, 供 uninstall 等破坏性操作使用)。
+func ResolveVersionExact(distro, input string) (string, error) {
+	return resolveVersion(distro, input, false)
+}
+
+func resolveVersion(distro, input string, allowPrefix bool) (string, error) {
 	names, _ := ListLocal()
 	if len(names) == 0 {
 		return "", fmt.Errorf("还没有安装任何版本, 请先 jvm install <版本号>")
@@ -243,6 +250,20 @@ func ResolveVersion(distro, input string) (string, error) {
 			return n, nil
 		}
 	}
+
+	// 3. 点分数字前缀匹配 (仅 ResolveVersion): 精确匹配落空后按段边界过滤并取语义最新。
+	if allowPrefix && app.IsDottedPrefix(input) {
+		var prefixCands []string
+		for _, n := range cands {
+			if app.HasVersionPrefix(stripPrefix(n), input) {
+				prefixCands = append(prefixCands, n)
+			}
+		}
+		if len(prefixCands) > 0 {
+			return latestSemver(prefixCands), nil
+		}
+	}
+
 	return "", fmt.Errorf("没有找到 %s 版本 '%s'。用大版本号取最新, 或完整版本号 (含 build 号)。运行 jvm list 查看已安装版本", distro, input)
 }
 

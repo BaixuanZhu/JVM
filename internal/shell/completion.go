@@ -27,6 +27,7 @@ package shell
 import (
 	"strings"
 
+	"jvm/internal/app"
 	"jvm/internal/provider"
 )
 
@@ -58,7 +59,22 @@ const completionEndMarker = "# <<< jvm completion <<<"
 //	cache clean 补 --older-than。
 //
 // v9: distro 列表新增 semeru/dragonwell/kona 三个发行版。
-const completionVersionToken = "# jvm-completion: v9"
+// v10: 子命令与别名列表改由 app.AllCommandTokens() 单一出处派生, 新增 remove (= uninstall)。
+// v11: use 补全拆分独立分支, 追加 --session / --reset 选项。
+// v12: doctor 选项补全增加 --strict。
+// v13: current 新增 -s / --short 选项补全。
+// v14: install 追加 --use / -u 补全, list/ls 追加 --size 补全 (与 outdated 拆分)。
+const completionVersionToken = "# jvm-completion: v14"
+
+// psCommandList 把 app.AllCommandTokens() 拼为 PowerShell 字符串列表, 避免与路由/帮助漂移。
+func psCommandList() string {
+	tokens := app.AllCommandTokens()
+	quoted := make([]string, len(tokens))
+	for i, t := range tokens {
+		quoted[i] = "'" + t + "'"
+	}
+	return strings.Join(quoted, ",")
+}
 
 // distroNames 从 provider 注册表提取所有发行版名 (provider.All 已字典序排序)。
 // 供补全脚本嵌入 distro@ 前缀和 available 参数补全。
@@ -112,7 +128,7 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
     $elements = $commandAst.CommandElements
     $completingSub = ($elements.Count -eq 1) -or ($elements[1].Extent.Text -eq $wordToComplete)
     if ($completingSub) {
-        $cmds = 'install','use','pin','list','ls','available','outdated','update','uninstall','rm','current','home','exec','doctor','init','upgrade','completion','cache','version','help'
+        $cmds = ` + psCommandList() + `
         $cmds | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
@@ -122,8 +138,12 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
     # Completing the first argument slot? Later slots (install's zip path) fall back to file completion.
     $completingArg1 = ($elements.Count -eq 2) -or ($elements[2].Extent.Text -eq $wordToComplete)
     if ($cmd -eq 'install') {
-        # Only the version slot gets distro@ prefixes; the zip path slot uses default file completion.
-        if ($completingArg1) {
+        # Prefix with - suggests --use/-u; slot 1 gets distro@ prefixes; zip slot keeps file completion.
+        if ($wordToComplete -like '-*') {
+            '--use','-u' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+                [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+            }
+        } elseif ($completingArg1) {
             $_jvmDistros | ForEach-Object { "$_@" } | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
                 [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
             }
@@ -133,11 +153,20 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
         $cands | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
-    } elseif ($cmd -in @('list','ls','outdated')) {
+    } elseif ($cmd -in @('list','ls')) {
+        '--size','--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+    } elseif ($cmd -eq 'outdated') {
         '--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
-    } elseif ($cmd -in @('use','pin','uninstall','rm')) {
+    } elseif ($cmd -eq 'use') {
+        $cands = @('--session','--reset') + @(_jvmLocalVersions)
+        $cands | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+    } elseif ($cmd -in @('pin','uninstall','rm','remove')) {
         _jvmLocalVersions | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
@@ -170,7 +199,11 @@ Register-ArgumentCompleter -Native -CommandName jvm -ScriptBlock {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
     } elseif ($cmd -eq 'doctor') {
-        '--fix','-f','-y','--yes','--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+        '--fix','-f','-y','--yes','--strict','--json','-j' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+    } elseif ($cmd -eq 'current') {
+        '-s','--short' | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
     } elseif ($cmd -in @('init','completion')) {
@@ -196,7 +229,7 @@ func bashCompletionScript(distros []string) string {
 	return completionMarker + "\n" + completionVersionToken + `
 # jvm Tab completion (bash / Git Bash): subcommands, distro@ prefix, local versions.
 _jvm_distros="` + distroStr + `"
-_jvm_commands="install use pin list ls available outdated update uninstall rm current home exec doctor init upgrade completion cache version help"
+_jvm_commands="` + strings.Join(app.AllCommandTokens(), " ") + `"
 
 # Convert local version dir name (distro-version or bare version) to distro@version.
 # Bare dirs (no distro prefix) are treated as temurin.
@@ -237,8 +270,10 @@ _jvm() {
     [ "$COMP_CWORD" -eq 2 ] && arg1=1
     case "$cmd" in
         install)
-            # Only the version slot gets distro@ prefixes; the zip path slot uses file completion.
-            if [ "$arg1" -eq 1 ]; then
+            # Only the version slot gets distro@ prefixes; -* offers --use/-u; zip path keeps file completion.
+            if [[ "$cur" == -* ]]; then
+                COMPREPLY=($(compgen -W "--use -u" -- "$cur"))
+            elif [ "$arg1" -eq 1 ]; then
                 local distros="" d
                 for d in $_jvm_distros; do distros="$distros ${d}@"; done
                 COMPREPLY=($(compgen -W "$distros" -- "$cur"))
@@ -247,7 +282,10 @@ _jvm() {
         available)
             COMPREPLY=($(compgen -W "-a --all -m --major -r --refresh --json -j $_jvm_distros" -- "$cur"))
             ;;
-        list|ls|outdated)
+        list|ls)
+            COMPREPLY=($(compgen -W "--size --json -j" -- "$cur"))
+            ;;
+        outdated)
             COMPREPLY=($(compgen -W "--json -j" -- "$cur"))
             ;;
         exec)
@@ -261,7 +299,10 @@ _jvm() {
             fi
             ;;
         doctor)
-            COMPREPLY=($(compgen -W "--fix -f -y --yes --json -j" -- "$cur"))
+            COMPREPLY=($(compgen -W "--fix -f -y --yes --strict --json -j" -- "$cur"))
+            ;;
+        current)
+            COMPREPLY=($(compgen -W "-s --short" -- "$cur"))
             ;;
         init|completion)
             if [ "$arg1" -eq 1 ]; then
@@ -270,7 +311,10 @@ _jvm() {
                 COMPREPLY=($(compgen -W "--install -i" -- "$cur"))
             fi
             ;;
-        use|pin|uninstall|rm)
+        use)
+            COMPREPLY=($(compgen -W "--session --reset $(_jvm_local_versions)" -- "$cur"))
+            ;;
+        pin|uninstall|rm|remove)
             COMPREPLY=($(compgen -W "$(_jvm_local_versions)" -- "$cur"))
             ;;
         update)

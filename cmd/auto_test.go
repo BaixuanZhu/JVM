@@ -111,4 +111,11 @@ func TestResolveRcVersionParseError(t *testing.T) {
 			t.Errorf("warn 应带要求的版本, got %q", warn)
 		}
 	})
+	t.Run(".jvmrc 含 lts 给出明确错误", func(t *testing.T) {
+		withTempVersions(t)
+		dir, warn := resolveRcVersion("lts", pinrc.SrcJVMRC, `D:\proj\.jvmrc`)
+		if dir != "" || !strings.Contains(warn, "只能用于 jvm install") {
+			t.Errorf("lts 在 .jvmrc 应报只能用于 jvm install, got (%q, %q)", dir, warn)
+		}
+	})
 }

@@ -33,11 +33,7 @@ func Exec(args []string) {
 		}
 	}
 	if sep < 0 {
-		app.Fail("用法: jvm exec <[distro@]版本> -- <命令> [参数...]\n" +
-			"  示例:\n" +
-			"    jvm exec 17 -- mvn test            用 JDK 17 跑测试 (不动全局版本)\n" +
-			"    jvm exec corretto@21 -- java -version\n" +
-			"    jvm exec -- mvn test                无版本号: 读 .jvmrc, 再退到当前版本")
+		app.Fail(app.CommandUsageError("exec"))
 	}
 	specArgs, cmdArgs := args[:sep], args[sep+1:]
 	if len(cmdArgs) == 0 {
@@ -92,13 +88,17 @@ func resolveExecDir(specArgs []string) string {
 }
 
 // execSpecFromContext 返回无版本参数时的兜底 spec 与是否外来格式:
-// 先读版本固定文件 (从当前目录向上, .jvmrc 及兼容格式), 没有则用 current
-// 指向的版本。都没有返回空串。
+// 优先级: 版本固定文件 (.jvmrc 及兼容格式) > 会话级覆盖 (JVM_SESSION_HOME) > 全局 current。
+// 都没有返回空串。
 func execSpecFromContext() (string, bool) {
 	if cwd, err := os.Getwd(); err == nil {
 		if spec, src, _, found := pinrc.FindUp(cwd); found {
 			return spec, src != pinrc.SrcJVMRC
 		}
+	}
+	if sessionHome := strings.TrimSpace(os.Getenv("JVM_SESSION_HOME")); sessionHome != "" {
+		distro, ver := junction.SplitDistro(filepath.Base(sessionHome))
+		return distro + "@" + ver, false
 	}
 	if t := junction.ReadTarget(); t != "" {
 		distro, ver := junction.SplitDistro(filepath.Base(t))

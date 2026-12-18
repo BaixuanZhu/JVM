@@ -178,6 +178,18 @@ func latest(entries []entry, major int) *entry {
 	return &vers[0]
 }
 
+// latestPrefix 返回某大版本里以 prefix 为段边界前缀的最新 entry, 没有返回 nil。
+// 沿用 versions 的排序键与 app.CompareVersions 口径, 保证与纯大版本路径选最新的规则一致。
+func latestPrefix(entries []entry, major int, prefix string) *entry {
+	for _, e := range versions(entries, major) {
+		if app.HasVersionPrefix(e.Name, prefix) {
+			hit := e
+			return &hit
+		}
+	}
+	return nil
+}
+
 // versions 返回某大版本降序排列的 entry (新的在前)。
 func versions(entries []entry, major int) []entry {
 	out := make([]entry, 0, len(entries))

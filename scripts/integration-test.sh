@@ -321,6 +321,64 @@ expect "exec 解析到 .jvmrc 的 corretto 版本" "corretto"
 run_fail "13. exec: 未安装版本 fail-fast" exec zulu@99 -- java -version
 expect "提示先安装" "先安装"
 
+# --- home <ver> 与 use --session / --reset (Bash wrapper v4 会话级切换闭环) ---
+run "13a. home 指定已装版本输出真实目录" home corretto@21
+expect "home 输出含 corretto 目录名" "corretto-"
+
+echo "### 13b. use --session / --reset (Git Bash wrapper 会话隔离、子进程继承与恢复) ###"
+# 测试在当前已由 run 选中的 temurin@21 全局状态下, 在独立子 bash 内加载 init bash 并切到 corretto@21:
+# 1) 本终端及孙子进程 JAVA_HOME/JVM_SESSION_HOME/which java 指向 corretto@21, 且 use --auto 不冲掉它
+# 2) 全局 jvm current (剥掉 JVM_SESSION_HOME 后) 仍为 temurin
+# 3) jvm use --reset 清掉 JVM_SESSION_HOME 回到 current
+SESSION_SCRIPT="$(mktemp)"
+cat >"$SESSION_SCRIPT" <<'EOF'
+set -euo pipefail
+eval "$("$JVM" init bash)"
+jvm use corretto@21 --session
+case "${JVM_SESSION_HOME:-}" in
+    *corretto-*) ;;
+    *) echo "FAIL: JVM_SESSION_HOME=${JVM_SESSION_HOME:-}" >&2; exit 1 ;;
+esac
+case "${JAVA_HOME:-}" in
+    *corretto-*) ;;
+    *) echo "FAIL: JAVA_HOME=${JAVA_HOME:-}" >&2; exit 1 ;;
+esac
+JAVA_PATH="$(command -v java || true)"
+case "$JAVA_PATH" in
+    *corretto-*) ;;
+    *) echo "FAIL: command -v java=$JAVA_PATH" >&2; exit 1 ;;
+esac
+SUB_JH="$(bash -c 'printf "%s" "$JAVA_HOME"')"
+case "$SUB_JH" in
+    *corretto-*) ;;
+    *) echo "FAIL: child subshell JAVA_HOME=$SUB_JH" >&2; exit 1 ;;
+esac
+CUR_IN_SESSION="$("$JVM" current)"
+printf '%s' "$CUR_IN_SESSION" | grep -q "会话级覆盖"
+# 模拟 cd 钩子触发 --auto: 不应清掉当前会话覆盖
+jvm use --auto >/dev/null 2>&1 || true
+[ -n "${JVM_SESSION_HOME:-}" ] || { echo "FAIL: use --auto cleared JVM_SESSION_HOME" >&2; exit 1; }
+# 全局 current 依然 untouched
+GLOBAL_CUR="$(env -u JVM_SESSION_HOME "$JVM" current)"
+printf '%s' "$GLOBAL_CUR" | grep -q "temurin-"
+# --reset 恢复到 current
+jvm use --reset
+[ -z "${JVM_SESSION_HOME:-}" ] || { echo "FAIL: use --reset left JVM_SESSION_HOME" >&2; exit 1; }
+case "${JAVA_HOME:-}" in
+    *current) ;;
+    *) echo "FAIL: after reset JAVA_HOME=${JAVA_HOME:-}" >&2; exit 1 ;;
+esac
+echo "SESSION_WRAPPER_OK"
+EOF
+LAST_OUT="$(JVM="$JVM" bash "$SESSION_SCRIPT" 2>&1)" || {
+    echo "  ✗ 会话级切换闭环失败" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    rm -f "$SESSION_SCRIPT"
+    exit 1
+}
+rm -f "$SESSION_SCRIPT"
+expect "Git Bash wrapper v4 会话切换通过" "SESSION_WRAPPER_OK"
+
 # --- available / outdated: 真实 API 查询 ---
 # available 打 foojay 的列表接口并取各大版本的最新版本 (install 只覆盖 Resolve, outdated 只覆盖
 # LatestPatch), 与 outdated 一样只断言稳定表头防上游抖动。
@@ -358,8 +416,17 @@ expect "outdated 缓存命中说明" "缓存结果"
 # 生命周期联动 (cmd/cache_zip.go): uninstall -y 默认保留 → 重装命中缓存 →
 # update 顺带删旧 zip。21.0.2+13 是 Temurin 的历史 GA 版本, foojay 的列表里长期有
 # 这个包 (不是 21 线的最新 patch)。
-run "15a. install temurin@21.0.2+13 (旧 patch, 落缓存 zip)" install temurin@21.0.2+13
+# 15a 顺带验证点分前缀安装 (temurin@21.0.2 -> 21.0.2+13 + 回显), 复用同一旧 patch 不额外下载。
+run "15a. install temurin@21.0.2 (点分前缀解析 + 回显, 落缓存 zip)" install temurin@21.0.2
+expect "前缀解析回显" "21.0.2 → 21.0.2+13"
 expect "旧 patch 安装完成" "安装完成"
+
+run "15a-prefix-use. use temurin@21.0.2 (点分前缀匹配已装版本)" use temurin@21.0.2
+expect "前缀 use 切换成功" "21.0.2+13"
+run "15a-prefix-exec. exec temurin@21.0.2 -- java -version (点分前缀)" exec temurin@21.0.2 -- java -version
+expect "前缀 exec 输出版本" "version"
+run_fail "15a-prefix-uninstall. uninstall 拒绝点分前缀" uninstall temurin@21.0.2 -y
+expect "前缀 uninstall 提示未找到" "没有找到"
 
 # -y 跳过询问且默认保留缓存 zip (脚本路径的保守默认): zip 留存是下一步
 # "重装命中缓存" 的前提。
@@ -621,6 +688,10 @@ echo "### 28. 删除 current junction, doctor 应报 ✗ ###"
 cmd //c rmdir "$(cygpath -w "$JVM_HOME")\\current"
 run "doctor 报告 current 链接异常" doctor
 expect "current 链接 ✗" "尚未选定"
+run_fail "28a. doctor --strict 存在问题返回退出码 1" doctor --strict
+expect "strict 输出仍包含诊断明细" "尚未选定"
+run_fail "28b. doctor --strict --json 返回退出码 1 且含 JSON 字段" doctor --strict --json
+expect "strict+json 含 ok:false" '"ok":false'
 
 # --fix -y 会顺带补写 runner 的 shell profile (集成项原本关自举不写, 这里是有意
 # 验证修复动作) 与注册表 JAVA_HOME/用户 PATH —— runner 一次性, 可接受。
@@ -629,6 +700,8 @@ expect "junction 已重建" "已重建"
 
 run "30. current 重建后可用" current
 expect "current 显示当前版本" "当前版本"
+run "30a. current --short 单行快速输出" current --short
+expect "current --short 返回单行版本标识" "-"
 
 # --- doctor --fix: 注册表 PATH 残留清理 ---
 # 造一个含 java.exe 的假旧 JDK, 把它的 bin 目录追加进用户 PATH (HKCU), 验证三件事:
@@ -692,6 +765,56 @@ run_fail "34g. uninstall --all 组已空" uninstall zulu@21 --all -y
 expect "提示组不存在" "没有安装"
 run_fail "34h. uninstall --all 拒绝完整版本号" uninstall zulu@21.0.1 --all
 expect "提示只接受大版本号" "--all 只接受大版本号"
+
+# --- lts / latest 关键字 (仅限 install) ---
+run_fail "34i. install temurin-ea@latest 被拒绝" install temurin-ea@latest
+expect "提示 EA 不支持关键字" "不支持"
+run_fail "34j. use lts 被拒绝" use lts
+expect "提示仅限 jvm install" "只能用于 jvm install"
+run "34k. install temurin@lts (取最新 LTS 大版本 + 回显)" install temurin@lts
+expect "lts 回显解析结果" "lts → "
+expect "lts 安装完成" "安装完成"
+
+# --- list --size 与 install --use (包含 shell wrapper v5) ---
+run "34l. list --size 显示磁盘占用" list --size
+expect "含大小列" "大小"
+expect "含合计体积" "合计 "
+run "34m. list --size --json 追加 size_bytes" list --size --json
+expect "JSON 含 size_bytes" '"size_bytes":'
+
+# uninstall 交互确认显示释放空间估计 (输入 n 取消, 不实际删除)
+echo "### 34n. uninstall 交互确认提示预计释放空间 ###"
+LAST_OUT="$(printf 'n\n' | "$JVM" uninstall corretto@21 2>&1 || true)"
+expect "确认提示含将释放约" "将释放约 "
+
+# install <已装版本> --use 立即切换 + Bash wrapper v5 刷新
+echo "### 34o. install corretto@21 --use 立即切换并由 bash wrapper v5 刷新会话 ###"
+INST_USE_SCRIPT="$(mktemp)"
+cat >"$INST_USE_SCRIPT" <<'EOF'
+set -euo pipefail
+eval "$("$JVM" init bash)"
+jvm use liberica@21 --session
+jvm install corretto@21 --use
+[ -z "${JVM_SESSION_HOME:-}" ] || { echo "FAIL: install --use should clear JVM_SESSION_HOME" >&2; exit 1; }
+case "${JAVA_HOME:-}" in
+    *current) ;;
+    *) echo "FAIL: install --use JAVA_HOME=${JAVA_HOME:-}" >&2; exit 1 ;;
+esac
+CUR="$("$JVM" current --short)"
+case "$CUR" in
+    corretto-*) ;;
+    *) echo "FAIL: expected corretto-* after install --use, got $CUR" >&2; exit 1 ;;
+esac
+echo "INSTALL_USE_OK"
+EOF
+LAST_OUT="$(JVM="$JVM" bash "$INST_USE_SCRIPT" 2>&1)" || {
+    echo "  ✗ install --use + wrapper v5 闭环失败" >&2
+    printf '%s\n' "$LAST_OUT" | sed 's/^/      /' >&2
+    rm -f "$INST_USE_SCRIPT"
+    exit 1
+}
+rm -f "$INST_USE_SCRIPT"
+expect "install --use 与 wrapper v5 通过" "INSTALL_USE_OK"
 
 # ARM64 下载链路: amd64 runner 只验证到 install/校验/解压, 不跑 java -version (aarch64 二进制在
 # amd64 跑不了)。提供 Windows ARM64 包的四个发行版各装一个大版本, 校验和按各家的官方来源取: temurin

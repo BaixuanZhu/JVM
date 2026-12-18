@@ -297,11 +297,12 @@ func (a *Adapter) availableEA() ([]app.Release, error) {
 
 // ---- Provider: Resolve ----
 
-// Resolve 按 VersionSpec 查单个版本, 返回带直链、镜像与校验和的 Asset。两条路径:
+// Resolve 按 VersionSpec 查单个版本, 返回带直链、镜像与校验和的 Asset。依次尝试:
 //   - 纯大版本号: 该大版本最新 (与 legacy 相同的语义);
 //   - 其余: 与列表里的版本名逐字匹配。同名多包时把每个候选的 /ids 都取回来再选 (preferEntry)。
 //     精确匹配落空后, 按 profile 的宽松写法声明再试一次 (looseSpec: temurin 的 jdk- 前缀别名、
-//     semeru 省略 _openj9- 尾巴的短形), 与 legacy 接受过的输入一致; 装出来的始终是规则层的名字。
+//     semeru 省略 _openj9- 尾巴的短形); 仍落空且输入为点分数字前缀 (如 21.0 / 21.0.13)
+//     且不属于切换老写法对照表时, 按段边界前缀取语义最新。装出来的始终是规则层的名字。
 //
 // 找不到时报中文错误: 该大版本有别的版本时附"装最新"的提示。该架构下没有包时报 errNoPackages。
 func (a *Adapter) Resolve(spec app.VersionSpec) (*app.Asset, error) {
@@ -330,6 +331,15 @@ func (a *Adapter) Resolve(spec app.VersionSpec) (*app.Asset, error) {
 	if len(cands) == 0 {
 		if cands, err = a.looseCandidates(m, major, v); err != nil {
 			return nil, err
+		}
+	}
+	if len(cands) == 0 && app.IsDottedPrefix(v) {
+		// 切换到 foojay 之前的部分老写法 (dragonwell 11.0.32.28 / kona 8.0.11) 形似点分前缀,
+		// 须留在老写法提示分支里, 不被前缀档吞掉 (见 TestResolveLegacyNameHint)。
+		if _, legacy := app.LegacyReleaseName(a.p.Name, v); !legacy {
+			if match := latestPrefix(m.entries, major, v); match != nil {
+				cands = candidates(m.accepted, a.p, match.Name)
+			}
 		}
 	}
 	if len(cands) == 0 {

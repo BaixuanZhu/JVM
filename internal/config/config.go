@@ -3,12 +3,14 @@
 // 配置项:
 //   - mirror:     下载镜像源 (默认清华 TUNA)
 //   - arch:       目标架构 (默认跟随当前二进制: amd64 版 → x64, arm64 版 → aarch64)
-//   - autoswitch: .jvmrc 目录自动切换 (默认开启; cd 进含 .jvmrc 的目录自动
+//   - autoswitch:   .jvmrc 目录自动切换 (默认开启; cd 进含 .jvmrc 的目录自动
 //     切到该版本, 离开时恢复)
-//   - install_dir: 数据目录 (versions/) 的安装位置 (默认空 = ~/.jvm, 可指到
+//   - update_check: 启动静默更新检查 (默认开启; 设 false 或设环境变量
+//     JVM_NO_UPDATE_CHECK=1/true 可关闭, 离线/CI 环境免打 GitHub API)
+//   - install_dir:  数据目录 (versions/) 的安装位置 (默认空 = ~/.jvm, 可指到
 //     其他盘; 控制面 config.toml/current 不随迁移)
 //
-// 优先级: 环境变量 (JVM_MIRROR / JVM_ARCH / JVM_AUTOSWITCH / JVM_INSTALL_DIR)
+// 优先级: 环境变量 (JVM_MIRROR / JVM_ARCH / JVM_AUTOSWITCH / JVM_NO_UPDATE_CHECK / JVM_INSTALL_DIR)
 // > 配置文件 > 默认值。
 // 配置文件缺失视为正常 (返回默认值); 解析失败打印警告并回退默认。
 package config
@@ -28,27 +30,30 @@ import (
 
 // Config 是 jvm 的用户配置。
 type Config struct {
-	Mirror     string `toml:"mirror"`      // 下载镜像源 URL
-	Arch       string `toml:"arch"`        // 目标架构: x64 / aarch64
-	AutoSwitch bool   `toml:"autoswitch"`  // .jvmrc 目录自动切换开关
-	InstallDir string `toml:"install_dir"` // 数据目录重定向 (空 = 默认 ~/.jvm)
+	Mirror      string `toml:"mirror"`       // 下载镜像源 URL
+	Arch        string `toml:"arch"`         // 目标架构: x64 / aarch64
+	AutoSwitch  bool   `toml:"autoswitch"`   // .jvmrc 目录自动切换开关
+	UpdateCheck bool   `toml:"update_check"` // 启动静默更新检查开关
+	InstallDir  string `toml:"install_dir"`  // 数据目录重定向 (空 = 默认 ~/.jvm)
 }
 
 // fileConfig 是配置文件的解析目标。bool 用指针以区分"未设置" (nil,
 // 保持默认) 与显式 false; mirror/arch/install_dir 沿用非空判断。
 type fileConfig struct {
-	Mirror     string `toml:"mirror"`
-	Arch       string `toml:"arch"`
-	AutoSwitch *bool  `toml:"autoswitch"`
-	InstallDir string `toml:"install_dir"`
+	Mirror      string `toml:"mirror"`
+	Arch        string `toml:"arch"`
+	AutoSwitch  *bool  `toml:"autoswitch"`
+	UpdateCheck *bool  `toml:"update_check"`
+	InstallDir  string `toml:"install_dir"`
 }
 
 // Default 返回默认配置。
 func Default() Config {
 	return Config{
-		Mirror:     "https://mirrors.tuna.tsinghua.edu.cn/Adoptium",
-		Arch:       defaultArch(),
-		AutoSwitch: true,
+		Mirror:      "https://mirrors.tuna.tsinghua.edu.cn/Adoptium",
+		Arch:        defaultArch(),
+		AutoSwitch:  true,
+		UpdateCheck: true,
 	}
 }
 
@@ -104,6 +109,9 @@ func Load() Config {
 			if fileCfg.AutoSwitch != nil {
 				cfg.AutoSwitch = *fileCfg.AutoSwitch
 			}
+			if fileCfg.UpdateCheck != nil {
+				cfg.UpdateCheck = *fileCfg.UpdateCheck
+			}
 			if strings.TrimSpace(fileCfg.InstallDir) != "" {
 				cfg.InstallDir = fileCfg.InstallDir
 			}
@@ -122,6 +130,13 @@ func Load() Config {
 			cfg.AutoSwitch = b
 		} else {
 			fmt.Fprintf(os.Stderr, "JVM_AUTOSWITCH=%q 不是布尔值 (1/0/true/false), 已忽略\n", v)
+		}
+	}
+	if v := strings.TrimSpace(os.Getenv("JVM_NO_UPDATE_CHECK")); v != "" {
+		if no, err := strconv.ParseBool(v); err == nil {
+			cfg.UpdateCheck = !no
+		} else {
+			fmt.Fprintf(os.Stderr, "JVM_NO_UPDATE_CHECK=%q 不是布尔值 (1/0/true/false), 已忽略\n", v)
 		}
 	}
 	if v := strings.TrimSpace(os.Getenv("JVM_INSTALL_DIR")); v != "" {

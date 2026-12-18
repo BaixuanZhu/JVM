@@ -1,6 +1,7 @@
 package doctor
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -237,12 +238,59 @@ func TestCheckPathConflict(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			c := checkPathConflict(tt.pathEnv, currentLink)
+			c := checkPathConflict(tt.pathEnv, currentLink, "")
 			if c.ok != tt.wantOK {
 				t.Errorf("checkPathConflict ok=%v, want %v (detail=%q)",
 					c.ok, tt.wantOK, c.detail)
 			}
 		})
+	}
+
+	// 会话级覆盖: JVM_SESSION_HOME\bin 在 current\bin 之前不报冲突; 仍有外部 java 仍报冲突
+	sessionHome := t.TempDir()
+	sessionBin := filepath.Join(sessionHome, "bin")
+	if err := os.MkdirAll(sessionBin, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sessionBin, "java.exe"), []byte("fake"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Run("会话 bin 在 current 之前不误报冲突", func(t *testing.T) {
+		c := checkPathConflict(sessionBin+sep+binPath, currentLink, sessionHome)
+		if !c.ok {
+			t.Errorf("会话 bin 不应误报冲突: detail=%q", c.detail)
+		}
+	})
+	t.Run("会话 bin 之后仍有外部 java 在 current 之前照常报冲突", func(t *testing.T) {
+		c := checkPathConflict(sessionBin+sep+conflictDir+sep+binPath, currentLink, sessionHome)
+		if c.ok {
+			t.Errorf("外部冲突应被检出: detail=%q", c.detail)
+		}
+	})
+}
+
+func TestAnnotateSessionJava(t *testing.T) {
+	base := check{ok: true, name: "current 的 java", detail: "java.exe 就绪"}
+	if got := annotateSessionJava(base, ""); got != base {
+		t.Errorf("无会话时应原样返回: %+v", got)
+	}
+
+	sessionDir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(sessionDir, "bin"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sessionDir, "bin", "java.exe"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	gotOK := annotateSessionJava(base, sessionDir)
+	if !gotOK.ok || !strings.Contains(gotOK.detail, "会话级版本覆盖") {
+		t.Errorf("有效会话注解异常: %+v", gotOK)
+	}
+
+	missingDir := filepath.Join(t.TempDir(), "temurin-99")
+	gotMissing := annotateSessionJava(base, missingDir)
+	if gotMissing.ok != base.ok || !strings.Contains(gotMissing.detail, "失效") {
+		t.Errorf("失效会话注解异常 (ok 应不变): %+v", gotMissing)
 	}
 }
 
@@ -735,4 +783,115 @@ func TestCheckVersionsIntegrityStaleLegacyName(t *testing.T) {
 	if strings.Contains(c.detail, "semeru-8u352-b08_openj9-0.35.0") {
 		t.Errorf("detail 不该把新写法的目录算进去, got %q", c.detail)
 	}
+}
+
+func TestRunWithStrict(t *testing.T) {
+	okList := []check{{ok: true, name: "a", detail: "ok"}}
+	failList := []check{{ok: true, name: "a", detail: "ok"}, {ok: false, name: "b", detail: "bad", fix: "fix b"}}
+	capture := func(fn func()) string {
+		old := os.Stdout
+		r, w, err := os.Pipe()
+		if err != nil {
+			t.Fatal(err)
+		}
+		os.Stdout = w
+		fn()
+		w.Close()
+		os.Stdout = old
+		var b strings.Builder
+		buf := make([]byte, 4096)
+		for {
+			n, rerr := r.Read(buf)
+			if n > 0 {
+				b.Write(buf[:n])
+			}
+			if rerr != nil {
+				break
+			}
+		}
+		r.Close()
+		return b.String()
+	}
+
+	t.Run("默认与严格模式下全过均退出 0", func(t *testing.T) {
+		for _, strict := range []bool{false, true} {
+			var code int
+			capture(func() {
+				code = runWith(Options{Strict: strict}, func(string) ([]check, string) { return okList, "" }, nil)
+			})
+			if code != 0 {
+				t.Errorf("strict=%v 全过应退出 0, got %d", strict, code)
+			}
+		}
+	})
+
+	t.Run("存在失败项时仅 strict 退出 1", func(t *testing.T) {
+		var plainCode, strictCode int
+		capture(func() {
+			plainCode = runWith(Options{Strict: false}, func(string) ([]check, string) { return failList, "" }, nil)
+		})
+		capture(func() {
+			strictCode = runWith(Options{Strict: true}, func(string) ([]check, string) { return failList, "" }, nil)
+		})
+		if plainCode != 0 || strictCode != 1 {
+			t.Errorf("got plain=%d strict=%d, want 0/1", plainCode, strictCode)
+		}
+	})
+
+	t.Run("strict + json 退出 1 且 stdout 保持纯净 JSON", func(t *testing.T) {
+		var code int
+		out := capture(func() {
+			code = runWith(Options{JSON: true, Strict: true}, func(string) ([]check, string) { return failList, "" }, nil)
+		})
+		if code != 1 {
+			t.Errorf("strict+json 失败应退出 1, got %d", code)
+		}
+		var rep report
+		if err := json.Unmarshal([]byte(out), &rep); err != nil {
+			t.Fatalf("stdout 非合法 JSON: %v\n%s", err, out)
+		}
+		if rep.OK || len(rep.Checks) != 2 {
+			t.Errorf("JSON 内容异常: %+v", rep)
+		}
+	})
+
+	t.Run("strict + fix 修复后复检全过退出 0 且不重复打印清单", func(t *testing.T) {
+		calls := 0
+		fixed := false
+		var code int
+		out := capture(func() {
+			code = runWith(Options{Fix: true, Strict: true},
+				func(string) ([]check, string) {
+					calls++
+					if calls == 1 {
+						return failList, "P"
+					}
+					return okList, "P"
+				},
+				func(failed []check, _ bool, _ string) {
+					if len(failed) != 1 {
+						t.Errorf("期望传 1 个失败项, got %d", len(failed))
+					}
+					fixed = true
+				})
+		})
+		if code != 0 || !fixed || calls != 2 {
+			t.Errorf("code=%d fixed=%v calls=%d", code, fixed, calls)
+		}
+		if strings.Count(out, "✓ a: ok") != 1 {
+			t.Errorf("复检不应重复打印全部检查项:\n%s", out)
+		}
+	})
+
+	t.Run("strict + fix 修复后仍有残留失败项退出 1", func(t *testing.T) {
+		var code int
+		out := capture(func() {
+			code = runWith(Options{Fix: true, Strict: true},
+				func(string) ([]check, string) { return failList, "" },
+				func([]check, bool, string) {})
+		})
+		if code != 1 || !strings.Contains(out, "仍有 1 项检查未通过") {
+			t.Errorf("code=%d out=%q", code, out)
+		}
+	})
 }

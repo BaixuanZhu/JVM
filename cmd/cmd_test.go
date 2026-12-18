@@ -138,21 +138,61 @@ func TestAvailableGroupsConcurrent(t *testing.T) {
 	availableGroups(AvailableOptions{All: true}, name)
 }
 
-// TestHome 验证 jvm home 输出 current 链接路径 (临时目录 + 真实 junction,
-// 与 junction 包单测同款手法; 未选版本的 Fail 路径含 os.Exit, 不可单测)。
+// TestHome 验证 jvm home 无参输出 current 链接路径, 带版本参数输出真实版本根目录且不动全局。
 func TestHome(t *testing.T) {
 	root := withTempVersions(t)
-	target := filepath.Join(root, "versions", "temurin-21.0.8+7")
-	if err := os.MkdirAll(target, 0o755); err != nil {
+	temurin21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	corretto17 := filepath.Join(root, "versions", "corretto-17.0.14.7.1")
+	for _, d := range []string{temurin21, corretto17} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	t.Run("无参且未选全局版本报错", func(t *testing.T) {
+		if _, err := homePath(nil); err == nil {
+			t.Fatal("未选版本应返回错误")
+		}
+	})
+
+	if err := junction.Create(paths.CurrentLink, temurin21); err != nil {
 		t.Fatal(err)
 	}
-	if err := junction.Create(paths.CurrentLink, target); err != nil {
-		t.Fatal(err)
-	}
-	out := captureStdout(t, Home)
-	if got := strings.TrimSpace(out); got != paths.CurrentLink {
-		t.Errorf("home 输出 = %q, 想 %q", got, paths.CurrentLink)
-	}
+
+	t.Run("无参输出 current", func(t *testing.T) {
+		out := captureStdout(t, func() { Home(nil) })
+		if got := strings.TrimSpace(out); got != paths.CurrentLink {
+			t.Errorf("home 输出 = %q, 想 %q", got, paths.CurrentLink)
+		}
+	})
+
+	t.Run("带大版本号返回真实目录且不动 current", func(t *testing.T) {
+		got, err := homePath([]string{"21"})
+		if err != nil {
+			t.Fatalf("homePath(21) 失败: %v", err)
+		}
+		if got != temurin21 {
+			t.Errorf("homePath(21) = %q, 想 %q", got, temurin21)
+		}
+		got, err = homePath([]string{"corretto@17"})
+		if err != nil {
+			t.Fatalf("homePath(corretto@17) 失败: %v", err)
+		}
+		if got != corretto17 {
+			t.Errorf("homePath(corretto@17) = %q, 想 %q", got, corretto17)
+		}
+		if cur := junction.ReadTarget(); cur != temurin21 {
+			t.Errorf("带参数不应修改 current junction: got %q, want %q", cur, temurin21)
+		}
+	})
+
+	t.Run("异常参数与未装版本", func(t *testing.T) {
+		for _, args := range [][]string{{""}, {"--foo"}, {"17", "21"}, {"corretto@25"}} {
+			if _, err := homePath(args); err == nil {
+				t.Errorf("homePath(%v) 应报错", args)
+			}
+		}
+	})
 }
 
 func TestParseJSONFlag(t *testing.T) {
@@ -267,7 +307,7 @@ func TestPrintInstalledTable(t *testing.T) {
 		"21.0.12+8",            // 旧无前缀目录 → 归 temurin 行
 		"corretto-21.0.5+6",    // current
 	}
-	got := captureStdout(t, func() { printInstalledTable(names, "corretto-21.0.5+6") })
+	got := captureStdout(t, func() { printInstalledTable(names, "corretto-21.0.5+6", nil) })
 	if got != want {
 		t.Errorf("表格输出 =\n%s\n想\n%s", got, want)
 	}
@@ -275,7 +315,7 @@ func TestPrintInstalledTable(t *testing.T) {
 
 // TestPrintInstalledTableNoCurrent 验证未选版本 (current 为空) 时状态列全部为 "-"。
 func TestPrintInstalledTableNoCurrent(t *testing.T) {
-	out := captureStdout(t, func() { printInstalledTable([]string{"temurin-21.0.8+7"}, "") })
+	out := captureStdout(t, func() { printInstalledTable([]string{"temurin-21.0.8+7"}, "", nil) })
 	// 列宽: 发行版 7 (temurin), 版本 9 (21.0.8+7), 状态 4 (表头)
 	if !strings.Contains(out, "| temurin | 21.0.8+7 |  -   |\n") {
 		t.Errorf("无 current 时状态列应为 -:\n%s", out)
@@ -714,6 +754,513 @@ func TestPinInstalledSilent(t *testing.T) {
 		out, _ := runPin(t, "temurin@21.0.5+11")
 		if strings.Contains(out, "注意:") {
 			t.Errorf("已装完整版本不应有警告行, 实际输出:\n%s", out)
+		}
+	})
+	t.Run("已装前缀匹配: 原样写入且无警告", func(t *testing.T) {
+		out, rc := runPin(t, "temurin@21.0")
+		if strings.Contains(out, "注意:") {
+			t.Errorf("前缀命中已装版本不应有警告, 实际输出:\n%s", out)
+		}
+		if !strings.Contains(rc, "\ntemurin@21.0\n") || strings.Contains(rc, "temurin@21.0.") {
+			t.Errorf("pin 应原样写入前缀, 实际:\n%s", rc)
+		}
+	})
+}
+
+// === pickKeyword / lts & latest / 前缀回显 ===
+
+func TestPickKeyword(t *testing.T) {
+	tests := []struct {
+		name     string
+		kw       string
+		releases []app.Release
+		want     int
+		wantErr  string
+	}{
+		{
+			name:     "混合 LTS/GA 选最大 LTS",
+			kw:       "lts",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 21, LTS: true}, {Major: 25, LTS: true}, {Major: 26, LTS: false}},
+			want:     25,
+		},
+		{
+			name:     "混合 LTS/GA 选最大 GA (降序输入亦不依赖排序)",
+			kw:       "latest",
+			releases: []app.Release{{Major: 26, LTS: false}, {Major: 25, LTS: true}, {Major: 21, LTS: true}},
+			want:     26,
+		},
+		{
+			name:     "ARM64 仅部分大版本可用 (缺 25 只剩 17 LTS / 23 GA)",
+			kw:       "lts",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 23, LTS: false}},
+			want:     17,
+		},
+		{
+			name:     "ARM64 latest 取 23",
+			kw:       "latest",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 23, LTS: false}},
+			want:     23,
+		},
+		{
+			name:     "仅 LTS 线 (microsoft/graalvm 场景)",
+			kw:       "latest",
+			releases: []app.Release{{Major: 17, LTS: true}, {Major: 21, LTS: true}},
+			want:     21,
+		},
+		{
+			name:     "无 LTS 版本报错",
+			kw:       "lts",
+			releases: []app.Release{{Major: 22, LTS: false}, {Major: 24, LTS: false}},
+			wantErr:  "没有找到",
+		},
+		{
+			name:     "空清单报错",
+			kw:       "latest",
+			releases: nil,
+			wantErr:  "没有查询到",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := pickKeyword("temurin", tt.kw, tt.releases)
+			if tt.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+					t.Fatalf("pickKeyword = (%d, %v), want err containing %q", got, err, tt.wantErr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外错误: %v", err)
+			}
+			if got != tt.want {
+				t.Errorf("pickKeyword = %d, want %d", got, tt.want)
+			}
+		})
+	}
+}
+
+type kwFakeProvider struct {
+	provider.Base
+	name       string
+	releases   []app.Release
+	availCalls *int
+	lastSpec   *app.VersionSpec
+	resolved   map[string]*app.Asset
+}
+
+func (p kwFakeProvider) Name() string        { return p.name }
+func (p kwFakeProvider) DisplayName() string { return "KW-Fake" }
+func (p kwFakeProvider) Available() ([]app.Release, error) {
+	if p.availCalls != nil {
+		*p.availCalls++
+	}
+	return p.releases, nil
+}
+func (p kwFakeProvider) LatestPatch(int) (*app.Asset, error)    { return nil, nil }
+func (p kwFakeProvider) ListVersions(int) ([]*app.Asset, error) { return nil, nil }
+func (p kwFakeProvider) Resolve(spec app.VersionSpec) (*app.Asset, error) {
+	if p.lastSpec != nil {
+		*p.lastSpec = spec
+	}
+	if a, ok := p.resolved[spec.Version]; ok {
+		return a, nil
+	}
+	return nil, fmt.Errorf("未找到 %s", spec.Version)
+}
+
+func TestResolveRemoteInstall(t *testing.T) {
+	withTempVersions(t)
+	availCalls := 0
+	var lastSpec app.VersionSpec
+	name := "fake-kw-" + t.Name()
+	provider.Register(kwFakeProvider{
+		name:       name,
+		availCalls: &availCalls,
+		lastSpec:   &lastSpec,
+		releases: []app.Release{
+			{Major: 21, LTS: true},
+			{Major: 25, LTS: true},
+			{Major: 26, LTS: false},
+		},
+		resolved: map[string]*app.Asset{
+			"25":          {Distro: name, Major: 25, ReleaseName: "25.0.2+10"},
+			"26":          {Distro: name, Major: 26, ReleaseName: "26.0.1+3"},
+			"21.0":        {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+			"21":          {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+			"21.0.13.1+2": {Distro: name, Major: 21, ReleaseName: "21.0.13.1+2"},
+		},
+	})
+
+	t.Run("lts 解析最大 LTS 且二次复用缓存", func(t *testing.T) {
+		captureStdout(t, func() {
+			_, asset, echo, err := resolveRemoteInstall(name + "@lts")
+			if err != nil {
+				t.Fatalf("resolveRemoteInstall(lts): %v", err)
+			}
+			if lastSpec.Version != "25" || asset.ReleaseName != "25.0.2+10" {
+				t.Errorf("lastSpec=%+v asset=%+v", lastSpec, asset)
+			}
+			if echo != "lts → 25.0.2+10（"+name+"）" {
+				t.Errorf("echo = %q", echo)
+			}
+			// 第二次查 latest 应复用刚才回填进 available-cache.json 的骨架表
+			_, asset2, echo2, err := resolveRemoteInstall(name + "@latest")
+			if err != nil {
+				t.Fatalf("resolveRemoteInstall(latest): %v", err)
+			}
+			if lastSpec.Version != "26" || asset2.ReleaseName != "26.0.1+3" {
+				t.Errorf("latest lastSpec=%+v asset=%+v", lastSpec, asset2)
+			}
+			if echo2 != "latest → 26.0.1+3（"+name+"）" {
+				t.Errorf("echo2 = %q", echo2)
+			}
+		})
+		if availCalls != 1 {
+			t.Errorf("Available 调用次数 = %d, want 1 (第二次应命中缓存)", availCalls)
+		}
+	})
+
+	t.Run("点分前缀回显而纯大版本与精确版本不回显", func(t *testing.T) {
+		captureStdout(t, func() {
+			_, _, echoPrefix, err := resolveRemoteInstall(name + "@21.0")
+			if err != nil || echoPrefix != "21.0 → 21.0.13.1+2（"+name+"）" {
+				t.Errorf("前缀回显 = (%q, %v)", echoPrefix, err)
+			}
+			_, _, echoMajor, err := resolveRemoteInstall(name + "@21")
+			if err != nil || echoMajor != "" {
+				t.Errorf("纯大版本不应产生回显 = (%q, %v)", echoMajor, err)
+			}
+			_, _, echoExact, err := resolveRemoteInstall(name + "@21.0.13.1+2")
+			if err != nil || echoExact != "" {
+				t.Errorf("精确版本不应产生回显 = (%q, %v)", echoExact, err)
+			}
+		})
+	})
+
+	t.Run("temurin-ea 拒绝 lts 与 latest", func(t *testing.T) {
+		if _, err := provider.Get("temurin-ea"); err != nil {
+			provider.Register(kwFakeProvider{name: "temurin-ea"})
+		}
+		for _, kw := range []string{"lts", "latest"} {
+			captureStdout(t, func() {
+				_, _, _, err := resolveRemoteInstall("temurin-ea@" + kw)
+				if err == nil || !strings.Contains(err.Error(), "不支持") {
+					t.Errorf("temurin-ea@%s 应报错不支持, got %v", kw, err)
+				}
+			})
+		}
+	})
+}
+
+func TestUseSessionAndReset(t *testing.T) {
+	root := withTempVersions(t)
+	v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	for _, d := range []string{v17, v21} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("无 wrapper 拒绝 --session 并引导 jvm exec", func(t *testing.T) {
+		_, err := useSessionPlan("17", "")
+		if err == nil || !strings.Contains(err.Error(), "CMD 请用 jvm exec") {
+			t.Errorf("got err=%v", err)
+		}
+	})
+
+	t.Run("缺版本号明确报错且不读 .jvmrc", func(t *testing.T) {
+		_, err := useSessionPlan("", "1")
+		if err == nil || !strings.Contains(err.Error(), "需要指定版本号") {
+			t.Errorf("got err=%v", err)
+		}
+	})
+
+	t.Run("已包装环境可临时切换且不动全局 junction", func(t *testing.T) {
+		t.Setenv("JVM_WRAPPED", "1")
+		out := captureStdout(t, func() { UseSession("17") })
+		if !strings.Contains(out, "全局版本不变") || !strings.Contains(out, "17.0.15+6") {
+			t.Errorf("输出异常: %q", out)
+		}
+		if cur := junction.ReadTarget(); cur != v21 {
+			t.Errorf("全局 junction 不应被改: got %q, want %q", cur, v21)
+		}
+	})
+
+	t.Run("未装版本报错", func(t *testing.T) {
+		if _, err := useSessionPlan("11", "1"); err == nil {
+			t.Error("未装版本应报错")
+		}
+	})
+
+	t.Run("--reset 在有/无 wrapper 与全局版本下的提示", func(t *testing.T) {
+		if _, err := useResetMessage("", v21); err == nil {
+			t.Error("无 wrapper 应报错")
+		}
+		msg, err := useResetMessage("1", v21)
+		if err != nil || !strings.Contains(msg, "21.0.8+7") {
+			t.Errorf("got (%q, %v)", msg, err)
+		}
+		msgEmpty, err := useResetMessage("1", "")
+		if err != nil || !strings.Contains(msgEmpty, "无激活的全局版本") {
+			t.Errorf("got (%q, %v)", msgEmpty, err)
+		}
+	})
+}
+
+func TestCurrentSessionDisplay(t *testing.T) {
+	root := withTempVersions(t)
+	v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	for _, d := range []string{v17, v21} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("无会话覆盖维持原有输出", func(t *testing.T) {
+		t.Setenv("JVM_SESSION_HOME", "")
+		out := captureStdout(t, func() { Current(nil) })
+		if !strings.Contains(out, "当前版本: temurin-21.0.8+7") || strings.Contains(out, "会话级") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+
+	t.Run("会话覆盖激活时显示会话与全局版本", func(t *testing.T) {
+		t.Setenv("JVM_SESSION_HOME", v17)
+		out := captureStdout(t, func() { Current(nil) })
+		if !strings.Contains(out, "会话级覆盖") || !strings.Contains(out, "temurin-17.0.15+6") || !strings.Contains(out, "全局版本: temurin-21.0.8+7") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+
+	t.Run("会话目录已被卸载删除时给出重置提示", func(t *testing.T) {
+		gone := filepath.Join(root, "versions", "temurin-11.0.25+9")
+		t.Setenv("JVM_SESSION_HOME", gone)
+		out := captureStdout(t, func() { Current(nil) })
+		if !strings.Contains(out, "已不存在") || !strings.Contains(out, "jvm use --reset") {
+			t.Errorf("输出异常: %q", out)
+		}
+	})
+}
+
+func TestParseCurrentArgsAndShort(t *testing.T) {
+	t.Run("参数解析", func(t *testing.T) {
+		if s, err := parseCurrentArgs(nil); err != nil || s {
+			t.Errorf("nil: (%v, %v)", s, err)
+		}
+		for _, a := range [][]string{{"-s"}, {"--short"}, {"-s", "--short"}} {
+			if s, err := parseCurrentArgs(a); err != nil || !s {
+				t.Errorf("%v: (%v, %v)", a, s, err)
+			}
+		}
+		if _, err := parseCurrentArgs([]string{"--foo"}); err == nil {
+			t.Error("未知参数应报错")
+		}
+	})
+
+	t.Run("快速模式输出与错误分岐", func(t *testing.T) {
+		if _, err := currentShortOutput("", ""); err == nil {
+			t.Error("未选版本应返回错误")
+		}
+		root := withTempVersions(t)
+		v17 := filepath.Join(root, "versions", "temurin-17.0.15+6")
+		v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+		for _, d := range []string{v17, v21} {
+			if err := os.MkdirAll(d, 0o755); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := junction.Create(paths.CurrentLink, v21); err != nil {
+			t.Fatal(err)
+		}
+
+		// 全局选中但 bin/java.exe 不存在也应快速成功输出
+		got, err := currentShortOutput("", junction.ReadTarget())
+		if err != nil || got != "temurin-21.0.8+7" {
+			t.Errorf("全局 quick got=(%q, %v)", got, err)
+		}
+		// 会话覆盖优先
+		t.Setenv("JVM_SESSION_HOME", v17)
+		out := captureStdout(t, func() { Current([]string{"-s"}) })
+		if out != "temurin-17.0.15+6\n" {
+			t.Errorf("Current(-s) = %q, want single-line temurin-17.0.15+6\\n", out)
+		}
+		// 会话目录失效报错
+		if _, err := currentShortOutput(filepath.Join(root, "versions", "gone"), v21); err == nil {
+			t.Error("失效会话目录应报错")
+		}
+	})
+}
+
+func TestParseInstallArgsAndRunInstall(t *testing.T) {
+	tests := []struct {
+		name    string
+		args    []string
+		wantVer string
+		wantZip string
+		wantUse bool
+		wantErr bool
+	}{
+		{"远程安装", []string{"21"}, "21", "", false, false},
+		{"远程加 --use", []string{"21", "--use"}, "21", "", true, false},
+		{"--use 前置", []string{"-u", "corretto@21"}, "corretto@21", "", true, false},
+		{"本地 zip 加 --use", []string{"temurin@21.0.5+11", `D:\a.zip`, "--use"}, "temurin@21.0.5+11", `D:\a.zip`, true, false},
+		{"zip 在前 -u 在中", []string{"21", "-u", `D:\a.zip`}, "21", `D:\a.zip`, true, false},
+		{"缺版本参数报错", []string{"--use"}, "", "", false, true},
+		{"未知选项报错", []string{"21", "--foo"}, "", "", false, true},
+		{"过多位置参数报错", []string{"21", "a.zip", "b.zip"}, "", "", false, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			v, z, u, err := parseInstallArgs(tt.args)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("期望报错, got (%q,%q,%v)", v, z, u)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("意外报错: %v", err)
+			}
+			if v != tt.wantVer || z != tt.wantZip || u != tt.wantUse {
+				t.Errorf("got (%q,%q,%v), want (%q,%q,%v)", v, z, u, tt.wantVer, tt.wantZip, tt.wantUse)
+			}
+		})
+	}
+
+	t.Run("runInstall 远程与本地命中 --use 触发切换且失败不触发", func(t *testing.T) {
+		var switched []string
+		captureStdout(t, func() {
+			runInstall("21", "", true,
+				func(arg string) (string, error) { return "temurin@21.0.8+7", nil },
+				nil,
+				func(spec string) { switched = append(switched, spec) })
+			runInstall("corretto@17.0.14.7.1", "a.zip", true,
+				nil,
+				func(v, z string) (string, error) { return v, nil },
+				func(spec string) { switched = append(switched, spec) })
+			runInstall("11", "", false,
+				func(arg string) (string, error) { return "temurin@11.0.25+9", nil },
+				nil,
+				func(spec string) { switched = append(switched, spec) })
+		})
+		if len(switched) != 2 || switched[0] != "temurin@21.0.8+7" || switched[1] != "corretto@17.0.14.7.1" {
+			t.Errorf("switched = %v", switched)
+		}
+	})
+}
+
+func TestDirSizeAndListSizeAndUninstallPrompt(t *testing.T) {
+	root := withTempVersions(t)
+	v21 := filepath.Join(root, "versions", "temurin-21.0.8+7")
+	v17 := filepath.Join(root, "versions", "corretto-17.0.14.7.1")
+	vEmpty := filepath.Join(root, "versions", "temurin-11.0.25+9")
+	for _, d := range []string{filepath.Join(v21, "bin"), filepath.Join(v17, "lib"), vEmpty} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(v21, "bin", "a.bin"), make([]byte, 1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(v17, "lib", "b.bin"), make([]byte, 2*1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// 在 v21 内建一个指向外部含 4MB 文件目录的 junction: dirSize 绝不能穿透重复计入
+	extTarget := t.TempDir()
+	if err := os.WriteFile(filepath.Join(extTarget, "huge.bin"), make([]byte, 4*1024*1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := junction.Create(filepath.Join(v21, "link-out"), extTarget); err != nil {
+		t.Fatal(err)
+	}
+	if err := junction.Create(paths.CurrentLink, v21); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("dirSize 统计常规文件并跳过 junction", func(t *testing.T) {
+		if got := dirSize(v21); got != 1024*1024 {
+			t.Errorf("dirSize(v21) = %d, want %d (不应穿透 junction)", got, 1024*1024)
+		}
+		if got := dirSize(vEmpty); got != 0 {
+			t.Errorf("dirSize(vEmpty) = %d, want 0", got)
+		}
+	})
+
+	t.Run("parseListArgs", func(t *testing.T) {
+		j, s, err := parseListArgs([]string{"--size", "-j"})
+		if err != nil || !j || !s {
+			t.Errorf("got (%v,%v,%v)", j, s, err)
+		}
+		if _, _, err := parseListArgs([]string{"--unknown"}); err == nil {
+			t.Error("未知参数应报错")
+		}
+	})
+
+	t.Run("list 默认不变, --size 追加大小列及 JSON size_bytes (含 0 字节)", func(t *testing.T) {
+		plainJSON := captureStdout(t, func() { List([]string{"--json"}) })
+		if strings.Contains(plainJSON, "size_bytes") {
+			t.Errorf("默认 list --json 不应包含 size_bytes: %s", plainJSON)
+		}
+		sizeJSON := captureStdout(t, func() { List([]string{"--size", "--json"}) })
+		var out listOutput
+		if err := json.Unmarshal([]byte(sizeJSON), &out); err != nil {
+			t.Fatalf("sizeJSON 解析失败: %v\n%s", err, sizeJSON)
+		}
+		gotSizes := map[string]int64{}
+		for _, e := range out.Installed {
+			if e.SizeBytes == nil {
+				t.Fatalf("%s 缺少 size_bytes", e.Dir)
+			}
+			gotSizes[e.Dir] = *e.SizeBytes
+		}
+		if gotSizes["temurin-21.0.8+7"] != 1024*1024 || gotSizes["corretto-17.0.14.7.1"] != 2*1024*1024 || gotSizes["temurin-11.0.25+9"] != 0 {
+			t.Errorf("gotSizes = %v", gotSizes)
+		}
+
+		plainTable := captureStdout(t, func() { List(nil) })
+		if strings.Contains(plainTable, "大小") || strings.Contains(plainTable, "合计") {
+			t.Errorf("默认 list 表格不应含大小列:\n%s", plainTable)
+		}
+		sizeTable := captureStdout(t, func() { List([]string{"--size"}) })
+		for _, want := range []string{"大小", "1.0 MB", "2.0 MB", "0.0 MB", "合计 3 个版本, 共 3.0 MB"} {
+			if !strings.Contains(sizeTable, want) {
+				t.Errorf("list --size 表格应含 %q:\n%s", want, sizeTable)
+			}
+		}
+	})
+
+	t.Run("uninstall 确认提示显示预计释放空间", func(t *testing.T) {
+		runWithStdin := func(args []string) string {
+			oldIn := os.Stdin
+			r, w, err := os.Pipe()
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, _ = w.WriteString("n\n")
+			_ = w.Close()
+			os.Stdin = r
+			defer func() {
+				os.Stdin = oldIn
+				_ = r.Close()
+			}()
+			return captureStdout(t, func() { Uninstall(args) })
+		}
+
+		singleOut := runWithStdin([]string{"temurin@21.0.8+7"})
+		if !strings.Contains(singleOut, "将释放约 1.0 MB") {
+			t.Errorf("单删确认缺少释放体积提示:\n%s", singleOut)
+		}
+		groupOut := runWithStdin([]string{"temurin@21", "--all"})
+		if !strings.Contains(groupOut, "(1.0 MB, 当前正在使用") || !strings.Contains(groupOut, "将释放约 1.0 MB") {
+			t.Errorf("组删确认缺少释放体积提示:\n%s", groupOut)
 		}
 	})
 }

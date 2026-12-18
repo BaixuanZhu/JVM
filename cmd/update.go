@@ -10,6 +10,7 @@
 package cmd
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -363,16 +364,16 @@ func parseUpdateArgs(args []string) (versionArg string, all, assumeYes bool, err
 			all = true
 		default:
 			if versionArg != "" {
-				return "", false, false, fmt.Errorf("未识别的参数: %s (用法: jvm update <[distro@]大版本> [-y|--yes] 或 jvm update --all)", a)
+				return "", false, false, fmt.Errorf("未识别的参数: %s\n%s", a, app.CommandUsageError("update"))
 			}
 			versionArg = a
 		}
 	}
 	if all && versionArg != "" {
-		return "", false, false, fmt.Errorf("--all 不能与版本参数同时使用 (用法: jvm update --all [-y|--yes])")
+		return "", false, false, fmt.Errorf("--all 不能与版本参数同时使用\n%s", app.CommandUsageError("update"))
 	}
 	if versionArg == "" && !all {
-		return "", false, false, fmt.Errorf("用法: jvm update <[distro@]大版本> [-y|--yes] 或 jvm update --all")
+		return "", false, false, errors.New(app.CommandUsageError("update"))
 	}
 	return versionArg, all, assumeYes, nil
 }

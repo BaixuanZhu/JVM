@@ -17,8 +17,9 @@ import (
 // 供 Use 无参数时调用。找不到时直接 Fail 并给出友好提示。
 //
 // 第二返回值 loose 表示来源是外来格式 (.java-version / .tool-versions /
-// .sdkmanrc): 这些生态普遍写不带 build 号的半截版本号, 匹配已装目录时
-// 走宽松规则 (见 resolveVersionLoose); .jvmrc 保持 jvm 原生的严格语义。
+// .sdkmanrc): 这些生态普遍写不带 build 号的半截版本号, 精确与前缀匹配都
+// 落空时降级为大版本组内最新 (见 resolveVersionLoose); .jvmrc 与命令行参数
+// 保持一致 (支持大版本、完整版本与点分前缀, 前缀未命中即报错)。
 func versionFromPinrc() (string, bool) {
 	cwd, err := os.Getwd()
 	if err != nil {
@@ -26,19 +27,41 @@ func versionFromPinrc() (string, bool) {
 	}
 	spec, src, foundPath, found := pinrc.FindUp(cwd)
 	if !found {
-		app.Fail("用法: jvm use <[distro@]版本号>\n" +
-			"  或在当前目录 (或上层) 创建 .jvmrc: 运行 jvm pin <版本号>\n" +
-			"  (也兼容读取 .java-version / .tool-versions / .sdkmanrc)")
+		app.Fail(app.CommandUsageError("use") +
+			"\n  或在当前目录 (或上层) 创建 .jvmrc: 运行 jvm pin <版本号>" +
+			"\n  (也兼容读取 .java-version / .tool-versions / .sdkmanrc)")
 	}
 	fmt.Printf("读取 %s: %s\n", foundPath, spec)
 	return spec, src != pinrc.SrcJVMRC
 }
 
-// resolveVersionLoose 宽松匹配已装版本: 先按 spec 原样解析 (与显式命令
-// 参数同一规则), 失败且版本号非纯大版本时降级为大版本取该组语义最新。
+// isInstallKeyword 报告 s 是否为仅限 jvm install 使用的关键字 ("lts" / "latest", 大小写不敏感)。
+func isInstallKeyword(s string) (string, bool) {
+	kw := strings.ToLower(strings.TrimSpace(s))
+	if kw == "lts" || kw == "latest" {
+		return kw, true
+	}
+	return "", false
+}
+
+// rejectInstallKeyword 拦截在 use / exec / pin / auto 中出现的 lts / latest 关键字
+// (离线时没有远程 LTS 清单, 写进 .jvmrc 也不可复现)。
+func rejectInstallKeyword(spec app.VersionSpec) error {
+	if kw, ok := isInstallKeyword(spec.Version); ok {
+		target := kw
+		if spec.Distro != "" && spec.Distro != app.DefaultDistro {
+			target = spec.Distro + "@" + kw
+		}
+		return fmt.Errorf("%s 只能用于 jvm install (例如: jvm install %s)", kw, target)
+	}
+	return nil
+}
+
+// resolveVersionLoose 宽松匹配已装版本: 先按 spec 解析 (支持大版本/完整版本/点分前缀),
+// 失败且版本号非纯大版本时降级为大版本取该组语义最新。
 // 仅用于外来 rc 格式 —— sdkman/asdf 生态的版本号普遍不含 build 号,
-// 严格匹配几乎必然落空; .jvmrc 与显式命令参数保持严格语义 (半截版本号
-// 报错, 见 junction.ResolveVersion 的规则说明)。
+// 当前大版本下安装了不同 patch 时仍可切到组内最新; .jvmrc 与显式命令参数保持
+// 严格前缀语义 (前缀未命中直接报错)。
 func resolveVersionLoose(spec app.VersionSpec) (string, error) {
 	dir, origErr := junction.ResolveVersion(spec.Distro, spec.Version)
 	if origErr == nil {
@@ -53,11 +76,14 @@ func resolveVersionLoose(spec app.VersionSpec) (string, error) {
 	return "", origErr
 }
 
-// resolveUseDir 把 use/exec 的版本参数解析到本地版本目录名: loose (外来
-// rc 格式来源) 走宽松匹配, 其余走严格解析。失败不直接退出, 而是返回拼好
-// 统一安装提示 (installHint) 的完整错误文案, 由调用方 Fail —— 既让
-// use 与 exec 的失败输出保持一字不差, 也便于表驱动测试断言提示行。
+// resolveUseDir 把 use/exec 的版本参数解析到本地版本目录名: 先拒绝仅限 install
+// 的关键字 (lts / latest), 再按 loose 分流 (外来 rc 走宽松匹配, 其余走
+// ResolveVersion)。失败不直接退出, 而是返回带统一安装提示 (installHint) 的
+// 完整错误文案, 由调用方 Fail —— 既让 use 与 exec 失败输出保持一致, 也便于测试。
 func resolveUseDir(spec app.VersionSpec, loose bool) (dir, failMsg string) {
+	if err := rejectInstallKeyword(spec); err != nil {
+		return "", err.Error()
+	}
 	var err error
 	if loose {
 		dir, err = resolveVersionLoose(spec)

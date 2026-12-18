@@ -7,11 +7,52 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `install` 新增 `--use` / `-u` 参数（远程与本地 zip 安装均可），安装完成（或目标版本已安装）后
+  立即全局切换并刷新当前终端（Shell 集成升级至 v5，补全升级至 v14）。
+- `list` 新增 `--size` 参数：在表格中显示各已安装版本的磁盘占用与合计大小，并在 `--json` 输出中追加
+  `size_bytes` 字段（不传 `--size` 时保持原输出一字不变）。
+- `uninstall` 交互删除确认提示预计释放的磁盘体积（如 `将释放约 285.4 MB`），组删除按行标注占用；
+  统计过程不穿透 NTFS junction。
+- `current` 新增 `-s` / `--short` 快速模式：不启动 `java -version`，仅输出单行版本标识（如
+  `temurin-21.0.8+7`，已激活 `use --session` 时优先输出会话版本）；未选中版本时写 stderr 并以退出码
+  `1` 结束，方便集成进 Shell 提示符或脚本。
+- 支持关闭启动更新检查：`~/.jvm/config.toml` 新增 `update_check`（默认 `true`），并支持环境变量
+  `JVM_NO_UPDATE_CHECK=1/true` 覆盖；stderr 非交互终端及 `version` / `help` / `-h` / `home` /
+  `exec` / `completion` / `init` / `use --auto` 自动跳过更新检查（不请求 GitHub 也不读写
+  `update-check.json`）。
+- `doctor` 新增 `--strict` 参数：存在未通过检查项时以退出码 `1` 结束，适合 CI / 脚本门禁；支持与
+  `--json`（输出纯净 JSON 后退出 `1`）及 `--fix`（先修复并静默复检后再按复检结果判定退出码）组合。
+- `use` 新增终端会话级切换：`jvm use <版本> --session` 仅在当前 PowerShell / Git Bash 会话临时切换
+  `JAVA_HOME` / `PATH`（经环境变量 `JVM_SESSION_HOME` 传递，子进程可继承，不改全局 `current` junction
+  与注册表）；`jvm use --reset` 退出覆盖并恢复全局版本。`current`、`exec`（无参兜底按 `.jvmrc` >
+  `JVM_SESSION_HOME` > `current`）与 `doctor` 均已适配，Shell 集成升级至 v4，补全升级至 v11；CMD 下用
+  `--session` 会引导使用 `jvm exec`。
+- `home` 支持可选版本号参数（`jvm home <[distro@]版本>`）：按 `use` 同款规则返回已安装版本的真实根目录，
+  供脚本与 shell 集成引用且不动全局状态。
+- `install` / `use` / `exec` 新增**点分数字前缀匹配**（如 `21.0`、`21.0.13`）：精确与宽松写法
+  落空后按段边界取语义最新版本，`uninstall`、`update` 与本地 zip 安装仍要求精确或大版本。
+- `install` 新增 `lts` 与 `latest` 关键字（如 `jvm install lts`、`jvm install corretto@lts`），
+  基于 foojay `term_of_support` 并复用本地查询缓存，命中前缀或关键字时回显 `输入 → 最终版本（发行版）`；
+  `use` / `exec` / `pin` 拒绝关键字并引导使用 `jvm install`。
+- 所有子命令支持 `-h` / `--help` 与 `jvm help <命令>` 查看各自的语法、选项与示例（`--` 之后参数如
+  `jvm exec 17 -- java --help` 不拦截）；帮助路径不触发网络请求与任何本地状态变更。
+- `uninstall` 新增 `remove` 别名（与既有 `rm` 并列）；`jvm help` 正式列出 `ls`、`rm`、`remove` 别名，
+  Tab 补全（v10）命令列表改为与路由同源生成。
+- 未知子命令（如 `jvm instal`、`jvm lst`）不再打印整屏帮助，而是在标准错误（stderr）按编辑距离与
+  唯一前缀给出「你是不是想: jvm ...」建议并提示运行 `jvm help`。
+
 ### 变更
 
 - 为 `jvm.exe` 嵌入自定义图标，NSIS 安装器 `setup.exe` 与卸载程序 `uninstall.exe` 使用同款图标：
   资源管理器、Windows 搜索与「设置 → 应用」的卸载项不再显示系统默认图标。升级后若图标未立即
   刷新，重启资源管理器或重建图标缓存即可（Windows 会缓存图标）。
+
+### 修复
+
+- 修复启动时的「有新版本」更新检查提示写进标准输出（stdout）的问题，改为写到标准错误（stderr），
+  不再污染 `list` / `available` / `outdated` / `doctor` 的 `--json` 输出与 `jvm home`。
 
 ## [0.19.0] - 2026-12-06
 

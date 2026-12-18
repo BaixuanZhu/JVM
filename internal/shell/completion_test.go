@@ -41,10 +41,17 @@ func TestPsCompletionScript(t *testing.T) {
 		{"exec -- 分隔守卫", "if ($e.Extent.Text -eq '--')"},
 		{"available 选项补全", "@('-a','--all','-m','--major','-r','--refresh','--json','-j')"},
 		{"doctor 选项补全分支", "-eq 'doctor'"},
-		{"doctor 补 --json", "'--fix','-f','-y','--yes','--json','-j'"},
-		{"list/outdated --json 分支", "@('list','ls','outdated')"},
+		{"doctor 补 --strict 与 --json", "'--fix','-f','-y','--yes','--strict','--json','-j'"},
+		{"current 补 --short", "'-s','--short'"},
+		{"install 选项补 --use", "'--use','-u'"},
+		{"list 补 --size 与 --json 分支", "@('list','ls')"},
+		{"list 补 --size 选项", "'--size','--json','-j'"},
+		{"outdated --json 分支", "-eq 'outdated'"},
 		{"cache clean 后补 --older-than", "$cands = '--older-than'"},
 		{"init/completion 参数补全分支", "@('init','completion')"},
+		{"use 独立补全分支", "-eq 'use'"},
+		{"use 选项补全", "@('--session','--reset')"},
+		{"pin/uninstall 共享本地版本分支", "@('pin','uninstall','rm','remove')"},
 		{"install 限版本槽 (zip 槽走文件补全)", "$completingArg1"},
 		{"最长前缀匹配 (temurin-ea 不被 temurin 抢)", "$prefix.Length -gt $best.Length"},
 	}
@@ -86,13 +93,20 @@ func TestBashCompletionScript(t *testing.T) {
 		{"exec -- 分隔守卫", "past_sep=1; break; }"},
 		{"available 选项补全", "-a --all -m --major -r --refresh --json -j"},
 		{"doctor 分支", "doctor)"},
-		{"doctor 补 --json", "--fix -f -y --yes --json -j"},
-		{"list/outdated --json 分支", "list|ls|outdated)"},
+		{"doctor 补 --strict 与 --json", "--fix -f -y --yes --strict --json -j"},
+		{"current 分支", "current)"},
+		{"current 补 --short", "-s --short"},
+		{"install 选项补 --use", "--use -u"},
+		{"list 分支含 --size", "list|ls)"},
+		{"list 补 --size 与 --json", "--size --json -j"},
+		{"outdated 分支", "outdated)"},
 		{"cache clean 后补 --older-than", "compgen -W \"--older-than\""},
 		{"init/completion 分支", "init|completion)"},
 		{"shell 参数补全", "powershell bash"},
 		{"install 限版本槽 (zip 槽走文件补全)", "arg1"},
-		{"use 分支", "use|pin|uninstall|rm)"},
+		{"use 分支", "use)"},
+		{"use --session/--reset 选项", "--session --reset $(_jvm_local_versions)"},
+		{"pin/uninstall 分支", "pin|uninstall|rm|remove)"},
 		{"最长前缀匹配 (temurin-ea 不被 temurin 抢)", "[ \"${#prefix}\" -gt \"${#best}\" ]"},
 	}
 	for _, c := range checks {
@@ -223,6 +237,23 @@ func TestCompletionScriptsASCII(t *testing.T) {
 				t.Errorf("%s 脚本第 %d 字节非 ASCII: %q", name, i, s[i])
 				break
 			}
+		}
+	}
+}
+
+// TestCompletionCommandTokensDrift 守卫补全脚本中的子命令与别名列表与
+// app.AllCommandTokens() (权威命令表) 完全一致, 防止新增命令或别名时漏掉补全。
+func TestCompletionCommandTokensDrift(t *testing.T) {
+	ps := psCompletionScript([]string{"temurin"})
+	bash := bashCompletionScript([]string{"temurin"})
+	tokens := app.AllCommandTokens()
+
+	for _, tok := range tokens {
+		if !strings.Contains(ps, "'"+tok+"'") {
+			t.Errorf("PowerShell 补全脚本缺少命令/别名 %q", tok)
+		}
+		if !strings.Contains(bash, tok) {
+			t.Errorf("bash 补全脚本缺少命令/别名 %q", tok)
 		}
 	}
 }

@@ -162,6 +162,24 @@ func TestPsScriptAutoHook(t *testing.T) {
 			t.Errorf("psScript 的 rc 候选清单缺少 %q", f)
 		}
 	}
+	// v4/v5: 会话级切换与 install --use 协议构件
+	for _, want := range []string{
+		"$env:JVM_WRAPPED = '1'",
+		"$env:JVM_SESSION_HOME",
+		"--session",
+		"--reset",
+		"$isAuto -and $env:JVM_SESSION_HOME",
+		"$env:JVM_HOME",
+		"home $ver",
+		"$args -contains '-h'",
+		"$subcmd -eq 'install'",
+		"$args -contains '--use'",
+		"$args -contains '-u'",
+	} {
+		if !strings.Contains(s, want) {
+			t.Errorf("psScript 缺少 v4/v5 会话与安装切换构件 %q", want)
+		}
+	}
 }
 
 // TestBashScriptAutoHook 验证 bash 集成脚本含自动切换钩子的关键构件。
@@ -185,6 +203,27 @@ func TestBashScriptAutoHook(t *testing.T) {
 		if !strings.Contains(s, f) {
 			t.Errorf("bashScript 的 rc 候选清单缺少 %q", f)
 		}
+	}
+	// v4/v5: 会话级切换、_jvm_set_path 与 install --use
+	for _, want := range []string{
+		"_jvm_set_path()",
+		"export JVM_WRAPPED=1",
+		"export JVM_SESSION_HOME=",
+		"unset JVM_SESSION_HOME",
+		"--session",
+		"--reset",
+		`[ -z "${JVM_SESSION_HOME:-}" ]`,
+		"${JVM_HOME:-$HOME/.jvm}",
+		`[ "${1:-}" = "install" ]`,
+		"--use|-u)",
+		`[ "$is_install_use" -eq 1 ]`,
+	} {
+		if !strings.Contains(s, want) {
+			t.Errorf("bashScript 缺少 v4/v5 构件 %q", want)
+		}
+	}
+	if strings.Contains(s, "grep -v") {
+		t.Error("bashScript v4 不应保留脆弱的 grep -v 管道")
 	}
 }
 
@@ -304,4 +343,65 @@ func TestCompletionBlockVersionedRewrites(t *testing.T) {
 			t.Error("已是当前版本的补全块不应被重写")
 		}
 	})
+}
+
+// TestInitStdoutPureASCII 验证 `jvm init <shell>` 与 `jvm completion <shell>` 输出到 stdout 的文本纯 ASCII,
+// 保证 `eval "$(jvm init bash)"` 与 `Invoke-Expression (jvm init powershell | Out-String)` 可直接求值不报错。
+func TestInitAndCompletionStdoutASCII(t *testing.T) {
+	oldOut, oldErr := os.Stdout, os.Stderr
+	t.Cleanup(func() {
+		os.Stdout, os.Stderr = oldOut, oldErr
+	})
+
+	for _, sh := range []string{"powershell", "bash"} {
+		t.Run("init_"+sh, func(t *testing.T) {
+			rOut, wOut, err := os.Pipe()
+			if err != nil {
+				t.Fatal(err)
+			}
+			rErr, wErr, err := os.Pipe()
+			if err != nil {
+				t.Fatal(err)
+			}
+			os.Stdout, os.Stderr = wOut, wErr
+			outCh := make(chan []byte, 1)
+			errDone := make(chan struct{}, 1)
+			go func() {
+				var outBytes []byte
+				buf := make([]byte, 4096)
+				for {
+					n, rerr := rOut.Read(buf)
+					if n > 0 {
+						outBytes = append(outBytes, buf[:n]...)
+					}
+					if rerr != nil {
+						break
+					}
+				}
+				outCh <- outBytes
+			}()
+			go func() {
+				buf := make([]byte, 4096)
+				for {
+					if _, rerr := rErr.Read(buf); rerr != nil {
+						break
+					}
+				}
+				errDone <- struct{}{}
+			}()
+			cmdInit(sh, false)
+			wOut.Close()
+			wErr.Close()
+			outBytes := <-outCh
+			<-errDone
+			rOut.Close()
+			rErr.Close()
+			os.Stdout, os.Stderr = oldOut, oldErr
+			for i, b := range outBytes {
+				if b > 127 {
+					t.Fatalf("cmdInit(%q) stdout 第 %d 字节非 ASCII: %q", sh, i, b)
+				}
+			}
+		})
+	}
 }
