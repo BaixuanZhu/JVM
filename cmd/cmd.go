@@ -157,17 +157,13 @@ func installHint(distro, version string) string {
 	return "\n  先安装: " + installCmd(distro+"@"+version)
 }
 
-// Use 处理 jvm use <[distro@]版本号>
-// 无参数时从当前目录向上查找版本固定文件 (.jvmrc, 兼容 .java-version /
-// .tool-versions / .sdkmanrc, 见 internal/pinrc), 用其中指定的版本
-// (显式参数优先; 外来格式走宽松版本匹配, 见 rc.go)。
-// 版本未装时错误附统一的先安装提示 (与 exec 同款, 见 installHint)。
-func Use(arg string) {
+// resolveUseTarget 解析 use / home<版本> 共用的目标目录: arg 为空时读取版本固定文件
+// (.jvmrc 及兼容格式, 见 rc.go), 解析出版本目录名与统一展示名 ({distro}-{version})。
+func resolveUseTarget(arg string) (dir, display string, err error) {
 	if err := paths.EnsureDirs(); err != nil {
-		app.Fail(err.Error())
+		return "", "", err
 	}
 
-	// 无参数: 读版本固定文件 (从当前目录向上查找)
 	loose := false
 	if arg == "" {
 		arg, loose = versionFromPinrc()
@@ -175,14 +171,26 @@ func Use(arg string) {
 
 	spec, err := app.ParseVersionSpec(arg)
 	if err != nil {
-		app.Fail(err.Error())
+		return "", "", err
 	}
 	dir, failMsg := resolveUseDir(spec, loose)
 	if failMsg != "" {
-		app.Fail(failMsg)
+		return "", "", errors.New(failMsg)
+	}
+	return dir, junction.DisplayName(dir), nil
+}
+
+// Use 处理 jvm use <[distro@]版本号>
+// 无参数时从当前目录向上查找版本固定文件 (.jvmrc, 兼容 .java-version /
+// .tool-versions / .sdkmanrc, 见 internal/pinrc), 用其中指定的版本
+// (显式参数优先; 外来格式走宽松版本匹配, 见 rc.go)。
+// 版本未装时错误附统一的先安装提示 (与 exec 同款, 见 installHint)。
+func Use(arg string) {
+	dir, display, err := resolveUseTarget(arg)
+	if err != nil {
+		app.Fail(err.Error())
 	}
 	target := filepath.Join(paths.VersionsDir, dir)
-	display := junction.DisplayName(dir) // 归一化为 {distro}-{version} 展示
 
 	fmt.Printf("切换到 %s ...\n", display)
 	if err := switchTo(target); err != nil {
